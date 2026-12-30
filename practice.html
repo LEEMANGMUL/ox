@@ -1,0 +1,1248 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>민원 판단기 연습 화면</title><style>
+:root{--navy:#1F3864;--blue:#2F5597;--sky:#DDEBF7;--line:#D6DCE5;--bg:#F4F6FA;--ink:#222;--gray:#666;--mark:#FFE36E;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Malgun Gothic',sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 16px 16px}
+.wrap{max-width:860px;margin:0 auto}
+h1{margin:0;font-size:22px;font-weight:900;letter-spacing:-.5px}
+.sub{font-size:16px;font-weight:700;color:#fff;margin:4px 0 2px;letter-spacing:-.3px}.sub b{color:#FFC000;font-weight:900}
+h1 small{font-size:12px;font-weight:500;color:#BBD0EE;margin-left:8px;letter-spacing:0}
+.src{font-size:12.5px;color:#C9D8EE;margin-top:4px}
+.sbox{display:flex;gap:8px;margin-top:14px}
+#q{flex:1;min-width:0;font:inherit;font-size:16.5px;line-height:1.5;padding:11px 14px;border-radius:10px;border:0;outline:3px solid transparent;resize:none;min-height:52px;max-height:160px}
+#q:focus{outline-color:#8EA9DB}
+#go{font:inherit;font-weight:700;font-size:16px;padding:0 18px;border:0;border-radius:10px;background:#FFC000;color:#1F3864;cursor:pointer}
+.filters{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pick{margin-top:16px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.pq{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:900;color:#1F3864;background:#FFC000;padding:6px 14px 6px 12px;border-radius:8px;box-shadow:0 2px 0 #C99700}
+.pq::before{content:"";width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #1F3864;margin-top:2px}
+.ph{font-size:12.5px;color:#C9D8EE}
+.f{font:inherit;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid #6F87A8;background:transparent;color:#DCE6F2;cursor:pointer}
+.f.on{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}
+.f.on[data-d]:not([data-d="-1"])::before{content:'✔ ';color:#2E7D32}
+main{padding:14px 16px 60px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.chips span{font-size:12.5px;color:var(--gray);margin-right:2px;align-self:center}
+.chip{font:inherit;font-size:13px;padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--blue);cursor:pointer}
+#guess{margin:0 0 12px}
+.gbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.best{background:#F3F8FF;border:3px solid #2F5597;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(47,85,151,.18)}
+.bh{font-size:14.5px;font-weight:900;color:#1F3864;margin-bottom:8px}.bh::before{content:'🔎 '}
+.bh .ai{background:#1F3864;color:#FFD966;border-radius:5px;padding:1px 7px;margin-right:5px;font-size:11.5px}
+.bt{font-size:16px;font-weight:700;line-height:1.5;color:#1F2A44}
+.bt .badge{vertical-align:2px;margin-right:4px}
+.bt .bpg{font-size:13px;color:#2F5597;font-weight:900;margin-left:6px;white-space:nowrap}
+.best .ans{background:#fff}
+.bbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.bopen{font:inherit;font-size:15px;font-weight:700;padding:10px 18px;border:0;border-radius:10px;background:#1F3864;color:#fff;cursor:pointer}
+.bnope{font:inherit;font-size:15px;font-weight:900;padding:10px 18px;border:0;border-radius:10px;background:#E8513D;color:#fff;cursor:pointer;box-shadow:0 3px 0 #A8321F}
+.bnope small{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:700;background:#FFD860;color:#5A3A00;border-radius:99px;padding:1px 7px;vertical-align:1px}
+.bnope:hover{filter:brightness(1.05)}
+.bsim{font-size:12.8px;color:#5B6B84;margin-top:9px;line-height:1.7}
+.bsim a{color:#2F5597;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.best.d0 .badge{} 
+.gh{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:7px}
+.gc{display:flex;flex-wrap:wrap;gap:6px}
+.con{font:inherit;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:99px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.con.off{background:#fff;color:#8A98AE;border-color:#C9D2DE;font-weight:500;text-decoration:line-through}
+.gw{font-size:12.5px;color:var(--gray);margin-top:8px;line-height:1.6}
+.gw b{color:#333;font-weight:500;background:#EEF2F8;border-radius:4px;padding:0 4px;margin-right:2px;white-space:nowrap}
+.why{font-size:12px;color:#8A98AE;margin-top:6px}
+.why b{color:#5B6B84;font-weight:500}
+.aib{margin-left:auto;font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;border:1.5px solid #FFC000;background:transparent;color:#FFD966;cursor:pointer}
+.aib.on{background:#FFC000;color:var(--navy)}
+.aib.loading{border-style:dashed;cursor:progress}
+.aib.fail{border-color:#F4B183;color:#F4B183}
+.ans{margin:7px 0 2px;padding:8px 10px;background:#FFF8E5;border-left:3px solid #FFC000;border-radius:6px;font-size:13.8px;line-height:1.65;color:#3A3A3A;word-break:keep-all;overflow-wrap:anywhere}
+.ans b{color:#843C0C;margin-right:4px}
+.aig{font-size:12.5px;color:#5B6B84;margin-top:8px;line-height:1.6}
+.aig b{color:#1F3864}
+.aitag{font-size:11px;font-weight:700;color:#7F6000;background:#FFF2CC;border-radius:4px;padding:1px 6px;margin-left:4px}
+.info{font-size:13.5px;color:var(--gray);margin:2px 0 10px}
+.info b{color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:box-shadow .15s}
+.card.d1{border-left-color:#C55A11}.card.d2{border-left-color:#548235}.card.d3{border-left-color:#7030A0}.card.d4{border-left-color:#BF8F00}.card.d5{border-left-color:#00838F}.card.d6{border-left-color:#0F6E56}.card.d7{border-left-color:#1F4E79}
+.card:hover{box-shadow:0 3px 12px rgba(31,56,100,.15)}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--sky);color:var(--navy)}
+.d1 .badge{background:#FBE5D6;color:#843C0C}.d2 .badge{background:#E2EFDA;color:#375623}.d3 .badge{background:#EADCF4;color:#5B2C83}.d4 .badge{background:#FFF2CC;color:#7F6000}.d5 .badge{background:#D9F2F2;color:#00616B}.d6 .badge{background:#D5EFE6;color:#0B5A46}.d7 .badge{background:#DDEBF7;color:#1F4E79}
+.path{font-size:12.5px;color:var(--gray);flex:1;min-width:0}
+.pg{font-size:14px;font-weight:900;color:var(--navy);white-space:nowrap}
+.d1 .pg{color:#843C0C}.d2 .pg{color:#375623}.d3 .pg{color:#5B2C83}.d4 .pg{color:#7F6000}.d5 .pg{color:#00616B}.d6 .pg{color:#0B5A46}.d7 .pg{color:#1F4E79}
+.ttl{font-size:15.5px;font-weight:700;margin:6px 0 2px;line-height:1.45}
+.snip{font-size:13.5px;line-height:1.65;color:#333;margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+.snip+.snip{border-top:1px dashed #E3E7EE;padding-top:4px}
+mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
+.more{display:block;margin:12px auto;font:inherit;font-size:14px;padding:9px 22px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.empty{text-align:center;color:var(--gray);padding:40px 10px;font-size:14.5px;line-height:1.8}
+footer{font-size:11.5px;color:#999;text-align:center;padding:10px}.ckbtnrow{margin:2px 0 8px}.ckbtn{font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid var(--navy,#0B3A6F);background:#fff;color:var(--navy,#0B3A6F);border-radius:9px;padding:7px 14px;cursor:pointer}.ckwrap{margin:0 0 14px}.ckcard{border:1.5px solid var(--navy,#0B3A6F);border-radius:12px;background:#fff;margin:0 0 8px;overflow:hidden}.ckcard>summary{cursor:pointer;padding:11px 14px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:15px;line-height:1.45;list-style:none}.ckcard>summary::-webkit-details-marker{display:none}.ckcard[open]>summary{background:#EAF1FA;border-bottom:1px solid #C9D8EE}.cktag{font-size:12px;font-weight:900;color:#fff;background:var(--navy,#0B3A6F);border-radius:6px;padding:2px 7px}.ckres{font-size:12.5px;font-weight:900;border-radius:6px;padding:2px 8px;color:#fff;background:#555}.ckres.gr{background:#2E7D32}.ckres.am{background:#B26A00}.ckres.rd{background:#C62828}.ckrn{padding:8px 14px 0;font-size:13.5px;color:#444}.cksec{padding:10px 14px 3px;font-size:12.5px;font-weight:900;color:var(--navy,#0B3A6F)}.cksec.no{color:#C62828}.ckit{padding:5px 14px;font-size:14.5px;line-height:1.55}.ckit label{display:flex;gap:7px;align-items:flex-start;cursor:pointer}.ckit input{margin-top:5px;width:17px;height:17px;flex:none}.ckit.no>span:first-child::before{content:'✖ ';color:#C62828}.ckit.note>span:first-child::before{content:'· '}.cksrcs{display:block;margin-top:1px}.cksrc{display:inline-block;font-size:11.5px;color:#0B3A6F;background:#EAF1FA;border-radius:5px;padding:1px 6px;margin:2px 4px 0 0;text-decoration:none;cursor:pointer}.cksrc.jb{background:#F3EFE6;color:#7a5b00;cursor:default}.cklocal{font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:#0B7285;border-radius:5px;padding:1px 6px;margin-left:6px}.ckfoot{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;align-items:center;padding:9px 14px 11px;font-size:11.5px;color:#888;border-top:1px dashed #D5DCE8;margin-top:6px}.ckcopy{font:inherit;font-size:13px;font-weight:800;border:0;background:var(--navy,#0B3A6F);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}.ckgrp{margin:0 0 14px}.ckgh{font-weight:900;color:var(--navy,#0B3A6F);margin:8px 2px}.ckgh small{font-weight:400;color:#888}.pghint{font-size:12.5px;color:var(--soft,#666);margin:8px 0 6px;line-height:1.55}.pghint b{color:var(--seal,#C8241F)}.pginfo{font-weight:700;margin:4px 0 8px}.pginfo small{font-weight:400;color:#888}.pgbad{font-size:13px;color:#8B1A1A;background:#FDECEA;border-radius:8px;padding:6px 10px;margin:0 0 8px}.pgcard{cursor:pointer}.pgopen{margin-top:8px;font:inherit;font-size:14.5px;font-weight:900;border:0;background:var(--navy,#0B3A6F);color:#fff;border-radius:10px;padding:9px 18px;cursor:pointer}
+
+.rank{position:relative;overflow:hidden;color:#fff;border-radius:18px;padding:16px 16px 14px;margin:4px 0 16px;
+ background:radial-gradient(120% 70% at 50% 0%,rgba(255,215,90,.22),transparent 60%),linear-gradient(165deg,#17213A 0%,#22325A 55%,#2E2610 100%);
+ border:2px solid #D4AF37;box-shadow:0 10px 28px rgba(16,24,48,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.rank::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,236,160,.16) 45%,transparent 60%);transform:translateX(-100%);animation:shine 5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.rank::before{animation:none;display:none}}
+.rank .hof{font-size:10.5px;letter-spacing:3px;color:#E9C766;font-weight:700;text-align:center}
+.rank h3{margin:2px 0 2px;text-align:center;font-size:21px;font-weight:900;letter-spacing:-.5px;background:linear-gradient(180deg,#FFF3C4,#E9B93A 60%,#B8860B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rank .hsub{text-align:center;font-size:11.5px;color:#C9D3E6;margin-bottom:12px}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:6px;margin:4px 0 10px}
+.pod .p{text-align:center;min-width:0}
+.pod .md{font-size:22px;line-height:1}
+.pod .p1 .md{font-size:28px}
+.pod .crown{font-size:18px;display:block;margin-bottom:3px}
+.pod .nm{font-size:12.5px;font-weight:700;margin:4px 0 2px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.25}
+.pod .p1 .nm{font-size:14px;color:#FFE38A}
+.pod .ct{font-size:11.5px;color:#C9D3E6}
+.pod .st{margin-top:6px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(233,199,102,.45);border-bottom:0;font-weight:900;color:#E9C766;display:flex;align-items:flex-start;justify-content:center;padding-top:4px;font-size:13px}
+.pod .p1 .st{height:58px;background:linear-gradient(180deg,rgba(255,215,90,.45),rgba(255,215,90,.10))}
+.pod .p2 .st{height:40px}.pod .p3 .st{height:28px}
+.pod .p.me .nm{text-decoration:underline;text-decoration-color:#E9C766;text-underline-offset:3px}
+.pod .p.none .nm{color:#8090AE;font-weight:500}
+.rank ol{margin:0;padding:0;list-style:none;border-top:1px solid rgba(233,199,102,.35)}
+.rank li{display:flex;align-items:center;gap:6px;font-size:13px;padding:5px 2px;border-bottom:1px dashed rgba(255,255,255,.12)}
+.rank li:last-child{border-bottom:0}
+.rank .rk{width:22px;text-align:center;font-weight:900;color:#E9C766;flex:none}
+.rank li .nm{flex:1;min-width:0;word-break:break-all;line-height:1.3}
+.rank li.none .nm,.rank li.none .ct{color:#7F8DAA}
+.rank li .ct{color:#C9D3E6;font-size:12px;flex:none}
+.rank li.me .nm{font-weight:700;color:#FFE38A}
+.rank .empty{font-size:13px;color:#DCE4F2;padding:10px 0 6px;text-align:center;line-height:1.6}
+.rank .empty b{font-size:30px;display:block}
+.rank .me-line{font-size:12.5px;color:#C9D3E6;margin-top:10px;padding-top:10px;border-top:1px solid rgba(233,199,102,.35);display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
+.rank .me-line b{color:#FFE38A}
+.rank button{font:inherit;font-size:12.5px;border:1px solid rgba(233,199,102,.7);background:transparent;color:#FFE38A;border-radius:99px;padding:4px 12px;cursor:pointer}
+.rank button.join{background:linear-gradient(180deg,#FFD860,#E0A800);border-color:#E0A800;color:#1F2A44;font-weight:900;padding:6px 16px;font-size:13.5px;box-shadow:0 2px 0 #9C7400}
+.rank input{font:inherit;font-size:13px;padding:5px 8px;border:1px solid #E9C766;border-radius:6px;width:140px;background:#fff;color:#222}
+.rank .note{font-size:11px;color:#9FB0CC;flex-basis:100%}
+@media (min-width:1320px){header,main,footer{padding-right:330px}.rank{position:fixed;top:18px;right:24px;width:290px;margin:0;z-index:5;max-height:calc(100vh - 36px);overflow:auto}}
+.gate{position:fixed;inset:0;z-index:20;background:rgba(12,18,34,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+.gate[hidden]{display:none}
+.nkbox{width:100%;max-width:400px;text-align:center;color:#fff;border-radius:20px;padding:26px 22px 22px;border:2px solid #D4AF37;
+ background:radial-gradient(120% 70% at 50% 0%,rgba(255,215,90,.25),transparent 60%),linear-gradient(165deg,#17213A 0%,#22325A 55%,#2E2610 100%);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.nkbox .gcrown{display:block;text-align:center;font-size:44px;line-height:1}
+.nkbox .hof{font-size:11px;letter-spacing:3px;color:#E9C766;font-weight:700;margin-top:8px}
+.nkbox h2{margin:4px 0 6px;font-size:23px;font-weight:900;background:linear-gradient(180deg,#FFF3C4,#E9B93A 60%,#B8860B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nkbox p{font-size:13.5px;color:#DCE4F2;line-height:1.6;margin:0 0 16px}
+.nkbox form{display:flex;gap:8px}
+.nkbox input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid #E9C766;outline:none;color:#222}
+.nkbox button{font:inherit;font-weight:900;font-size:15px;padding:0 18px;border:0;border-radius:10px;background:linear-gradient(180deg,#FFD860,#E0A800);color:#1F2A44;cursor:pointer;box-shadow:0 2px 0 #9C7400}
+.nkbox .gerr{min-height:18px;font-size:12.5px;color:#FF9C9C;margin-top:8px}
+.nkbox .gnote{font-size:11.5px;color:#9FB0CC;margin-top:6px;line-height:1.5}
+.fbbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:14.5px;line-height:1.6}
+.fbbar[hidden]{display:none}
+.fbbar.guide{background:#E8F5E9;border:3px solid #2E7D32;color:#1B4D20}
+.fbbar.guide b{color:#1B5E20}
+.fbbar .chip,.pickbar .chip{display:inline-block;font-weight:900;border-radius:99px;padding:1px 10px;margin:0 2px;white-space:nowrap}
+.chip.g{background:#2E7D32;color:#fff}.chip.y{background:#FFC000;color:#1F3864}
+.fbbar .fbtn{font:inherit;font-size:13.5px;font-weight:700;border:1px solid #9BBF9E;border-radius:99px;padding:6px 14px;background:#fff;color:#1B4D20;cursor:pointer}
+.fbbar.done{background:#E2EFDA;border:2px solid #70AD47;color:#375623}
+.fbbar.warn{background:#FCE4D6;border:2px solid #C55A11;color:#843C0C}
+.card .pk{display:none;margin-top:10px;font:inherit;font-size:14.5px;font-weight:900;border:0;background:#2E7D32;color:#fff;border-radius:10px;padding:9px 18px;cursor:pointer;box-shadow:0 3px 0 #1B5E20;animation:pkpulse 1.6s ease-in-out infinite}
+body.pickmode .card .pk{display:inline-block}
+body.pickmode .card{outline:2px dashed #66BB6A;outline-offset:2px}
+@keyframes pkpulse{0%,100%{box-shadow:0 3px 0 #1B5E20,0 0 0 0 rgba(46,125,50,.45)}50%{box-shadow:0 3px 0 #1B5E20,0 0 0 8px rgba(46,125,50,0)}}
+.vb.pkv{display:none;background:#FFC000;color:#1F3864;font-weight:900;font-size:15px;animation:pkpulse2 1.6s ease-in-out infinite}
+@keyframes pkpulse2{0%,100%{box-shadow:0 0 0 0 rgba(255,192,0,.7)}50%{box-shadow:0 0 0 8px rgba(255,192,0,0)}}
+body.pickmode .vb.pkv{display:inline-flex}
+@media (prefers-reduced-motion:reduce){.card .pk,.vb.pkv{animation:none}}
+.pickbar{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;width:min(760px,calc(100% - 24px));background:#1B5E20;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);align-items:center;gap:10px;font-size:14px;line-height:1.55}
+body.pickmode .pickbar{display:flex}
+.pickbar .pi{font-size:22px;flex:none}
+.pickbar .pt{flex:1}.pickbar .pt b{display:block;font-size:15px}
+.pickbar button{font:inherit;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;flex:none}
+#viewer{position:fixed;inset:0;background:#525659;display:none;flex-direction:column;z-index:10}
+#viewer.open{display:flex}
+.vbar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:6px;padding:8px 10px;flex-wrap:wrap}
+.vbar .vt{flex:1;min-width:140px;font-size:14px;font-weight:700;line-height:1.3}
+.vbar .vt small{display:block;font-weight:400;font-size:11.5px;color:#C9D8EE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb{font:inherit;font-size:14px;font-weight:700;min-width:38px;height:36px;padding:0 10px;border:0;border-radius:8px;background:#2F5597;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.vb.x{background:#FFC000;color:var(--navy)}
+#vscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 0}
+#pagebox{position:relative;margin:0 auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.4)}
+#pagebox canvas{display:block}
+.hl{position:absolute;background:rgba(255,220,0,.2);pointer-events:none;border-radius:2px}#pagebox.nohl .hl{display:none}.vb.fsw.off{background:#55627a}
+#vmsg{color:#fff;text-align:center;padding:40px 10px;font-size:14px}
+@media (max-width:560px){h1{font-size:19px}h1 small{display:block;margin:2px 0 0}#q{font-size:16px}.vbar .vt{order:-1;flex-basis:100%}}
+.card .qcn{font-size:12.5px;color:#2F5597;margin-top:4px;font-weight:600}
+.oldn{margin:6px 0 2px;padding:7px 10px;background:#FDECEA;border-left:3px solid #D32F2F;border-radius:6px;font-size:13px;color:#8B1A1A;line-height:1.5;cursor:pointer}.oldn u{font-weight:700;white-space:nowrap}.oldn.twn{background:#EAF1FA;border-left-color:#0B3A6F;color:#0B3A6F}
+.gsubs{margin-top:8px;border-top:1px dashed #cfd6e4;padding-top:6px}.gsubs .sh{font-size:12.5px;color:#666;margin-bottom:3px}
+.gsub{margin:3px 0;border-radius:6px;background:#F4F6FB;padding:5px 9px}.gsub summary{cursor:pointer;font-size:14px;font-weight:600;color:#2a2a2a;list-style-position:inside}.gsub[open]{background:#EEF2FA}.gsub .ans,.gsub .snip{font-size:13.2px}
+.ask{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px;padding:9px 11px;background:#FFF4E0;border:2px solid #F0A030;border-radius:10px;font-size:14px}.ask span{width:100%;font-weight:700;color:#7A4A00}.ask button{border:1px solid #E08A00;background:#fff;color:#7A4A00;border-radius:16px;padding:5px 12px;font-size:14px;font-weight:700;cursor:pointer}.ask button small{color:#B26B00;font-weight:600}.ask.on{background:#EAF2FF;border-color:#2F5597}.ask.on span{width:auto}.ask.on button{border-color:#2F5597;color:#2F5597}
+
+:root{--paper:#FFFFFF;--gov:#0B3A6F;--cell:#EEF1F5;--rule:#AEB7C4;--ink:#1A1F29;--soft:#5A6372;--seal:#C8241F}
+html,body{background:#E6E9EE;color:var(--ink)}
+header{background:var(--paper);color:var(--ink);padding-top:0;padding-bottom:0;border-bottom:3px double var(--gov)}
+header .wrap{border-left:1px solid var(--rule);border-right:1px solid var(--rule);padding:22px 22px 18px;background:#fff}
+h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:28px;color:var(--gov);letter-spacing:-.5px;border-bottom:2px solid var(--gov);padding-bottom:8px;display:flex;align-items:baseline;gap:10px}
+h1 small{color:var(--soft);font-family:'Noto Sans KR';font-size:12.5px;font-weight:500;margin-left:auto}
+.sub{color:var(--ink);font-family:'Noto Serif KR',serif;font-weight:600;font-size:16px;margin-top:10px}.sub b{color:var(--seal)}
+.src{color:var(--soft);font-size:12.5px;line-height:1.65}
+.sbox{margin-top:16px;gap:0;border:1px solid var(--gov)}
+.sbox::before{content:'민원 내용';flex:none;width:92px;background:var(--cell);border-right:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--gov)}
+#q{border-radius:0;outline:0;font-size:16.5px}
+#q:focus{background:#FBFCFE}
+#go{border-radius:0;background:var(--gov);color:#fff;font-weight:700;padding:0 26px}
+.pick{margin-top:14px;border:1px solid var(--rule);border-bottom:0;background:var(--cell);padding:7px 10px;gap:4px 10px}
+.pq{background:none;box-shadow:none;color:var(--gov);padding:0;font-size:13.5px}.pq::before{display:none}
+.ph{color:var(--soft)}.ph b{color:var(--gov)!important}
+.filters{margin-top:0;border:1px solid var(--rule);padding:8px 10px;gap:4px 14px}
+.f{border:0;border-radius:0;background:none;color:var(--ink);padding:4px 2px;font-size:13.5px}
+.f::before{content:'☐ ';color:var(--soft)}
+.f.on{background:none;color:var(--gov);font-weight:700}
+.f.on::before,.f.on[data-d]:not([data-d="-1"])::before{content:'☑ ';color:var(--seal)}
+main .wrap{background:transparent}
+.chips span{color:var(--soft)}
+.chip{border-radius:0;border:1px solid var(--rule);color:var(--gov);background:#fff}
+.gbox{border-radius:0;border:1px solid var(--rule)}
+.gh{color:var(--gov)}
+.con{border-radius:0;background:var(--gov);border-color:var(--gov)}.con.off{border-radius:0}
+
+.best{border-radius:0;border:1px solid var(--gov);box-shadow:none;background:#fff;padding:0;overflow:hidden}
+.bh{background:var(--gov);color:#fff;margin:0;padding:8px 14px;font-size:13.5px}.bh::before{content:''}
+.best>*:not(.bh){margin-left:16px;margin-right:16px}
+.bt{margin-top:12px;font-size:17px;padding-right:96px;position:relative}
+.best{position:relative}.bt{position:static!important}.bt .bpg{position:absolute;right:18px;top:8px;width:74px;height:74px;border:3px solid var(--seal);border-radius:50%;color:var(--seal);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:17px;font-weight:900;transform:rotate(-8deg);margin:0;background:#fff}
+.bbtns{margin-bottom:14px}
+.bsim{margin-bottom:12px}
+.bopen{border-radius:0;background:var(--gov)}
+.bnope{border-radius:0;background:#fff;color:var(--seal);border:1px solid var(--seal);box-shadow:none}
+.bnope small{background:var(--seal);color:#fff}
+
+.card{border-radius:0;border:1px solid var(--rule);border-left:1px solid var(--rule);padding:0;box-shadow:none;margin-bottom:14px;position:relative;background:#fff}
+.card:hover{box-shadow:none;background:#FBFCFE;z-index:1;outline:1px solid var(--gov)}
+.card .top{background:var(--cell);border-bottom:1px solid var(--rule);padding:6px 90px 6px 14px;gap:10px}
+.badge{border-radius:0;background:#fff!important;border:1px solid currentColor;font-weight:700}
+.card>*:not(.top){margin-left:14px;margin-right:14px}
+.card .ttl{margin-top:10px;padding-right:86px;font-size:16px}
+.pg{position:absolute;right:14px;top:-9px;width:62px;height:62px;border:2.5px solid var(--seal)!important;border-radius:50%;color:var(--seal)!important;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:15px;font-weight:900;transform:rotate(-8deg);background:#fff;z-index:2}
+.ans{border-radius:0;border-left:3px solid var(--gov);background:var(--cell);margin-bottom:6px}
+.ans b{color:var(--gov)}
+.why{margin-bottom:10px}
+.gsubs,.qcn,.oldn{margin-bottom:8px}
+.gsub{border-radius:0}
+mark{background:#FFF0A6}
+.ask{border-radius:0;background:#fff;border:1px solid var(--gov)}.ask span{color:var(--gov)}.ask button{border-radius:0;border-color:var(--gov);color:var(--gov)}
+.more{border-radius:0;border-color:var(--gov);color:var(--gov);margin-top:16px}
+
+.rank{background:#fff;color:var(--ink);border:1px solid var(--gov);border-radius:0;box-shadow:none;padding:0 0 12px}
+.rank::before{display:none}.rank .hof{display:none}
+.rank h3{background:var(--gov);-webkit-background-clip:initial;background-clip:initial;color:#fff;margin:0;padding:9px 14px;text-align:left;font-size:16px;font-family:'Noto Serif KR',serif}
+.rank .hsub{color:var(--soft);text-align:left;padding:6px 14px 0;margin-bottom:6px}
+.rank>*:not(h3):not(.hsub){margin-left:12px;margin-right:12px}
+.pod .st{border-radius:0;background:var(--cell);border:1px solid var(--rule);color:var(--gov)}
+.pod .p1 .st{background:#fff;border:2.5px solid var(--seal);color:var(--seal)}
+.pod .p1 .nm{color:var(--seal)}
+.pod .ct,.rank li .ct{color:var(--soft)}
+.rank ol{border-top:1px solid var(--gov)}
+.rank li{border-bottom:1px solid #E1E5EB}
+.rank .rk{color:var(--gov)}
+.rank li.none .nm,.rank li.none .ct,.pod .p.none .nm{color:#A3ABB8}
+.rank .me-line{border-top:1px solid var(--rule);color:var(--soft)}.rank .me-line b{color:var(--gov)}
+.rank button{border-radius:0;border-color:var(--gov);color:var(--gov)}
+footer{color:var(--soft)}
+
+.best{background:var(--gov);color:#fff;border:0;border-left:8px solid var(--seal)}
+.bh{background:transparent;color:#BFD2EA;font-size:14px;padding:14px 16px 0;font-weight:700}
+.bt{color:#fff;margin-top:6px}
+.best .badge{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.6)}
+.best .ans{background:rgba(255,255,255,.1);border-left:3px solid #fff;color:#EEF3FA}
+.best .ans b{color:#FFD45C}
+.best mark{background:rgba(255,212,92,.35);color:#fff}
+.bt .bpg{border-color:var(--seal);color:var(--seal);background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.bopen{background:#fff;color:var(--gov);font-weight:900}
+.bnope{background:var(--seal);border-color:var(--seal);color:#fff}
+.bnope small{background:#fff;color:var(--seal)}
+.bsim{color:#BFD2EA}.bsim a{color:#fff}
+@media (max-width:600px){.sbox::before{display:none}}
+.best .bh{padding-right:104px}
+
+
+.nkbox{background:#fff;color:var(--ink);border:1px solid var(--gov);border-top:6px solid var(--gov);border-radius:0;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.nkbox .hof{display:none}
+.nkbox h2{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--gov);font-family:'Noto Serif KR',serif}
+.nkbox p{color:var(--soft)}.nkbox p b{color:var(--seal)!important}
+.nkbox input{border:1px solid var(--gov);border-radius:0}
+.nkbox button{background:var(--gov);color:#fff;border-radius:0;box-shadow:none}
+.nkbox .gnote{color:var(--soft)}.nkbox .gerr{color:var(--seal)}
+.gate{background:rgba(11,30,58,.78)}
+.fbbar{border-radius:0}.fbbar .fbtn{border-radius:0}
+.pickbar{border-radius:0}.pickbar button{border-radius:0}
+.vbar{background:var(--gov)}.vb{border-radius:0}
+.f:focus-visible,.chip:focus-visible,button:focus-visible,#q:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+
+.rank button.join{background:var(--gov);color:#fff;border-color:var(--gov);box-shadow:none;border-radius:0}
+
+.notebar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 14px}
+.notebar button{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border:1px solid var(--gov);background:#fff;color:var(--gov);cursor:pointer}
+.notebar button:hover{background:var(--cell)}
+.notebar span{font-size:12.5px;color:var(--soft)}
+.nbox{border:1px solid #B08A2E;background:#FFFBEF;margin:0 0 12px}
+.nbh{background:#F3E6C2;color:#5A4410;font-weight:700;font-size:14px;padding:8px 14px;border-bottom:1px solid #D9C48A}.nbh small{font-weight:500;color:#7A6020}
+.note{padding:12px 16px;border-bottom:1px dashed #D9C48A}.note:last-child{border-bottom:0}
+.nsrc{font-size:12.5px;color:#6B5A2A}.nsrc b{display:inline-block;margin-left:4px;padding:1px 8px;border:1px solid #9A7A26;color:#5A4410;background:#fff}
+.ntt{font-size:16px;font-weight:700;margin:6px 0 4px;color:var(--ink)}
+.nbd{font-size:14px;line-height:1.7;color:#2C2A24;word-break:keep-all;overflow-wrap:anywhere}
+.nwarn{margin-top:8px;font-size:13px;font-weight:700;color:var(--seal)}
+.nmeta{margin-top:6px;font-size:12px;color:#8A7A50;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.nrep{margin-left:auto;font:inherit;font-size:12px;border:1px solid #C9B98A;background:#fff;color:#7A6020;padding:3px 10px;cursor:pointer}.nrep.ask2{border-color:var(--seal);color:var(--seal)}
+.nform{width:100%;max-width:520px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:var(--ink);border:1px solid var(--gov);border-top:6px solid var(--gov);padding:20px 22px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.nfh{font-family:'Noto Serif KR',serif;font-weight:900;font-size:21px;color:var(--gov)}
+.nfi{font-size:13.5px;line-height:1.65;color:var(--soft);margin:8px 0 14px}.nfi b{color:var(--seal)}
+.nform label{display:block;font-size:13.5px;font-weight:700;color:var(--gov);margin-bottom:10px}
+.nform label small{font-weight:500;color:var(--soft);margin-left:4px}
+.nform input,.nform textarea,.nform select{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;font-weight:400;padding:9px 10px;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:0}
+.nform textarea{resize:vertical}
+.nerr{min-height:20px;font-size:13px;color:var(--seal);font-weight:700}
+.nbtns{display:flex;gap:8px;margin-top:6px}
+.nbtns button{font:inherit;font-size:15px;font-weight:700;padding:10px 20px;border:1px solid var(--gov);cursor:pointer;border-radius:0}
+#nsave{background:var(--gov);color:#fff}#nclose{background:#fff;color:var(--gov)}
+
+.fnote{font-weight:700}.fnote small{font-weight:700;color:var(--seal);margin-left:2px}.fnote.on small{color:var(--seal)}
+.nempty{padding:22px 16px;text-align:center;font-size:14px;line-height:1.7;color:#6B5A2A}
+.nmore{display:block;width:calc(100% - 32px);margin:12px 16px;font:inherit;font-size:14px;font-weight:700;padding:10px;border:1px solid #9A7A26;background:#fff;color:#5A4410;cursor:pointer}
+.nhint{padding:0 16px 10px;font-size:12px;color:#8A7A50}.nhint:empty{display:none}
+
+.nflag{display:inline-block;margin-left:8px;padding:2px 9px;border:1.5px solid #C8241F;background:#FFF1EF;color:#C8241F;font-weight:900;font-size:13px}
+.nflag.hot{background:#C8241F;color:#fff}
+.note.hot{background:#FFF4F2}
+.nrep.done{cursor:default;border-color:#C9B98A;color:#8A7A50;background:#FAF6E8}
+.nrep:disabled{opacity:.6}
+.nsort{float:right;font:inherit;font-size:12px;border:1px solid #9A7A26;background:#fff;color:#5A4410;padding:3px 10px;cursor:pointer}
+
+:root{--ink:#1D1D1F;--soft:#6E6E73;--bg:#F5F5F7;--hair:rgba(0,0,0,.08);--acc:#0071E3;--acc2:#0058B0;--acct:#E8F1FD;--gray2:#E8E8ED;--red:#D70015;--redt:#FFECEE;--sh:0 0 0 1px rgba(0,0,0,.05),0 2px 14px rgba(0,0,0,.05);--sh2:0 0 0 1px rgba(0,0,0,.06),0 10px 32px rgba(0,0,0,.09)}
+html,body{background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+header{background:transparent;border-bottom:0;padding:0}
+header .wrap{background:transparent;border:0;padding:34px 20px 6px}
+h1{font-family:inherit;font-size:38px;font-weight:700;letter-spacing:-.035em;color:var(--ink);border:0;padding:0;margin:0;gap:12px}
+h1 small{font-family:inherit;font-size:14px;font-weight:500;color:var(--soft);margin-left:0;letter-spacing:0}
+.sub{font-family:inherit;font-size:19px;font-weight:600;color:var(--ink);margin:6px 0 0;letter-spacing:-.025em}.sub b{color:var(--acc)}
+.src{font-size:13.5px;line-height:1.7;color:var(--soft);margin-top:8px;max-width:640px}
+.sbox{margin-top:20px;gap:8px;border:0;background:#fff;border-radius:22px;padding:8px;box-shadow:var(--sh2);align-items:stretch}
+.sbox::before{content:none;display:none}
+#q{border-radius:14px;background:transparent;font-size:17px;padding:12px 14px;min-height:56px;outline:0;color:var(--ink)}
+#q:focus{background:transparent}
+#q::placeholder{color:#A1A1A6}
+#go{border-radius:15px;background:var(--acc);color:#fff;font-weight:600;font-size:17px;padding:0 28px;min-height:56px;transition:background .15s,transform .1s}
+#go:hover{background:var(--acc2)}#go:active{transform:scale(.97)}
+.pghint{font-size:13px;color:var(--soft);margin:14px 2px 10px;line-height:1.65}.pghint b{color:var(--ink);font-weight:600}
+.ckbtnrow{margin:0 0 14px}
+.ckbtn,.notebar button{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:12px;background:var(--acct);color:var(--acc);padding:11px 18px;cursor:pointer;transition:background .15s}
+.ckbtn:hover,.notebar button:hover{background:#D6E7FB}
+.pick{margin-top:6px;border:0;background:none;padding:0;gap:2px 10px}
+.pq{font-size:15px;font-weight:700;color:var(--ink);background:none;padding:0}
+.ph{font-size:13px;color:var(--soft)}.ph b{color:var(--ink)!important;font-weight:600}
+.filters{border:0;padding:6px 0 4px;margin-top:2px;gap:8px}
+.f{font-size:14.5px;font-weight:500;padding:8px 16px;border-radius:99px;border:0;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--hair);transition:background .15s}
+.f:hover{background:#EDEDF0}
+.f::before,.f.on::before,.f.on[data-d]:not([data-d="-1"])::before{content:none;display:none}
+.f.on{background:var(--ink);color:#fff;font-weight:600;box-shadow:none}
+.fnote small{color:var(--acc);font-weight:700}.fnote.on small{color:#fff}
+.aib{display:none}
+main{padding:14px 20px 80px}
+main .wrap{background:transparent}
+.notebar{margin:4px 0 14px}.notebar span{font-size:13px;color:var(--soft)}
+.chips{gap:8px;margin:2px 0 16px}.chips span{font-size:13px;color:var(--soft)}
+.chip{border-radius:99px;border:0;background:#fff;color:var(--ink);padding:8px 14px;font-size:13.5px;box-shadow:0 0 0 1px var(--hair);transition:background .15s}
+.chip:hover{background:#EDEDF0}
+.info{color:var(--soft);font-size:14px}.info b{color:var(--ink)}
+
+.best{background:#1D1D1F;color:#fff;border:0;border-left:0;border-radius:26px;padding:22px 24px 20px;box-shadow:0 14px 44px rgba(0,0,0,.2);margin-bottom:14px}
+.best>*:not(.bh){margin-left:0;margin-right:0}
+.bh{background:transparent;color:#A1A1A6;font-size:13.5px;font-weight:600;padding:0;margin:0 0 10px}.best .bh{padding:0}
+.bh .ai{background:rgba(255,255,255,.14);color:#fff}
+.bt{font-size:20px;font-weight:650;line-height:1.5;color:#fff;margin-top:0;letter-spacing:-.025em}
+.best .badge{background:rgba(255,255,255,.14)!important;color:#fff!important;border:0;border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:600}
+.best .badge::before{display:none}
+.bt .bpg{position:static;display:inline-block;width:auto;height:auto;transform:none;margin:0 0 0 10px;border:0;border-radius:99px;background:var(--acc);color:#fff;padding:2px 13px;font-family:inherit;font-size:18px;font-weight:700;box-shadow:none;vertical-align:1px}
+.best .ans{background:rgba(255,255,255,.08);border:0;border-left:0;border-radius:14px;color:#F5F5F7;padding:12px 14px}
+.best .ans b{color:#fff}.best mark{background:rgba(255,214,10,.32);color:#fff}
+.bbtns{gap:10px;margin-top:16px;margin-bottom:6px}
+.bopen{border-radius:13px;background:var(--acc);color:#fff;font-size:16px;font-weight:600;padding:13px 24px;transition:background .15s}.bopen:hover{background:#0A84FF}
+.bnope{border-radius:13px;background:rgba(255,255,255,.14);color:#fff;border:0;box-shadow:none;font-size:15px;font-weight:600;padding:13px 20px}
+.bnope small{background:rgba(255,255,255,.22);color:#fff}
+.bsim{color:#A1A1A6;margin-bottom:0}.bsim a{color:#2997FF}
+
+.card{background:#fff;border:0;border-left:0;border-radius:20px;padding:18px 20px;margin-bottom:12px;box-shadow:var(--sh);transition:box-shadow .2s,transform .2s}
+.card:hover{background:#fff;outline:0;box-shadow:var(--sh2);transform:translateY(-1px)}
+.card .top{background:none;border:0;padding:0 0 2px;gap:10px}
+.card>*:not(.top){margin-left:0;margin-right:0}
+.badge{background:none!important;border:0;border-radius:0;padding:0;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.badge::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.path{font-size:13px;color:var(--soft)}
+.card .pg,.pg{position:static;width:auto;height:auto;transform:none;border:0!important;border-radius:99px;background:var(--acct);color:var(--acc)!important;padding:5px 15px;font-family:inherit;font-size:17px;font-weight:700;display:inline-block;font-variant-numeric:tabular-nums;z-index:auto;margin-left:auto}
+.card .ttl{margin-top:10px;padding-right:0;font-size:17px;font-weight:650;line-height:1.5;letter-spacing:-.02em}
+.snip{color:#3A3A3C}.snip+.snip{border-top:1px solid var(--hair)}
+.ans{border:0;border-left:0;border-radius:12px;background:var(--bg);padding:10px 14px;color:#3A3A3C}.ans b{color:var(--ink)}
+.aitag{border-radius:99px;background:var(--acct);color:var(--acc)}
+.why{color:#6E6E73}
+mark{background:rgba(255,214,10,.4);border-radius:3px}
+.qcn{color:var(--acc)}
+.oldn{border-left:0;border-radius:12px;background:var(--redt);color:#B3261E}
+.oldn.twn{background:var(--acct);color:#0A4FA3;border-left:0}
+.gsubs{border-top:1px solid var(--hair)}
+.gsub{border-radius:12px;background:var(--bg)}.gsub[open]{background:#EFEFF2}.gsub summary{color:var(--ink)}
+.gbox{border-radius:18px;border:0;box-shadow:var(--sh);padding:14px 16px}
+.con{border-radius:99px;background:var(--acc);border:0}.con.off{background:#fff;color:#6E6E73;box-shadow:0 0 0 1px var(--hair);border:0}
+.gw b{background:var(--bg)}
+.more{border:0;border-radius:13px;background:var(--acct);color:var(--acc);font-size:15px;font-weight:600;padding:13px 32px;margin-top:16px}.more:hover{background:#D6E7FB}
+.ask{border-radius:18px;border:0;background:#fff;box-shadow:var(--sh);padding:12px 14px}.ask span{color:var(--ink)}
+.ask button{border-radius:99px;border:1px solid var(--acc);color:var(--acc);background:#fff;font-weight:600}.ask button small{color:var(--soft)}
+.ask.on{background:var(--acctt,#F2F7FE)}.ask.on button{border-color:var(--acc);color:var(--acc)}
+.empty{color:var(--soft)}
+
+.ckwrap{margin:0 0 16px}
+.ckcard{border:0;border-radius:20px;background:#fff;box-shadow:var(--sh)}
+.ckcard>summary{padding:15px 18px}
+.ckcard[open]>summary{background:var(--acct);border-bottom:0}
+.cktag{background:var(--acc);border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:600}
+.ckres{border-radius:99px;font-weight:600;padding:3px 11px}
+.cksec{color:var(--ink);font-size:13.5px;padding:14px 18px 4px}.cksec.no{color:var(--red)}
+.ckit{padding:6px 18px}.ckit input{accent-color:var(--acc)}
+.ckit.no>span:first-child::before{color:var(--red)}
+.cksrc{background:var(--bg);color:var(--acc);border-radius:99px;padding:2px 10px}.cksrc.jb{color:var(--soft)}
+.cklocal{background:#0B7285;border-radius:99px;padding:1px 8px}
+.ckfoot{border-top:1px solid var(--hair);padding:12px 18px 14px;color:#6E6E73}
+.ckcopy{background:var(--acc);border-radius:12px;padding:10px 18px;font-size:14px;font-weight:600}
+.ckgh{color:var(--ink)}
+.famcard .ckit.famrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.famcard .famcond{font-weight:600}.famwhy{flex-basis:100%;color:var(--soft);font-size:13px;line-height:1.5}
+.cktag.fam{background:#5B6CFF}.faminf{background:#FFF3CD;color:#8A6D00;border-radius:99px;padding:2px 9px;font-size:12px;margin-left:6px}
+.famrule{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:14px 18px;margin:0 0 12px;line-height:1.9;font-size:15px}.famgrp{margin:0 0 10px}.famgrp>summary{cursor:pointer;font-weight:700;padding:12px 4px;font-size:16px}.famgrp[open]>summary{margin-bottom:4px}
+.fr{margin:0 0 14px}.fr-key{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#0A5FD8,#2E86FF);border-radius:22px;padding:16px 20px;color:#fff;box-shadow:0 8px 20px rgba(10,95,216,.25);margin-bottom:14px}.fr-pin{font-size:30px;flex:none}.fr-key small{display:inline-block;background:#FFD84D;color:#5B4A00;font-weight:800;font-size:12.5px;border-radius:99px;padding:3px 10px;margin-bottom:6px}.fr-kt{font-size:20px;font-weight:800;line-height:1.4;letter-spacing:-.3px}.fr-hl{color:#FFE066;border-bottom:3px solid #FFE066;padding-bottom:1px}
+.fr-step{border-radius:22px;padding:16px 18px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);border:2.5px solid}.fr-q{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:10px}.fr-q i{width:28px;height:28px;border-radius:50%;color:#fff;font-style:normal;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.fr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.fr-chips span{background:#F2F2F7;border-radius:99px;padding:5px 12px;font-size:14.5px;font-weight:600}.fr-chips span.sub{background:#EAF1FF;color:#0A4FB3}
+.fr-res{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;border-radius:14px;padding:11px 15px;color:#fff}.fr-res b{font-size:18px}.fr-res span{font-size:14px;opacity:.95}.fr-sm{font-size:13.5px;color:#7A5200;margin-top:9px;line-height:1.5}
+.fr-step.s1{border-color:#2E9E4F}.s1 .fr-q i,.s1 .fr-res{background:#2E9E4F}.fr-step.s2{border-color:#E08A00}.s2 .fr-q i,.s2 .fr-res{background:#E08A00}.fr-step.s3{border-color:#D9372B}.s3 .fr-q i,.s3 .fr-res{background:#D9372B}
+.fr-no{color:#6E6E73;font-size:13.5px;font-weight:700;margin:8px 0 8px 6px}
+.fr-ex{margin-top:12px;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.fr-ex h4{font-size:15.5px;font-weight:800;margin-bottom:6px}.fr-ex>div{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid #EEE;font-size:14.5px;line-height:1.5}.fr-ex>div:first-of-type{border-top:0}.fr-ex em{font-style:normal;color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:3px 10px;white-space:nowrap;flex:none}.fr-ex em.g{background:#2E9E4F}.fr-ex em.a{background:#E08A00}
+.fr-note{background:#FFF8E1;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.55;color:#5B4A00;margin-top:8px}.fr>.cksrcs{margin-top:10px}
+.fammore{font-size:14px;color:var(--soft);padding:2px 6px 8px}.famall2{font:inherit;color:var(--acc);background:none;border:0;text-decoration:underline;cursor:pointer}
+.pginfo{font-size:15px}.pgbad{border-radius:12px}
+.pgopen{background:var(--acc);border-radius:13px;padding:12px 22px;font-weight:600}
+
+.rank{background:#fff;color:var(--ink);border:0;border-radius:24px;box-shadow:var(--sh2);padding:0 0 16px;overflow:hidden}
+.rank h3{background:none;color:var(--ink);font-family:inherit;font-size:20px;font-weight:700;padding:20px 20px 0;margin:0;text-align:left;letter-spacing:-.03em}
+.rank .hsub{color:var(--soft);padding:4px 20px 0;margin-bottom:10px;text-align:left}
+.rank>*:not(h3):not(.hsub){margin-left:18px;margin-right:18px}
+.pod .st{border:0;border-radius:12px 12px 0 0;background:var(--bg);color:var(--soft)}
+.pod .p1 .st{border:0;background:var(--acct);color:var(--acc)}
+.pod .p1 .nm{color:var(--acc)}.pod .ct,.rank li .ct{color:var(--soft)}
+.rank ol{border-top:1px solid var(--hair)}.rank li{border-bottom:1px solid var(--hair)}
+.rank .rk{color:var(--soft)}.rank li.me .nm{color:var(--acc)}
+.rank .me-line{border-top:1px solid var(--hair);color:var(--soft)}.rank .me-line b{color:var(--ink)}
+.rank button{border-radius:99px;border:1px solid var(--acc);color:var(--acc);background:#fff;font-weight:600}
+.rank button.join{background:var(--acc);color:#fff;border:0;border-radius:99px;box-shadow:none;padding:8px 18px}
+.rank input{border-radius:10px;border:1px solid #D2D2D7}
+
+.gate{background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nkbox,.nform{background:#fff;color:var(--ink);border:0;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+.nkbox .gcrown{display:none}
+.nkbox h2,.nfh{font-family:inherit;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.nkbox p,.nfi,.nkbox .gnote{color:var(--soft)}.nkbox p b{color:var(--acc)!important}.nfi b{color:var(--red)}
+.nkbox input,.nform input,.nform textarea,.nform select{border:1px solid #D2D2D7;border-radius:12px;background:#fff}
+.nkbox input:focus,.nform input:focus,.nform textarea:focus,.nform select:focus{outline:3px solid rgba(0,113,227,.28);border-color:var(--acc)}
+.nkbox button,#nsave{background:var(--acc);color:#fff;border:0;border-radius:12px;box-shadow:none;font-weight:600}
+#nclose{background:var(--gray2);color:var(--ink);border:0;border-radius:12px}
+.nform label{color:var(--ink)}.nerr,.nkbox .gerr{color:var(--red)}
+.nbtns button{border-radius:12px}
+.fbbar{border-radius:18px;border:0}
+.fbbar.guide{background:#E8F5EC;border:0;color:#14532D}.fbbar.guide b{color:#14532D}
+.fbbar.done{background:#E8F5EC;border:0;color:#14532D}.fbbar.warn{background:#FFF1E0;border:0;color:#8A4B00}
+.fbbar .fbtn{border:0;border-radius:99px;background:#fff;color:#14532D;box-shadow:0 0 0 1px rgba(20,83,45,.2)}
+.card .pk{border-radius:13px;background:#248A3D;box-shadow:none;animation:none;font-weight:600}
+body.pickmode .card{outline:2px solid #34C759;outline-offset:2px}
+.vb.pkv{background:var(--acc);color:#fff;animation:none}
+.pickbar{background:#1D1D1F;border-radius:20px}.pickbar button{border-radius:99px}
+.nbox{border:0;border-radius:20px;background:#FFF9EC;box-shadow:0 0 0 1px rgba(160,120,20,.16);overflow:hidden}
+.nbh{background:#FBEFCB;border-bottom:0}
+.nsrc b{border:0;border-radius:99px;background:#fff}
+.nrep,.nsort{border-radius:99px;border:1px solid #C9B98A}
+.nmore{border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(160,120,20,.25)}
+.nflag{border-radius:99px}
+
+#viewer{background:#3A3A3C}
+.vbar{background:rgba(29,29,31,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.vb{border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.vb.x{background:var(--acc);color:#fff}.vb.fsw.off{background:rgba(255,255,255,.07);opacity:.75}
+#pagebox{box-shadow:0 6px 30px rgba(0,0,0,.45)}
+footer{color:#6E6E73}
+.f:focus-visible,.chip:focus-visible,button:focus-visible,#q:focus-visible,a:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:2px}
+@media (max-width:560px){h1{font-size:30px}header .wrap{padding:26px 16px 4px}main{padding:12px 16px 80px}.sub{font-size:17px}.best{padding:18px 18px 16px;border-radius:22px}.bt{font-size:18px}.sbox{border-radius:20px}#go{padding:0 20px}}
+@media (prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
+
+.rank .empty{color:var(--soft)}.rank .empty b{color:var(--ink)}
+@media (max-width:700px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px;-webkit-overflow-scrolling:touch}.filters::-webkit-scrollbar{display:none}.f{flex:none;white-space:nowrap}}
+
+header{padding:0 20px}header .wrap{padding:34px 0 6px}
+.card .top{flex-wrap:wrap;row-gap:4px}.card .path{order:3;flex:1 0 100%;font-size:12.5px;line-height:1.5}
+.gh{color:var(--ink);font-size:14px}
+@media (max-width:560px){header{padding:0 16px}header .wrap{padding:26px 0 4px}}
+@media (min-width:1320px){header,main,footer{padding-right:330px}}
+
+:root{--soft:#4A4A4F}
+body>*:not(#viewer):not(script){zoom:1.1}
+h1{font-size:46px}h1 small{font-size:16px;color:var(--soft)}
+.sub{font-size:22px}
+.src{font-size:15.5px;line-height:1.75;color:var(--soft);max-width:720px}
+#q{font-size:18px}#go{font-size:18px}
+.pghint{font-size:14.5px;line-height:1.75;color:var(--soft)}
+.ckbtn,.notebar button{font-size:16px}
+.pq{font-size:17px}.ph{font-size:14.5px;line-height:1.7;color:var(--soft)}
+.f{font-size:15.5px}
+.chips span,.notebar span{font-size:14.5px;color:var(--soft)}.chip{font-size:15px}
+.info{font-size:15.5px;color:var(--soft)}
+.path{font-size:14px;color:var(--soft)}.badge{font-size:14px}
+.card .pg,.pg{font-size:18px}
+.card .ttl{font-size:18px}
+.snip{font-size:15.5px;line-height:1.75;color:#2C2C2E}.ans{font-size:15.5px;line-height:1.75;color:#2C2C2E}
+.why{font-size:13.5px;color:var(--soft)}.qcn{font-size:14px}.oldn{font-size:14.5px}
+.gsub summary{font-size:15px}.gsub .ans,.gsub .snip{font-size:14.5px}
+.gh{font-size:15px}.gw{font-size:14px;color:var(--soft)}.con{font-size:14.5px}
+.bt{font-size:21px}.bh{font-size:14.5px;color:#C7C7CC}.bsim{font-size:14px;color:#C7C7CC}
+.bopen,.bnope{font-size:17px}.more{font-size:16px}
+.ask{font-size:15px}.ask button{font-size:15px}
+.ckit{font-size:15.5px;line-height:1.65}.cksec{font-size:14.5px}.cksrc{font-size:13px}.ckrn{font-size:14.5px;color:var(--soft)}
+.ckfoot{font-size:13px;color:var(--soft)}.ckcard>summary{font-size:16px}.ckcopy{font-size:15px}
+.rank li{font-size:14px}.rank .hsub,.pod .ct,.rank li .ct{font-size:13px;color:var(--soft)}
+.nfi,.nkbox p{font-size:15px}.nkbox .gnote{font-size:13px}.nform label{font-size:14.5px}
+.nbd{font-size:15px}.nsrc{font-size:13.5px}.ntt{font-size:17px}
+footer{font-size:13px;color:#636366;line-height:1.7}
+.fbbar{font-size:15.5px}
+@media (max-width:560px){h1{font-size:36px}.sub{font-size:19px}header .wrap{padding-top:24px}.bt{font-size:19px}}
+
+.cksrc.jb{background:transparent;border:1px dashed #C7C7CC;color:var(--soft);cursor:default}
+a.cksrc::after{content:' ›';font-weight:700}
+.cksrcs::before{content:'근거 ';font-size:12.5px;color:var(--soft);margin-right:2px}
+
+.pickbar{display:none!important}
+.best.amb{background:#fff;color:#1D1D1F;border:1.5px solid #D2D2D7;box-shadow:none}
+.best.amb .bh{color:#6E6E73}.best.amb .badge{background:#F2F2F7!important;color:#1D1D1F!important}
+.best.amb .ans{background:#F5F5F7;color:#1D1D1F}.best.amb .ans b{color:#1D1D1F}.best.amb mark{background:#FFE58F;color:#1D1D1F}
+.best.amb .bnope{background:#F2F2F7;color:#1D1D1F}.best.amb .bsim{color:#6E6E73}.best.amb .bsim a{color:var(--acc)}
+.lowc{background:#FFF8E5;border:1px solid #F0D58A;border-radius:18px;padding:16px 18px;margin-bottom:14px;font-size:16px;line-height:1.65;color:#1D1D1F}
+.lowc b{display:block;font-size:17px;margin-bottom:2px}
+.lowfb,.empty .lowfb{display:inline-block;margin-top:12px;font:inherit;font-size:15px;font-weight:600;border:0;border-radius:13px;padding:11px 20px;background:#1D1D1F;color:#fff;cursor:pointer}
+.empty .lowfb{display:block}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1D1D1F;color:#fff;font-size:15px;line-height:1.5;padding:12px 18px;border-radius:14px;z-index:60;max-width:min(92vw,520px);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+#totop{position:fixed;right:16px;bottom:18px;z-index:40;font:inherit;font-size:15px;font-weight:600;border:0;border-radius:99px;padding:13px 20px;background:var(--acc);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+
+.ckcard:not([open])>summary::after{content:' · 눌러서 펼치기 ▾';color:var(--acc);font-size:14px;font-weight:600}
+.qhint{display:none}
+@media (max-width:700px){
+#viewer.open{flex-direction:column-reverse}
+.vbar{gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+.vb{height:46px;min-width:46px;font-size:15px;padding:0 14px}
+.vbar .vt{flex-basis:100%;order:-1}
+#vclose{order:-1;margin-left:auto}
+}
+
+.ckbtn.seob{margin-left:6px}
+#seosik{position:fixed;inset:0;z-index:50;background:#3A3A3C;display:flex;flex-direction:column;zoom:1!important}
+#seosik[hidden]{display:none}
+#seosik .sbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(29,29,31,.96);color:#fff}
+#seosik .st{flex:1;font-size:17px;font-weight:700}#seosik .st small{display:block;font-size:13px;font-weight:500;color:#C7C7CC;margin-top:2px}
+#seosik button{font:inherit;cursor:pointer}
+#seosik .sx{height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:16px;font-weight:600}
+#seosik .stabs{display:flex;gap:8px;padding:8px 12px;background:#2C2C2E}
+#seosik .stabs button{flex:1;height:44px;border:0;border-radius:12px;background:#48484A;color:#fff;font-size:16px;font-weight:600}
+#seosik .stabs button.on{background:#fff;color:#1D1D1F}
+#seosik .schips{display:flex;gap:8px;padding:8px 12px;overflow-x:auto;background:#2C2C2E;-webkit-overflow-scrolling:touch}
+#seosik .schips button{flex:none;white-space:nowrap;height:40px;padding:0 14px;border:0;border-radius:99px;background:#48484A;color:#fff;font-size:15px}
+#seosik .schips button.on{background:var(--acc)}
+#seosik .sview{flex:1;overflow:auto;background:#525659;-webkit-overflow-scrolling:touch;text-align:center}
+#seosik .sview img{max-width:none;height:auto;display:inline-block;background:#fff;vertical-align:top;cursor:zoom-in}
+#seosik .sview.fit{display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px}
+#seosik .sview.fit img{height:100%;width:auto;max-width:100%;object-fit:contain;cursor:zoom-in}
+#seosik .sview:not(.fit) img{cursor:zoom-out}
+#seosik .smsg{color:#fff;padding:40px 20px;font-size:17px;line-height:1.6}
+#seosik .sact{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(29,29,31,.96)}
+#seosik .sact button{height:46px;min-width:46px;padding:0 14px;border:0;border-radius:12px;background:#48484A;color:#fff;font-size:15px;font-weight:600}
+#seosik .sact button:disabled{opacity:.35}
+#seosik .sact .pr{background:var(--acc);flex:1 1 40%}#seosik .sact .pr2{background:#fff;color:#1D1D1F;flex:1 1 40%}
+@media (min-width:900px){
+#seosik{display:grid;grid-template-columns:330px 1fr;grid-template-rows:auto auto 1fr auto}
+#seosik[hidden]{display:none}
+#seosik .sbar{grid-column:1/3;grid-row:1}
+#seosik .stabs{grid-column:1;grid-row:2;padding:10px 12px 4px}
+#seosik .schips{grid-column:1;grid-row:3;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:6px 12px 12px}
+#seosik .schips button{white-space:normal;text-align:left;height:auto;min-height:46px;padding:8px 16px;border-radius:14px;font-size:16px}
+#seosik .sview{grid-column:2;grid-row:2/4}
+#seosik .sact{grid-column:1/3;grid-row:4}
+#seosik .sact .pr,#seosik .sact .pr2{flex:0 0 220px}
+#seosik .sview.fit{padding:12px}
+}
+body.seoopen{overflow:hidden}
+#printarea{display:none}
+.seolink{font:inherit;font-size:15px;font-weight:600;border-radius:99px;padding:9px 16px;cursor:pointer;background:#fff;color:var(--acc);border:1.5px solid var(--acc);margin-right:8px}
+@media print{
+ body>*:not(#printarea){display:none!important}
+ #printarea{display:block!important;zoom:1!important}
+ #printarea img{display:block;width:100%;height:auto;break-after:page;page-break-after:always}
+ #printarea img:last-child{break-after:auto;page-break-after:auto}
+ @page{size:A4;margin:8mm}
+}
+
+
+.books-wrap{margin:16px 0 4px}
+.bhint{font-size:14px;color:var(--soft);margin:0 2px 6px}
+.filters{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;align-items:start;border:0;padding:8px 0 4px;margin:0}
+.filters .f{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:8px 0 9px;border:0;border-radius:16px;background:transparent;font:inherit;color:var(--ink);cursor:pointer;text-align:center;transition:background .15s;box-shadow:none;width:auto}
+.filters .f .ic{display:block;width:46px;line-height:0}
+.filters .f .ic svg{width:46px;height:auto;display:block;overflow:visible;transition:transform .15s}
+.filters .f:hover .ic svg{transform:translateY(-2px)}
+.filters .f.on .ic svg{transform:translateY(-4px)}
+.filters .f .yr{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-top:4px;line-height:1.2;min-height:15px}
+.filters .f .bl{display:block;font-size:12px;font-weight:600;line-height:1.28;word-break:keep-all;color:#555;min-height:0}
+.filters .f.on,.filters .f.fnote.on,.filters .f[data-d="-1"].on{background:rgba(0,113,227,.09)}
+.filters .f.on .bl{color:var(--ink);font-weight:800}.filters .f.on .yr{color:var(--acc)}
+.filters .f .tg{transform:rotate(var(--t,0deg));transform-origin:26px 30px;transition:transform .15s}
+.filters .f.on .tg{transform:none}
+.filters .f .shd{transform-origin:26px 55px;transition:transform .15s,opacity .15s}
+.filters .f.on .shd{transform:scale(.72,1);opacity:.08}
+.filters .f .sp{opacity:0;transition:opacity .15s}.filters .f.on .sp{opacity:1}
+.filters .f.fnote small{background:#E5E5EA;color:var(--soft);border-radius:99px;padding:0 6px;font-size:11px;font-weight:700}
+@media (max-width:700px){.filters{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:4px;overflow:visible;margin-right:0;padding-right:0;-webkit-mask-image:none;mask-image:none}.filters .f{white-space:normal}}
+.pghint{margin:10px 2px 8px;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+.tools button,.tools .ckbtn,.tools #noteopen{font:inherit!important;font-size:13.5px!important;font-weight:600!important;border:1px solid #D2D2D7!important;border-radius:99px!important;background:#fff!important;color:#1D1D1F!important;padding:8px 14px!important;margin:0!important;box-shadow:none!important;cursor:pointer}
+.tools button:hover{background:#F2F2F7!important}
+@media (min-width:1900px){
+ .tools{position:fixed;left:28px;top:190px;flex-direction:column;align-items:stretch;width:200px;gap:8px;z-index:5}
+ .tools button{border-radius:14px!important;text-align:left;line-height:1.4;padding:10px 14px!important}
+}
+.chips{gap:8px;margin:14px 0 14px}
+.chips .chip{font-size:14.5px;padding:8px 14px}
+.chips span{font-size:14px;color:var(--soft);margin-right:2px}
+.pick,.pq,.ph{display:none!important}
+.notebar{display:none}
+.fnote small:empty{display:none}
+.tools button{word-break:keep-all}
+@media (min-width:1900px){.tools{width:230px}}
+#totop[hidden]{display:none}
+.sbox.shake{box-shadow:0 0 0 3px #FF3B30;transition:box-shadow .2s}
+#toast{z-index:70}
+
+.cktag,.cksrc,.cksrc.jb,.path,.why,.hsub,.empty,.nm,.st,.ct,.me-line,small,.gnote,footer,.qcn,.sh,.ckres,.aib{font-size:14px}.hof{font-size:13px}
+.cksrcs::before{font-size:14px}
+a.cksrc,.cksrc.jb{padding:6px 12px;min-height:36px;display:inline-flex;align-items:center;margin:4px 6px 4px 0}
+.ckit input[type=checkbox]{width:24px;height:24px;flex:none}
+
+
+.recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 2px 2px;font-size:13.5px}
+.recent[hidden]{display:none}
+.recent .rl{color:var(--soft);font-weight:600}
+.recent .rc{font:inherit;font-size:13px;font-weight:600;border:1px solid #D2D2D7;background:#fff;color:#1D1D1F;border-radius:99px;padding:5px 12px;cursor:pointer;word-break:keep-all}
+.recent .rc:hover{background:#F2F2F7}
+.recent .rx{font:inherit;font-size:12.5px;border:0;background:none;color:var(--soft);cursor:pointer;text-decoration:underline;padding:4px}
+details.bsim>summary,details.gw>summary{cursor:pointer;list-style:none;font-weight:600}
+details.bsim>summary::-webkit-details-marker,details.gw>summary::-webkit-details-marker{display:none}
+details.bsim>summary::after,details.gw>summary::after{content:" ▾"}
+details.bsim[open]>summary::after,details.gw[open]>summary::after{content:" ▴"}
+details.bsim>div{margin-top:6px}
+details.gw>summary{color:var(--soft)}
+details.gw>div{margin-top:4px}
+.a2hs{margin:14px auto 0;max-width:560px;font-size:13px;color:var(--soft);text-align:center}
+.a2hs summary{cursor:pointer;list-style:none;font-weight:600;display:inline-block;padding:6px 14px;border:1px solid #D2D2D7;border-radius:99px;background:#fff;color:#1D1D1F}
+.a2hs summary::-webkit-details-marker{display:none}
+.a2hs div{margin-top:10px;line-height:1.7;text-align:left;background:#fff;border-radius:14px;padding:12px 16px}
+.bback{font:inherit;font-size:15px;font-weight:700;padding:10px 18px;border:1.5px solid #D2D2D7;border-radius:10px;background:#fff;color:#1D1D1F;cursor:pointer}
+.bback:hover{background:#F2F2F7}
+.best .bbtns .bback{border-radius:13px;font-size:15px;padding:13px 20px;border:0}
+.lowc .bback,.pginfo .bback{font-size:14px;padding:6px 14px;margin-right:8px;border-radius:99px;color:var(--acc);border-color:var(--acc)}
+.lowc .bback{margin:8px 8px 0 0}
+@media (max-width:560px){.best .bbtns{gap:8px}.best .bbtns button{padding:12px 14px;font-size:15px}}
+.nbox .bback{margin:0 0 10px;display:block}
+
+
+.pgtip{margin:14px 0 10px;padding:13px 16px 14px;border-radius:16px;background:linear-gradient(135deg,#EAF2FF,#F3EEFF);border:2px solid #2B7BFF;box-shadow:0 4px 14px rgba(43,123,255,.16)}
+.pgtip-h{display:flex;align-items:center;gap:8px;font-size:17px;color:#0B3A8F;margin-bottom:9px}
+.pgtip-h b{font-weight:800}.pgtip-ic{font-size:20px}
+.pgtip-new{background:#FF5A3C;color:#fff;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;letter-spacing:.02em}
+.pgtip-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:15px;color:#222;line-height:1.5}
+.pgtip-s{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:99px;padding:6px 13px 6px 7px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pgtip-s i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#2B7BFF;color:#fff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pgtip-s b{color:#0B5BE0;font-weight:800;background:linear-gradient(transparent 62%,#FFE36E 62%)}
+.pgtip-ar{color:#2B7BFF;font-weight:800;font-size:18px}
+.pgtip-ex{color:#4A4A4F;font-size:14.5px}
+.pgtip code{font:inherit;font-weight:800;background:#0B3A8F;color:#fff;padding:2px 9px;border-radius:8px;margin-left:3px}
+@media (max-width:560px){.pgtip-ar{display:none}.pgtip-b{flex-direction:column;align-items:flex-start}}
+
+
+.grels{margin-top:10px;border-top:1px solid var(--hair,#E5E5EA);padding-top:8px}
+.gnext{padding:6px 2px 2px;margin:18px 0 10px}.gnext .grel{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05)}.gnext .grel:hover{background:#E6EEFF}.gnmore{display:none;font:inherit;font-size:14px;font-weight:700;color:#0B5BE0;background:none;border:0;padding:8px 4px;cursor:pointer}
+.gnext .sh{font-size:14.5px;font-weight:700;color:var(--ink,#222);margin:0 0 8px 2px}.gnext .sh b{color:#0B5BE0}.gnext .sh small{font-weight:400;color:var(--soft,#666);font-size:12.5px}
+.grels .sh{font-size:13px;color:var(--soft,#666);margin:0 0 5px 2px}.grels .sh b{color:#0B5BE0;font-weight:800}
+.grel{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:14.5px;color:var(--ink,#222);background:var(--bg,#F4F6FA);border:0;border-radius:10px;padding:8px 10px;margin:4px 0;cursor:pointer;min-height:38px}
+.grel:hover,.grel:focus-visible{background:#E6EEFF;outline:none}
+.grel .gb{flex:none;font-size:11.5px;font-weight:700;color:#fff;background:#8E8E93;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.grel.d0 .gb{background:#3B82F6}.grel.d1 .gb{background:#F0932B}.grel.d2 .gb{background:#34A853}.grel.d3 .gb{background:#9B6BDF}.grel.d4 .gb{background:#E0A800}.grel.d5 .gb{background:#22A6B3}.grel.d6 .gb{background:#2E9E7A}.grel.d7 .gb{background:#E5534B}
+.grel .gp{flex:none;font-weight:800;font-size:13.5px;color:#0B3A8F;white-space:nowrap}
+.grel .gt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.grel .ga{flex:none;color:#8E8E93;font-weight:800}
+.grel .gs{font-weight:400;color:var(--soft,#555)}
+@media (max-width:560px){.grel{flex-wrap:wrap;gap:4px 8px}.grel .gt{flex:1 1 100%;order:3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.grel .ga{margin-left:auto;order:2}.gnext:not(.all) .gx{display:none}.gnext:not(.all) .gnmore{display:inline-block}}
+
+
+.fh{margin:0 0 14px}
+.fh-entry{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink,#1D1D1F);background:#fff;border:0;border-radius:20px;padding:14px 18px;box-shadow:var(--sh,0 2px 14px rgba(0,0,0,.06));cursor:pointer}
+.fh-entry:hover{box-shadow:0 0 0 2px #0071E3,0 6px 18px rgba(0,113,227,.15)}
+.fh-tag{flex:none;font-size:12.5px;font-weight:800;color:#6A5AE0;background:#EFECFF;border-radius:99px;padding:4px 11px}
+.fh-et{flex:1;min-width:0}.fh-et b{display:block;font-size:17px}.fh-et small{display:block;font-size:13.5px;color:var(--soft,#6E6E73);margin-top:1px}
+.fh-go{flex:none;background:#0071E3;color:#fff;font-weight:800;font-size:15.5px;border-radius:12px;padding:10px 16px}
+.fh-panel{background:#fff;border-radius:24px;padding:18px 20px 20px;box-shadow:0 0 0 2px #0071E3,0 10px 30px rgba(0,113,227,.12)}
+.fh-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fh-x{font:inherit;font-size:14px;font-weight:700;color:var(--soft,#6E6E73);background:var(--bg,#F5F5F7);border:0;border-radius:99px;padding:6px 12px;cursor:pointer}
+.fh-prog{display:flex;gap:6px;margin-bottom:14px}.fh-prog i{flex:1;height:6px;border-radius:9px;background:#E8E8ED}.fh-prog i.on{background:#0071E3}
+.fh-q{font-size:21px;font-weight:800;line-height:1.35;margin:0 0 4px}.fh-q u{text-decoration:none;background:linear-gradient(transparent 62%,#FFE36E 62%)}
+.fh-hint{font-size:14px;color:var(--soft,#6E6E73);margin:0 0 14px}
+.fh-sofar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.fh-sofar span{font-size:13.5px;font-weight:700;background:#E8F1FD;color:#0058B0;border-radius:99px;padding:5px 11px}
+.fh-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.fh-opts.fh-3{grid-template-columns:repeat(3,1fr)}
+.fh-o{font:inherit;font-size:16px;font-weight:700;color:var(--ink,#1D1D1F);background:var(--bg,#F5F5F7);border:0;border-radius:14px;padding:13px 10px;min-height:54px;cursor:pointer;line-height:1.3}
+.fh-o small{display:block;font-size:12px;font-weight:500;color:var(--soft,#6E6E73);margin-top:2px}
+.fh-o:hover,.fh-o:focus-visible{background:#0071E3;color:#fff;outline:none}.fh-o:hover small,.fh-o:focus-visible small{color:#DCEBFF}
+.fh-o.fh-sp{grid-column:1/-1;background:#fff;border:1.5px dashed #C7C7CC;color:var(--soft,#6E6E73);font-size:14.5px;min-height:46px}
+.fh-o.fh-sp:hover{background:#F5F5F7;color:var(--ink,#1D1D1F)}
+.fh-o.fh-mr{grid-column:1/-1;background:#E8F1FD;color:#0058B0;min-height:50px}.fh-o.fh-mr small{color:#3A6FB5}
+body:has(.fh-panel) #totop{display:none}
+.fh-back{font:inherit;font-size:14.5px;font-weight:700;color:#0071E3;background:none;border:0;padding:12px 2px 0;cursor:pointer}
+.fh-res{border-radius:18px;padding:16px 18px 14px;color:#fff;margin-bottom:6px}.fh-res.gr{background:#1E9E4A}.fh-res.am{background:#DC8400}.fh-res.rd{background:#D70015}.fh-res.nn{background:#6E6E73}
+.fh-big{font-size:30px;font-weight:900;line-height:1.15}.fh-sub{font-size:14.5px;opacity:.95;margin-top:5px}
+.fh-sec{font-size:13.5px;font-weight:800;color:var(--soft,#6E6E73);margin:14px 0 6px}
+.fh-inf{display:inline-block;font-size:12px;font-weight:800;color:#8A5A00;background:#FFE9B0;border-radius:99px;padding:3px 10px;margin-left:6px}
+.fh-why{background:var(--bg,#F5F5F7);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.6}
+.fh-do{background:#FFF8E1;border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.6;font-weight:600}
+.fh-alt{background:#E9F8EE;border-radius:14px;padding:11px 14px;font-size:14.5px;line-height:1.55;color:#14532D}
+.fh-srcs{display:flex;flex-wrap:wrap;gap:8px}.fh-srcs .fh-src{font-size:14px;font-weight:700;color:#0058B0;background:#E8F1FD;border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none}
+.fh-foot{display:flex;gap:10px;margin-top:16px}.fh-foot button{flex:1;font:inherit;font-weight:800;font-size:15.5px;border:0;border-radius:14px;padding:12px;cursor:pointer}.fh-a{background:#0071E3;color:#fff}.fh-b{background:var(--bg,#F5F5F7);color:var(--ink,#1D1D1F)}
+.fh-cards{margin-top:12px}.fh-note{font-size:13px;color:var(--soft,#6E6E73);margin:14px 2px 0;line-height:1.6}
+@media (max-width:560px){.fh-entry{flex-wrap:wrap;gap:8px 10px;padding:14px}.fh-go{width:100%;text-align:center}.fh-panel{padding:16px 14px 18px;border-radius:20px}.fh-opts{grid-template-columns:1fr 1fr}.fh-opts.fh-3{grid-template-columns:1fr}.fh-q{font-size:19px}.fh-big{font-size:26px}.fh-foot{flex-direction:column}}
+.jd-rule{background:#FFF8E1;border-radius:14px;padding:11px 14px;font-size:14.5px;line-height:1.6;margin:0 0 14px;font-weight:600}.jd-rule b{color:#B3261E}.jd-rule small{display:block;font-weight:500;color:#6E6E73;font-size:12.5px;margin-top:3px}
+.fh-chk{background:var(--bg,#F5F5F7);border-radius:14px;padding:8px 14px}.fh-chk>div{font-size:15px;line-height:1.5;padding:5px 0;display:flex;gap:8px}.fh-chk>div::before{content:'☐';color:#0071E3;font-weight:900;flex:none}.fh-chk>div.opt::before{content:'△';color:#DC8400}.fh-chk small{display:block;color:#6E6E73;font-size:12.5px}
+.jd-ev{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;margin-left:6px}.jd-ev.d{color:#14532D;background:#DDF3E4}.jd-ev.i{color:#8A5A00;background:#FFE9B0}
+.jd-loc{font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:#0B7285;border-radius:5px;padding:1px 6px;margin-left:4px}.jd-inf{font-style:normal;font-size:11.5px;font-weight:800;color:#8A5A00;background:#FFE9B0;border-radius:99px;padding:1px 8px;margin-left:4px}
+.fh-alt small{display:block;color:#3F6B4F;margin-top:4px;font-size:12.5px}
+#ffam{display:none!important}
+.jd-key{display:flex;gap:10px;align-items:flex-start;background:#FFF4CC;border:2px solid #F2B300;border-radius:14px;padding:11px 14px;margin:0 0 14px}.jd-pin{font-size:22px;line-height:1.2}.jd-key b{display:block;font-size:17px;font-weight:900;color:#1D1D1F;margin-bottom:2px}.jd-key span:not(.jd-pin){display:block;font-size:14.5px;line-height:1.55;color:#4A3B00;font-weight:600}.jd-key .jd-key2{margin-top:6px;background:#fff;border-radius:9px;padding:6px 10px;font-size:14px!important;color:#1D1D1F!important}.jd-key .jd-key2 b{display:inline!important;font-size:inherit!important;color:#B3261E!important}.jd-key u{text-decoration:none;font-weight:900;color:#B3261E;background:linear-gradient(transparent 58%,#FFD84D 58%)}
+.jd-c1 .fh-o{grid-column:1/-1;text-align:left;padding:13px 16px}.jd-c1 .fh-o.fh-sp{text-align:center}.jd-c1{grid-template-columns:1fr!important}
+.fh-q+.jd-grp{margin-top:12px}.jd-new{font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:#D6407F;border-radius:99px;padding:2px 8px;margin-left:4px;white-space:nowrap}.jd-law{color:#0A5FD8;font-weight:700;text-decoration:underline}.jd-one small{display:block;margin-top:4px;font-size:12.5px;font-weight:500}.jd-gn{margin:-2px 0 7px;font-size:12.8px;color:#6E6E73}.jd-c1 .fh-o b{display:block;font-size:16px}.jd-c1 .fh-o small{margin-top:2px}.jd-tb{border-radius:16px;overflow:hidden;border:1.5px solid #E3E3E8;margin:0 0 12px}.jd-tb .r{display:grid;grid-template-columns:128px 1fr;border-top:1.5px solid #E3E3E8}.jd-tb .r:first-child{border-top:0}
+.jd-tb .who{padding:10px 12px;font-weight:800;font-size:15px;line-height:1.35;display:flex;flex-direction:column;justify-content:center}.jd-tb .who small{font-size:12.5px;font-weight:700;opacity:.85}
+.jd-tb .res{padding:9px 12px;font-size:14.5px;line-height:1.45}.jd-tb .res b{display:block;font-size:16.5px;margin-bottom:1px}.jd-tb .res small{display:block;color:#6E6E73;font-size:12.8px}
+.jd-tb .g .who{background:#E6F6EB;color:#14532D}.jd-tb .g .res b{color:#1E9E4A}.jd-tb .a .who{background:#FFF1D6;color:#7A4A00}.jd-tb .a .res b{color:#C47400}.jd-tb .x .who{background:#FDE6E8;color:#8E0F1B}.jd-tb .x .res b{color:#D70015}
+.jd-tbn{background:#FFF4CC;border:2px solid #F2B300;border-radius:12px;padding:9px 12px;font-size:14.5px;font-weight:700;line-height:1.5}.jd-tbn u{text-decoration:none;color:#B3261E;font-weight:900;background:linear-gradient(transparent 58%,#FFD84D 58%)}
+.jd-grp{margin:0 0 12px}.jd-grp .gh{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900;margin:0 0 7px}.jd-grp .gh i{font-style:normal;font-size:12px;font-weight:800;color:#fff;border-radius:99px;padding:3px 10px}
+.jd-grp.me .gh i{background:#1E9E4A}.jd-grp.fam .gh i{background:#DC8400}.jd-grp.oth .gh i{background:#8E8E93}.jd-grp .fh-opts{gap:8px}.jd-grp.me .fh-o{background:#E6F6EB}.jd-grp.fam .fh-o{background:#FFF1D6}.jd-grp.oth .fh-o{background:#F0F0F3}
+.jd-grp .fh-o:hover,.jd-grp .fh-o:focus-visible{background:#0071E3}
+.jd-v{border-radius:18px;padding:16px 18px 14px;color:#fff}.jd-v.gr{background:#1E9E4A}.jd-v.am{background:#DC8400}.jd-v.rd{background:#D70015}.jd-v .who{font-size:14.5px;font-weight:700;opacity:.95;margin-bottom:3px}.jd-v .big{font-size:29px;font-weight:900;line-height:1.15}
+.jd-why{margin:12px 2px 0;font-size:15.5px;line-height:1.55;font-weight:600}
+.jd-todo{margin:12px 0 0;background:#FFF8E1;border-radius:14px;padding:10px 14px}.jd-todo h5{margin:0 0 5px;font-size:13.5px;color:#6E6E73;font-weight:800}.jd-todo ol{margin:0;padding-left:22px;font-size:15.5px;line-height:1.6;font-weight:700}
+.jd-ck{margin:12px 0 0;background:#F5F5F7;border-radius:14px;padding:8px 14px}.jd-ck h5{margin:2px 0 4px;font-size:13.5px;color:#6E6E73;font-weight:800}.jd-ck>div{font-size:15px;line-height:1.5;padding:4px 0;display:flex;gap:8px}.jd-ck>div::before{content:'☐';color:#0071E3;font-weight:900;flex:none}.jd-ck>div.opt::before{content:'△';color:#DC8400}.jd-ck small{display:block;color:#6E6E73;font-size:12.5px}
+.jd-one{margin:10px 0 0;background:#E9F8EE;border-radius:12px;padding:9px 13px;font-size:14.5px;line-height:1.55;color:#14532D;font-weight:600}.jd-one small{display:block;color:#3F6B4F;margin-top:4px;font-size:12.5px;font-weight:500}
+.jd-note{margin:10px 2px 0;font-size:13px;color:#6E6E73;line-height:1.5}.jd-evl{margin:14px 2px 6px;font-size:13px;font-weight:800;color:#6E6E73}
+.jf-cta{position:relative;display:flex;align-items:center;gap:18px;width:100%;border:0;cursor:pointer;border-radius:26px;padding:30px 30px 26px;margin:14px 0 18px;color:#fff;font:inherit;text-align:left;background:linear-gradient(135deg,#0A5FD8,#2E86FF);box-shadow:0 14px 30px rgba(10,95,216,.42),0 0 0 5px rgba(46,134,255,.22)}
+.jf-cta .bd{position:absolute;top:-14px;left:26px;background:#FFD60A;color:#1D1D1F;font-size:15px;font-weight:900;border-radius:99px;padding:5px 14px;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.jf-cta .ic{font-size:48px;flex:none}.jf-cta b{display:block;font-size:30px;font-weight:900;letter-spacing:-.5px}.jf-cta small{display:block;font-size:16px;opacity:.97;margin-top:4px}
+.jf-cta .go{margin-left:auto;background:#FFD60A;color:#1D1D1F;border-radius:99px;padding:16px 34px;font-size:24px;font-weight:900;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.jf-t{font-size:14px;font-weight:800;color:#6E6E73;margin:0 0 8px 4px}
+.fr-key{background:#fff!important;color:#1D1D1F!important;box-shadow:none!important;border:1.5px solid #E3E3E8;padding:13px 18px!important}.fr-key small{background:#F2F2F7!important;color:#6E6E73!important}.fr-key .fr-hl{color:#1D1D1F!important;border-bottom:3px solid #FFD84D!important}.fr-key small.s2{display:block;background:none!important;padding:0!important;font-size:13.5px;margin-top:4px;font-weight:600}.fr-pin{font-size:22px!important}
+.fr-step{border:1.5px solid #E3E3E8!important;box-shadow:none!important;padding:13px 16px!important}
+.fr-step .fr-res{background:#F5F5F7!important;color:#1D1D1F!important;padding:9px 14px!important}.fr-step .fr-res span{opacity:1!important;color:#3A3A3C}
+.fr-step.s1 .fr-res b{color:#1E9E4A}.fr-step.s2 .fr-res b{color:#C47400}.fr-step.s3 .fr-res b{color:#D70015}
+.fr-step.s1 .fr-q i{background:#1E9E4A!important}.fr-step.s2 .fr-q i{background:#DC8400!important}.fr-step.s3 .fr-q i{background:#D70015!important}
+.fr-chips span.sub{background:#F2F2F7!important;color:#1D1D1F!important}.fr-sm{color:#6E6E73!important}
+.fr-note{background:#F5F5F7!important;color:#3A3A3C!important}.fr-ex{box-shadow:none!important;border:1.5px solid #E3E3E8}.fr-ex em{background:#F2F2F7!important}.fr-ex em.g{color:#1E9E4A!important}.fr-ex em.a{color:#C47400!important}
+@media(max-width:640px){.jf-cta{gap:10px;padding:26px 16px 18px;flex-wrap:wrap}.jf-cta .ic{font-size:34px}.jf-cta b{font-size:23px}.jf-cta small{font-size:13.5px}.jf-cta .go{margin-left:0;width:100%;text-align:center;font-size:20px;padding:12px 20px}}
+.cbx{border:1.5px dashed #B0B0B8;border-radius:12px;padding:12px 16px;margin:10px 0 12px;background:#FAFAFC;font-size:14.5px;line-height:1.6;text-align:center}.cbx b{display:block;font-size:16px;letter-spacing:6px;margin-bottom:4px}.cbx small{display:block;color:#6E6E73;font-size:12.5px;margin-top:6px;text-align:left}
+.cb2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}.cb2>div{background:#F5F5F7;border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.55}.cb2 h5{margin:0 0 4px;font-size:13.5px;color:#6E6E73;font-weight:800}
+@media(max-width:640px){.cb2{grid-template-columns:1fr}}
+.cb-ex{margin:12px 0;background:#fff;border:1.5px solid #E3E3E8;border-radius:16px;padding:0 16px}.cb-ex>summary{cursor:pointer;padding:12px 0;font-size:15.5px;font-weight:800;color:#0A5FD8;list-style:none}.cb-ex>summary::-webkit-details-marker{display:none}.cb-ex>summary::before{content:'▸ ';}.cb-ex[open]>summary::before{content:'▾ '}.cb-ex>summary small{font-weight:600;color:#6E6E73}
+.cb-ext{padding:0 0 12px}.cb-exg{margin:0 0 10px}.cb-exg h6{margin:0 0 4px;font-size:13.5px;font-weight:800;color:#6E6E73}.cb-exg>div{display:flex;flex-wrap:wrap;gap:2px 10px;padding:5px 0;border-top:1px solid #F0F0F3;font-size:14.5px;line-height:1.5}.cb-exg>div span{color:#6E6E73;font-size:13.5px}.cb-exn{margin:6px 0 0;font-size:12.5px;color:#6E6E73;line-height:1.5}
+.fh-foot .fh-b+.fh-b{margin-left:8px}
+.cbh{margin:10px 0 12px;border:1.5px solid #E3E3E8;border-radius:16px;padding:12px 16px;background:#fff}.cbh h6{margin:0 0 6px;font-size:15px;font-weight:900}
+.cbh-r{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid #F0F0F3;flex-wrap:wrap}.cbh-r>div{flex:1;min-width:200px}.cbh-r .t{display:block;font-size:14.5px;font-weight:600}.cbh-r small{display:block;color:#6E6E73;font-size:13px;margin-top:2px}
+.cbh-n{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:#0A5FD8;color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.cbh-i,.cbh-d{font-style:normal;font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 9px;white-space:nowrap;margin-left:4px}.cbh-i{background:#FFF1D6;color:#9A5B00}.cbh-d{background:#E6F6EB;color:#14632F}
+.cbh-f{margin:8px 0 0;padding-top:8px;border-top:1px solid #F0F0F3;font-size:13.5px;line-height:1.7;color:#3A3A3C}
+.cbsd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}.cbsd-f{border:1.5px solid #D2D2D7;border-radius:12px;padding:10px 12px;background:#FAFAFC}.cbsd-f h6{margin:0 0 6px;font-size:13.5px;font-weight:800;color:#3A3A3C}.cbsd-f h6 b{color:#1E9E4A}.cbsd-f.e h6 b{color:#C47400}
+.cbsd-t{font-size:12.5px;font-weight:800;text-align:center;border:1px solid #B0B0B8;border-bottom:0;padding:3px;background:#fff}.cbsd-f dl{margin:0;display:grid;grid-template-columns:auto 1fr;border:1px solid #B0B0B8;background:#fff;font-size:12.5px}.cbsd-f dt,.cbsd-f dd{margin:0;padding:4px 7px;border-top:1px solid #E3E3E8}.cbsd-f dt{background:#F2F2F7;font-weight:700;border-right:1px solid #E3E3E8}.cbsd-f dd{font-family:inherit;color:#0A5FD8;font-weight:700}.cbsd-f dl>:nth-child(-n+2){border-top:0}
+.cbsd-f p{margin:6px 0 0;font-size:12.5px;color:#6E6E73}.cbsd-n{margin:2px 2px 6px;font-size:12.5px;color:#6E6E73}
+@media(max-width:640px){.cbsd{grid-template-columns:1fr}}
+.cand3{padding:14px 14px 12px!important}.cand3 .bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:10px!important}.cand3 .bh b{font-size:16.5px;color:#1D1D1F}.cand3 .bh small{flex-basis:100%;font-size:13px;color:#6E6E73}
+.cand{display:flex;align-items:flex-start;gap:10px;background:#F5F5F7;border-radius:14px;padding:12px 12px;margin:8px 0;cursor:pointer;color:#1D1D1F;text-decoration:none}.cand:hover{background:#E8F0FE}
+.cand .cn{flex:none;font-size:18px;font-weight:800;color:#C57400;line-height:1.35}.cand .cb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.cand .cm{display:flex;align-items:center;gap:8px}.cand .cp{color:#0B5BE0;font-size:14.5px}
+.cand .ct{font-size:15.5px;font-weight:700;line-height:1.4}.cand .ca{font-size:13.5px;color:#555;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cand .cg{flex:none;color:#999;font-size:20px;align-self:center}
+.cand3 .chint{font-size:13px;color:#6E6E73;margin:8px 2px 0;line-height:1.5}.cand3 .chint b{color:#1D1D1F}.cand3 .bbtns{margin-top:6px}
+.oldn .ot{display:block;font-size:15px;font-weight:800;margin-bottom:2px}.oldn .on{display:block;font-weight:600;margin-bottom:3px}.oldn{padding:10px 12px!important;border:1.5px solid #F0A8A0!important}
+.ans.olda{opacity:.62;background:#F1F1F3!important;border-left-color:#B0B0B5!important}.ans.olda b{color:#6E6E73!important;background:#E3E3E6;border-radius:6px;padding:1px 7px;font-size:12.5px}.best .ans.olda{background:rgba(255,255,255,.14)!important;opacity:.8}.best .ans.olda b{background:rgba(255,255,255,.25);color:#fff!important}
+.coc{font-size:12px;font-weight:800;color:#B3261E;background:#FDECEA;border-radius:99px;padding:2px 8px}
+#filters .rbseo .bl{white-space:nowrap;letter-spacing:-.3px}
+#ngate .nform label[hidden]{display:none!important}
+.nwrite{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 28px);margin:14px 14px 4px;padding:14px 18px;border:0;border-radius:16px;background:linear-gradient(135deg,#FFC93C,#FFB000);color:#3D2E00;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(224,160,0,.28);clear:both}
+.nwrite:hover{filter:brightness(1.03)}.nwrite .ni{font-size:24px}.nwrite .nt2{text-align:left}.nwrite small{display:block;font-size:12.5px;font-weight:600;color:#6B5200;margin-top:2px}
+@media(max-width:600px){.nbh .nsort{float:none;display:inline-block;margin-top:6px}}
+
+#fmv{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px}
+#fmv[hidden]{display:none}html.fmopen{overflow:hidden}
+#fmv .fbx{width:min(920px,100%);max-height:94vh;background:#F5F5F7;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#fmv .fhd{background:#1D1D1F;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}#fmv .fic{font-size:26px}#fmv .fhd b{font-size:20px}#fmv .fhd small{display:block;color:#C7C7CC;font-size:13px;margin-top:2px}
+#fmv .fx{margin-left:auto;flex:none;background:#0071E3;color:#fff;border:0;border-radius:12px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+#fmv .fsr{padding:14px 16px 6px}#fmv .fsr input{width:100%;font:inherit;font-size:15px;padding:10px 14px;border:1px solid #D2D2D7;border-radius:12px;background:#fff;color:#1D1D1F}
+#fmv .fch{padding:2px 16px 8px;display:flex;gap:6px;flex-wrap:wrap}#fmv .fch button{font:inherit;background:#fff;border:1px solid #D2D2D7;border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer;color:#1D1D1F}#fmv .fch button.on{background:#1D1D1F;color:#fff;border-color:#1D1D1F}
+#fmv .fls{overflow:auto;padding:2px 16px 8px;flex:1}#fmv h4{font-size:14px;color:#6E6E73;margin:12px 4px 6px}
+#fmv .frow{background:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:8px;box-shadow:0 0 0 1px #E5E5EA}
+#fmv .ftx{min-width:0}#fmv .fnm{font-weight:800;font-size:15.5px;color:#1D1D1F;word-break:keep-all}#fmv .flw{font-size:12.5px;color:#6E6E73;margin-top:2px;word-break:keep-all}
+#fmv .fbd{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px;background:#F2F2F7;color:#6E6E73;white-space:nowrap}#fmv .fbd.nw{background:#FFE5E5;color:#C8241F}#fmv .fbd.un{background:#EDEDF0;color:#8E8E93}
+#fmv .fbt{margin-left:auto;display:flex;gap:6px;flex:none}#fmv .fbt button{font:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:8px 12px;border:1px solid #D2D2D7;background:#fff;color:#1D1D1F;cursor:pointer}#fmv .fbt .pr{background:#0071E3;color:#fff;border-color:#0071E3}#fmv .fbt button:disabled{opacity:.6}
+#fmv .fnt{padding:8px 18px 14px;font-size:12.5px;color:#6E6E73;line-height:1.5}#fmv .fem{padding:30px;text-align:center;color:#6E6E73}
+@media(max-width:600px){#fmv{padding:0}#fmv .fbx{max-height:100vh;height:100%;border-radius:0}#fmv .frow{flex-wrap:wrap}#fmv .fbt{margin-left:0;width:100%}#fmv .fbt button{flex:1}}
+
+
+#filters #rbfam{grid-column-start:1}
+#viewer{z-index:9600!important}
+#tocv{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px}#tocv[hidden]{display:none}
+#tocv .tbx{width:min(920px,100%);max-height:94vh;background:#F5F5F7;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#tocv .thd{background:#0F766E;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}#tocv .tic{font-size:24px}#tocv .thd b{font-size:20px}#tocv .thd small{display:block;color:#CCFBF1;font-size:13px;margin-top:2px}
+#tocv .tx{margin-left:auto;flex:none;background:#fff;color:#0F766E;border:0;border-radius:12px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer}
+#tocv .tdocs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px 6px}#tocv .tdocs button{font:inherit;background:#fff;border:1px solid #D2D2D7;border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:700;color:#1D1D1F;cursor:pointer}#tocv .tdocs button.on{background:#0F766E;color:#fff;border-color:#0F766E}
+#tocv .tfull{font-size:12.5px;color:#6E6E73;padding:4px 4px 8px}
+#tocv .tls{overflow:auto;padding:0 16px 16px;flex:1}#tocv .tch{background:#fff;border-radius:14px;margin-bottom:8px;box-shadow:0 0 0 1px #E5E5EA;overflow:hidden}
+#tocv .tch button{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:10px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:#1D1D1F}
+#tocv .tch button i{font-style:normal;color:#0071E3;font-weight:800;flex:none}#tocv .tch button:hover{background:#F0FDFA}
+#tocv .tct{padding:12px 14px!important;font-size:16px!important;font-weight:900!important;background:#F0FDFA!important;color:#134E4A!important}#tocv .tct i{color:#0F766E!important}
+#tocv .tse{padding:10px 14px 10px 26px!important;border-top:1px solid #F2F2F7!important;font-size:15px!important;font-weight:700!important}
+#tocv .tq{padding:7px 14px 7px 44px!important;font-size:13.5px!important;color:#3A3A3C!important;border-top:1px dashed #F2F2F7!important}#tocv .tq i{font-weight:700!important}
+#tocv .tmore{padding:7px 14px 9px 44px!important;font-size:13px!important;color:#0F766E!important;font-weight:700!important;border-top:1px dashed #F2F2F7!important}
+@media(max-width:600px){#tocv{padding:0}#tocv .tbx{max-height:100vh;height:100%;border-radius:0}}
+
+#acbox{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 0 1px #E5E5EA;z-index:60;overflow:hidden;text-align:left}#acbox[hidden]{display:none}
+#acbox .ach{font-size:12.5px;color:#6E6E73;padding:10px 16px 4px;font-weight:700}#acbox .aci{padding:10px 16px;border-top:1px solid #F2F2F7;cursor:pointer}#acbox .aci:hover,#acbox .aci.sel{background:#EEF5FF}
+#acbox .act{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#1D1D1F;font-size:15px}#acbox .acm{font-size:12.5px;color:#6E6E73;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acbox .acb{font-size:11.5px;font-weight:800;background:#F2F2F7;color:#3A3A3C;border-radius:6px;padding:1px 7px}#acbox .acp{font-weight:800;color:#0071E3}#acbox .acf{font-size:12px;color:#8E8E93;padding:8px 16px 10px;border-top:1px solid #F2F2F7}
+
+#pvv{position:fixed;inset:0;z-index:9700;background:#2C2C2E;display:flex;flex-direction:column}#pvv[hidden]{display:none}
+#pvv .pvbar{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:#1D1D1F;color:#fff;flex:none}
+#pvv .pvtt{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pvv .pvbar button{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;flex:none}#pvv .pvx{background:#fff;color:#1D1D1F}#pvv .pvpr{background:#0071E3;color:#fff}
+#pvv .pvpages{overflow:auto;flex:1;padding:12px;display:block;text-align:center;-webkit-overflow-scrolling:touch}
+#pvv .pvpages.pvif{padding:0;overflow:hidden;display:flex}#pvv .pvframe{flex:1;width:100%;height:100%;border:0;background:#525659}
+#pvv canvas.pvpage{display:block;width:100%;max-width:860px;height:auto;margin:0 auto 12px;background:#fff;border:0;border-radius:0;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#pvv .pvmsg{color:#E5E5EA;padding:40px;text-align:center}
+html.mob #vorig{display:none!important}
+#pvprint{display:none}
+@media print{html.pvprinting body>*{display:none!important}html.pvprinting #pvprint{display:block!important}#pvprint img{width:100%;page-break-after:always;break-after:page;display:block}#pvprint img:last-child{page-break-after:auto;break-after:auto}}
+
+
+.oldn.twn{background:#EAF3FF!important;border:1.5px solid #0071E3!important;border-left:1.5px solid #0071E3!important;color:#003E7E!important;border-radius:12px!important;padding:11px 13px!important;font-size:15px!important;line-height:1.5;margin:10px 0 6px!important}.oldn.twn b{color:#0058B0}.oldn.twn u{font-weight:800;float:right;margin-left:8px}
+.best .top3{margin:14px 0 0;border-top:1px solid rgba(128,128,128,.35);padding-top:10px}.best .top3 .h{font-size:14px;font-weight:700;opacity:.7;margin-bottom:4px}
+.best .top3 a{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid rgba(128,128,128,.25);font-size:15px;color:inherit;text-decoration:none;line-height:1.4;cursor:pointer}.best .top3 a:last-child{border-bottom:0}
+.best .top3 .n{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:#1D1D1F;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.best .top3 .m{flex:1;min-width:0}.best .top3 .m small{display:block;font-size:13px;color:#AEAEB2;margin-top:2px}.best .top3 .pp{flex:none;font-weight:800;color:#64D2FF}
+.best.amb .bt{color:#1D1D1F!important}
+.best.amb .top3 .n{background:#1D1D1F;color:#fff}.best.amb .top3 .m small{color:#6E6E73}.best.amb .top3 .pp{color:#0071E3}
+
+#tocv .tdocs button[data-td="0"]{border-color:#2F86FF66!important;color:#0B57C9!important;background:#fff!important}#tocv .tdocs button[data-td="0"]:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#2F86FF;margin-right:6px;vertical-align:1px}#tocv .tdocs button[data-td="0"].on{background:#2F86FF!important;border-color:#2F86FF!important;color:#fff!important}#tocv .tdocs button[data-td="0"].on:before{background:#fff}
+#tocv[data-cd="0"] .thd{background:#2F86FF!important;}#tocv[data-cd="0"] .tct{background:#EAF2FF!important;color:#0B57C9!important}#tocv[data-cd="0"] .tct i,#tocv[data-cd="0"] .tch button i,#tocv[data-cd="0"] .tmore{color:#0B57C9!important}#tocv[data-cd="0"] .tch button:hover{background:#EAF2FF!important}
+#tocv .tdocs button[data-td="1"]{border-color:#FF8A1F66!important;color:#B85600!important;background:#fff!important}#tocv .tdocs button[data-td="1"]:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF8A1F;margin-right:6px;vertical-align:1px}#tocv .tdocs button[data-td="1"].on{background:#FF8A1F!important;border-color:#FF8A1F!important;color:#fff!important}#tocv .tdocs button[data-td="1"].on:before{background:#fff}
+#tocv[data-cd="1"] .thd{background:#FF8A1F!important;}#tocv[data-cd="1"] .tct{background:#FFF2E6!important;color:#B85600!important}#tocv[data-cd="1"] .tct i,#tocv[data-cd="1"] .tch button i,#tocv[data-cd="1"] .tmore{color:#B85600!important}#tocv[data-cd="1"] .tch button:hover{background:#FFF2E6!important}
+#tocv .tdocs button[data-td="2"]{border-color:#1FC76566!important;color:#0E7A3C!important;background:#fff!important}#tocv .tdocs button[data-td="2"]:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#1FC765;margin-right:6px;vertical-align:1px}#tocv .tdocs button[data-td="2"].on{background:#1FC765!important;border-color:#1FC765!important;color:#fff!important}#tocv .tdocs button[data-td="2"].on:before{background:#fff}
+#tocv[data-cd="2"] .thd{background:#1FC765!important;}#tocv[data-cd="2"] .tct{background:#E8F9EF!important;color:#0E7A3C!important}#tocv[data-cd="2"] .tct i,#tocv[data-cd="2"] .tch button i,#tocv[data-cd="2"] .tmore{color:#0E7A3C!important}#tocv[data-cd="2"] .tch button:hover{background:#E8F9EF!important}
+#tocv .tdocs button[data-td="3"]{border-color:#9D5CFF66!important;color:#6B2FD6!important;background:#fff!important}#tocv .tdocs button[data-td="3"]:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#9D5CFF;margin-right:6px;vertical-align:1px}#tocv .tdocs button[data-td="3"].on{background:#9D5CFF!important;border-color:#9D5CFF!important;color:#fff!important}#tocv .tdocs button[data-td="3"].on:before{background:#fff}
+#tocv[data-cd="3"] .thd{background:#9D5CFF!important;}#tocv[data-cd="3"] .tct{background:#F3ECFF!important;color:#6B2FD6!important}#tocv[data-cd="3"] .tct i,#tocv[data-cd="3"] .tch button i,#tocv[data-cd="3"] .tmore{color:#6B2FD6!important}#tocv[data-cd="3"] .tch button:hover{background:#F3ECFF!important}
+#tocv .tdocs button[data-td="4"]{border-color:#FFC00066!important;color:#8A6400!important;background:#fff!important}#tocv .tdocs button[data-td="4"]:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#FFC000;margin-right:6px;vertical-align:1px}#tocv .tdocs button[data-td="4"].on{background:#FFC000!important;border-color:#FFC000!important;color:#3D2E00!important}#tocv .tdocs button[data-td="4"].on:before{background:#3D2E00}
+#tocv[data-cd="4"] .thd{background:#FFC000!important;color:#3D2E00!important;}#tocv[data-cd="4"] .tct{background:#FFF8DD!important;color:#8A6400!important}#tocv[data-cd="4"] .tct i,#tocv[data-cd="4"] .tch button i,#tocv[data-cd="4"] .tmore{color:#8A6400!important}#tocv[data-cd="4"] .tch button:hover{background:#FFF8DD!important}
+#tocv .tdocs button[data-td="6"]{border-color:#17BC8C66!important;color:#0B7A5A!important;background:#fff!important}#tocv .tdocs button[data-td="6"]:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#17BC8C;margin-right:6px;vertical-align:1px}#tocv .tdocs button[data-td="6"].on{background:#17BC8C!important;border-color:#17BC8C!important;color:#fff!important}#tocv .tdocs button[data-td="6"].on:before{background:#fff}
+#tocv[data-cd="6"] .thd{background:#17BC8C!important;}#tocv[data-cd="6"] .tct{background:#E6F8F2!important;color:#0B7A5A!important}#tocv[data-cd="6"] .tct i,#tocv[data-cd="6"] .tch button i,#tocv[data-cd="6"] .tmore{color:#0B7A5A!important}#tocv[data-cd="6"] .tch button:hover{background:#E6F8F2!important}
+#tocv .tdocs button[data-td="7"]{border-color:#FF475766!important;color:#C81E2E!important;background:#fff!important}#tocv .tdocs button[data-td="7"]:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF4757;margin-right:6px;vertical-align:1px}#tocv .tdocs button[data-td="7"].on{background:#FF4757!important;border-color:#FF4757!important;color:#fff!important}#tocv .tdocs button[data-td="7"].on:before{background:#fff}
+#tocv[data-cd="7"] .thd{background:#FF4757!important;}#tocv[data-cd="7"] .tct{background:#FFECEE!important;color:#C81E2E!important}#tocv[data-cd="7"] .tct i,#tocv[data-cd="7"] .tch button i,#tocv[data-cd="7"] .tmore{color:#C81E2E!important}#tocv[data-cd="7"] .tch button:hover{background:#FFECEE!important}
+#tocv[data-cd="0"] .thd .tx{color:#0B57C9!important}#tocv[data-cd="1"] .thd .tx{color:#B85600!important}#tocv[data-cd="2"] .thd .tx{color:#0E7A3C!important}#tocv[data-cd="3"] .thd .tx{color:#6B2FD6!important}#tocv[data-cd="4"] .thd .tx{color:#8A6400!important}#tocv[data-cd="6"] .thd .tx{color:#0B7A5A!important}#tocv[data-cd="7"] .thd .tx{color:#C81E2E!important}#tocv[data-cd="4"] .thd b,#tocv[data-cd="4"] .thd small{color:#3D2E00!important}#tocv[data-cd="4"] .thd small{opacity:.8}
+
+.oldn.tocr{display:flex!important;align-items:center;gap:10px;background:#EEF4FF!important;border:1.5px solid #2F86FF!important;border-left:1.5px solid #2F86FF!important;color:#0B3A6F!important;border-radius:12px!important;padding:10px 13px!important;margin:10px 0 6px!important;font-size:14px!important}.oldn.tocr .tci{font-size:18px}.oldn.tocr .tct2{flex:1;line-height:1.45}.oldn.tocr .tct2 b{display:block;font-size:15px;color:#0B3A6F}.oldn.tocr u{font-weight:900;white-space:nowrap;color:#0B57C9}
+#chips{display:none!important}
+.lawlnk{display:inline-block;background:#fff!important;color:#0071E3!important;box-shadow:0 0 0 1.5px #0071E3;text-decoration:none}
+.seolink2{margin-top:8px;font:inherit;font-weight:800;font-size:14px;border:0;border-radius:10px;padding:8px 14px;background:#0071E3;color:#fff;cursor:pointer}
+@media(max-width:640px){#list{padding-bottom:84px}}
+
+.bon{display:inline-block;font-size:11.5px;font-weight:900;color:#fff;background:#2F86FF;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+
+.nfall{margin-top:10px;font:inherit;font-weight:800;font-size:14.5px;border:0;border-radius:12px;padding:10px 16px;background:#0071E3;color:#fff;cursor:pointer}
+
+.okb{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font:inherit;font-size:14px;font-weight:800;border:1.5px solid #34C759;color:#1E8E3E;background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer}.okb:hover{background:#EFFAF2}.okb.done{background:#34C759;color:#fff;cursor:default}
+.best .okb{margin:0;padding:0 16px;border-radius:14px;font-size:15px;min-height:44px}body.pickmode .okb{display:none}
+.ans.orig{background:#F7F7F2!important;border-left:4px solid #C9B458!important;color:#2C2C2E}.ans.orig>b{display:inline-block;font-size:12px!important;background:#6B5E1E;color:#fff!important;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.best .ans.orig{background:#2C2C2E!important;color:#E5E5EA!important;border-left-color:#FFD60A!important}.best.amb .ans.orig{background:#F7F7F2!important;color:#2C2C2E!important}
+
+#notes .nbox{background:#1C1C22!important;box-shadow:0 0 0 1px #33333D!important}
+#notes .nbh{background:#2A2A33!important;color:#FFFFFF!important}
+#notes .nbh small{color:#C7C7CC!important}
+#notes .nsort{background:#1C1C22!important;color:#E5E5EA!important;border:1px solid #5A5A68!important}
+#notes .nwrite{background:linear-gradient(135deg,#3A3A46,#2B2B34)!important;color:#FFFFFF!important;box-shadow:0 0 0 1px #5A5A68,0 6px 16px rgba(0,0,0,.35)!important}
+#notes .nwrite small{color:#C7C7CC!important}
+#notes .note{border-bottom:1px dashed #3A3A45!important}
+#notes .note.hot{background:#2E1F22!important}
+#notes .nsrc{color:#A1A1AA!important}
+#notes .nsrc b{background:#3A3A45!important;color:#FFD84D!important}
+#notes .ntt{color:#FFFFFF!important}
+#notes .nbd{color:#E5E5EA!important}
+#notes .nwarn{color:#FF8A8A!important}
+#notes .nmeta{color:#A1A1AA!important}
+#notes .nrep{background:#1C1C22!important;color:#E5E5EA!important;border:1px solid #5A5A68!important}
+#notes .nhint,#notes .nempty{color:#A1A1AA!important;border-color:#3A3A45!important}
+#notes .nmore{background:#2A2A33!important;color:#fff!important;box-shadow:0 0 0 1px #5A5A68!important}
+#notes .nbox .bback{background:#2A2A33!important;color:#fff!important;border-color:#5A5A68!important}
+#ngate .nfh::before{content:"";display:inline-block;width:10px;height:22px;background:#1D1D1F;border-radius:3px;margin-right:9px;vertical-align:-3px}
+#ngate .nform input:focus,#ngate .nform textarea:focus,#ngate .nform select:focus{outline:3px solid rgba(60,60,67,.25)!important;border-color:#1D1D1F!important}
+#ngate #nsave{background:#1D1D1F!important;color:#fff!important;border-color:#1D1D1F!important}
+
+
+body:has(.gate:not([hidden])) #totop,body:has(#seosik:not([hidden])) #totop,body:has(#tocv:not([hidden])) #totop,body:has(#fmv:not([hidden])) #totop,body:has(#pvv:not([hidden])) #totop{display:none!important}
+@media (min-width:701px){#fmv .fbx,#tocv .tbx{max-height:calc(94vh / 1.1)}}
+
+
+html.mob #totop{width:46px;height:46px;padding:0;right:10px;bottom:14px;border-radius:50%;font-size:0;opacity:.92;display:flex;align-items:center;justify-content:center}
+html.mob #totop[hidden]{display:none}
+html.mob #totop::after{content:'↑';font-size:22px;font-weight:700;line-height:1}
+html.mob main{padding-bottom:70px}
+.nohint{font-size:13px;color:var(--soft);margin:-2px 0 10px;line-height:1.5}
+.nohint b{color:var(--acc);font-weight:700;margin-left:2px}
+
+
+.rank .hofp{margin-top:2px;margin-bottom:12px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#FFF6D6,#FFE7A3);border:1px solid #F0C75E}
+.rank .hofp-h{font-size:12px;font-weight:700;color:#8A6200;margin-bottom:4px}
+.rank .hofp-r{display:flex;align-items:baseline;gap:8px;font-size:14px;color:#3A2A00}
+.rank .hofp-r b{font-size:16px;font-weight:800;flex:1;min-width:0;word-break:break-all}
+.rank .hofp-m{font-size:12px;color:#8A6200;flex:none}
+.rank .hofp-c{font-size:12px;color:#8A6200;flex:none}
+.rank .hofp-all{margin-top:6px;font-size:12px;color:#8A6200}
+.rank .hofp-all summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
+.rank .hofp-r.s{font-size:13px;padding:3px 0;border-top:1px dashed #E7C76A}
+.rank .hofp-r.s b{font-size:13.5px}
+
+
+#oxv{position:fixed;inset:0;z-index:9800;background:#0F172A;display:flex;flex-direction:column;zoom:1!important}
+#oxv[hidden]{display:none}
+#oxv .oxbar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#111827;color:#fff;font-size:15px}
+#oxv .oxbar b{font-weight:800}
+#oxv .oxx{font:inherit;font-size:14.5px;font-weight:700;border:0;border-radius:99px;padding:9px 16px;background:#fff;color:#111827;cursor:pointer;min-height:40px}
+#oxv iframe{flex:1;width:100%;border:0;background:#fff}
+html.oxon,html.oxon body{overflow:hidden}
+body:has(#oxv:not([hidden])) #totop{display:none!important}
+.oldn.prin{display:flex!important;align-items:center;gap:10px;background:#F2F7F2!important;border:1.5px solid #8DBF95!important;border-left:1.5px solid #8DBF95!important;color:#1E4D2B!important;border-radius:12px!important;padding:10px 13px!important;margin:10px 0 6px!important;font-size:14px!important}.oldn.prin .pri{font-size:18px}.oldn.prin .prt{flex:1;line-height:1.45}.oldn.prin .prt b{display:block;font-size:15px;color:#1E4D2B}.oldn.prin .prt i{font-style:normal;font-size:12.5px;color:#4F7A5A}.oldn.prin u{font-weight:900;white-space:nowrap;color:#1F7A3A}
+#fn{display:block}#fn .fn-card{background:#fff;border-radius:18px;padding:16px 16px 12px;margin-bottom:12px;border:1px solid #E5E5EA}
+#fn h4{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}#fn h4 i{font-style:normal;background:#0071E3;color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+#fn .fn-kind{display:flex;gap:8px;flex-wrap:wrap}#fn .fn-kind button{flex:1;min-width:140px;border:1.5px solid #D2D2D7;background:#fff;border-radius:12px;padding:10px;font-size:15px;font-weight:700;cursor:pointer;text-align:left;color:#1D1D1F}
+#fn .fn-kind button small{display:block;font-weight:400;color:#6E6E73;font-size:12.5px;margin-top:2px}#fn .fn-kind button.on{border-color:#0071E3;background:#EAF3FF}
+#fn .fn-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #F0F0F2;font-size:14.5px;cursor:pointer;line-height:1.45}#fn .fn-row:first-child{border-top:0}
+#fn .fn-row input{margin-top:3px;width:18px;height:18px;flex:none}#fn .fn-row small{display:block;color:#6E6E73;font-size:12.5px}
+#fn .fn-srcs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}#fn .fn-srcs .fh-src{font-size:12.5px!important;font-weight:600!important;padding:4px 10px!important;min-height:30px!important;margin:0!important;border-radius:8px!important}
+#fn .fn-dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}#fn .fn-dates input{min-width:0}#fn .fn-dates label{font-size:13.5px;color:#6E6E73;display:block;margin-bottom:4px}
+#fn input[type=date]{width:100%;font-size:16px;padding:9px 10px;border:1.5px solid #D2D2D7;border-radius:10px;font-family:inherit}
+#fn .fn-tl{margin-top:12px;font-size:13.5px}#fn .fn-tl table{width:100%;border-collapse:collapse}#fn .fn-tl td{padding:6px 8px;border-top:1px solid #F0F0F2}#fn .fn-tl tr.on td{background:#FFF5D6;font-weight:700}#fn .fn-tl0{color:#6E6E73}#fn .fn-amt{text-align:right}
+#fn .fn-res{background:#0B1F3A;color:#fff;border-radius:18px;padding:18px;margin-bottom:10px}#fn .fn-res.no{background:#7A1F1A}
+#fn .fn-lab{font-size:13px;opacity:.75}#fn .fn-big{font-size:32px;font-weight:800;margin:4px 0}#fn .fn-why{font-size:14px;opacity:.92;line-height:1.5}
+#fn .fn-steps{margin-top:12px;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.8}#fn .fn-steps b{color:#9CD0FF}
+#fn .fn-srcs.dk .fh-src{background:rgba(255,255,255,.12);color:#DDEBFF}
+#fn .fn-note{font-size:12.5px;color:#6E6E73;line-height:1.55;margin:8px 2px}
+.cbcorp{border:2px solid #0071E3;background:#F2F8FF!important}.cbcorp h5{color:#0058B0!important}.cbcorp .cbw{margin:0 0 6px;font-size:15px;line-height:1.5}.cbcorp>.jd-one{display:block}.cbcorp>.jd-one::before{content:none}
+.jd-add{display:inline-block;margin-top:10px;background:#fff;color:#B0003A;font-size:17px;font-weight:900;border-radius:10px;padding:7px 13px}
+.jd-nsb{background:#FFF4CC;color:#4A3800}.jd-ns{margin:6px 0 0;padding-left:20px}.jd-ns li{margin:3px 0}.jd-ns small{display:block;font-size:13px;font-weight:500;color:#5B4A00}
+body{background:#F5F5F7;margin:0}.tw{max-width:860px;margin:0 auto;padding:22px 16px 60px}.tw h1{font-size:26px;font-weight:900;margin:0 0 4px;letter-spacing:-.5px;color:#1D1D1F;text-align:left}.tp{font-size:15px;line-height:1.55;color:#4A4A4F;margin:0 0 16px}
+.tt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}.tt button{font:inherit;font-size:17px;font-weight:800;border:2px solid #C9CED6;background:#fff;color:#1D1D1F;border-radius:14px;padding:15px 10px;cursor:pointer}.tt button.on{border-color:#0071E3;background:#E8F1FD;color:#0058B0}.tt button:focus-visible{outline:3px solid #0071E3;outline-offset:2px}
+.fh-x{display:none}.fh-srcs .fh-src{cursor:default}
+</style></head><body><main class="tw"><h1>민원 판단기 연습 화면</h1><p class="tp">주민센터 창구 직원이 쓰는 도구를 시험해 보는 화면입니다. 실제 민원 처리에 쓰지 마세요. 입력한 내용은 저장되지 않습니다.</p>
+<div class="tt"><button type="button" id="t1">전입신고 판단기</button><button type="button" id="t2">이해관계인 등초본 판단기</button></div>
+<div id="info" hidden></div><div id="chips" hidden></div><div id="guess" hidden></div><div id="msg"></div><div id="list"></div></main><script>
+const DN=['2024 주민등록 사무편람','2025 주민등록 질의회신 사례집'];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let results=[],GRP=[];const $=id=>document.getElementById(id),info=$('info'),list=$('list'),chips=$('chips'),guess=$('guess'),qel={value:''};
+const bbk=()=>'',tlDone=()=>{},tlStart=()=>{},fbShow=()=>{};
+function run(){list.innerHTML='<p class="tp">수용자 · 재외국민 · 말소자 같은 특수한 경우는 연습 화면에 없습니다. 위에서 판단기를 다시 고르세요.</p>'}
+// ---------- 전입신고 판단기 (누가 왔을 때 되는지 · 안 되는지 · 필요한 서류). 쪽 번호는 편람에 인쇄된 쪽 기준 ----------
+const JDLOC='<i class="jd-loc">우리 기관 실무</i>';
+const JDS={ALL:['세대 전체가 이사 · 세대주 그대로','식구 모두 함께 이사해요. 혼자 살던 사람이 이사하는 경우도 여기예요'],
+ ALLCH:['세대 전체가 이사 · 세대주를 바꿈','식구 모두 함께 이사하면서 세대주를 다른 식구로 바꿔요'],
+ NEW:['세대 일부만 이사 · 새로 세대 구성','식구 중 일부만 나와서 따로 살아요 (분가 · 독립)'],
+ JOIN:['다른 세대로 편입 · 합가','이미 사람이 살고 있는 집에 들어가요 (예: 부모님 집, 형 집, 친구 집)']};
+const JDSO=['ALL','ALLCH','NEW','JOIN'];
+const JDGRP=[['me','직접',['이사 오는 사람이 직접 왔어요','이사 오는 사람이나 그 집 세대주가 직접 왔어요'],['SH','SM']],['fam','대신',['세대주의 가족이 대신 왔어요','그 집 세대주의 가족이 대신 왔어요'],['SP','LIN','AFF']],['oth','대신',['그 밖의 사람이 대신 왔어요','그 밖의 사람이 대신 왔어요'],['SIB','MSP','PREV','MGR','DOM','OTH']]];
+let JD={open:false,step:0,S:null,W:null,M:null};
+function jdLabel(k,S){const J=S==='JOIN';
+ if(k==='SH')return J?['그 집 세대주','이미 살고 있는 세대주']:['세대주 본인',S==='ALLCH'?'새로 세대주가 될 사람':(S==='NEW'?'새로 만드는 세대의 세대주':'이사 오는 세대의 세대주')];
+ if(k==='SM')return J?['이사 오는 본인','그 집에 들어가는 사람']:['세대원 본인','같이 이사 오는 식구 (세대주는 안 왔어요)'];
+ return {SP:['세대주의 배우자',''],LIN:['세대주의 부모 · 자녀','조부모 · 손자녀 포함'],AFF:['세대주의 시부모 · 장인장모 · 사위 · 며느리','의붓자녀 포함'],SIB:['형제자매',J?'':'같이 이사하지 않는 형제자매'],MSP:['이사 오는 사람의 배우자','그 집 세대주의 가족은 아님'],PREV:['전에 살던 집 세대주',(J?'그 집 세대주의':'새 세대주의')+' 배우자 · 부모 · 자녀가 아닌 경우 (예: 같이 살던 삼촌 · 형)'],MGR:['그 집 세대원','세대주가 올 수 없을 때'],DOM:['그 집 동거인','세대원이 아닌 사람'],OTH:['지인 · 이삿짐 · 부동산 · 법무사','']}[k]}
+function jdWho(k,S){const l=jdLabel(k,S)[0];return l+((k==='SH'||k==='SM')?' 직접 방문':' 대신 방문')}
+function jdOpts(S){const hide={ALL:['MSP','PREV','MGR','DOM'],ALLCH:['MSP','PREV','MGR','DOM'],NEW:['MSP','MGR','DOM'],JOIN:[]}[S];return JDGRP.reduce((a,g)=>a.concat(g[3]),[]).filter(k=>!hide.includes(k))}
+// 결과: r B 가능 · A 조건부 · X 불가
+function jdJudge(S,W,M){
+ const J=S==='JOIN',CH=S==='ALLCH',HN=J?'그 집 세대주':(CH?'새 세대주':'세대주');
+ const F=S==='ALL'?'전입신고서(영 별지 제15호서식)':'전입신고서(영 별지 제15호의2서식)';
+ const SIGN=S==='ALL'?[]:[['','이사 오는 사람 <b>모두의 서명</b> (전입자 확인란)'],['','이사 오는 사람 <b>신분증</b> <small>신고인의 배우자 · 부모 · 자녀(직계혈족)면 생략 가능 — 행정정보 공동이용으로 가족관계를 확인해요</small>'],['opt','공동이용에 동의하지 않으면 <b>가족관계증명서</b>']];
+ const CHX=CH?[['','<b>정정신고서(영 별지 제9호서식)</b>를 따로 작성 — 세대주 변경 <i class="jd-new">2026. 4. 28. 개정 · 10. 29. 시행</i><small>정정신고서에 바꾸기 전 세대주의 서명 또는 날인을 받아요 · 전입신고서(영 별지 제15호의2서식) 유의사항 9</small>']]:[];
+ const SID=['','<b>'+HN+' 신분증</b> 제시 '+JDLOC+'<small>편람에는 필요 없어요 (전입자가 직접 신고하면 전입자 신분증만 확인) · 우리 기관에서는 요구해요</small>'];
+ const MINOR=[['','<b>법정대리인 확인서(영 별지 제15호의4서식)</b> — 법정대리인(부 · 모 · 후견인)이 서명 또는 날인 <i class="jd-new">2026. 4. 28. 신설 · 10. 29. 시행</i><small>미성년 전입자마다 받아요 · 공동친권이면 부모를 모두 적고, 대표자 1명이 서명해요 · 후견인은 민법상 후견인만 (단순 보호자는 안 돼요)</small>'],['','전입신고서 전입자 확인란: 미성년자 대신 <b>법정대리인 서명</b> <small>공동친권이면 대표자가 서명해요</small>'],['','<b>법정대리인 신분증</b> 제시'],['','법정대리인이 맞는지 <b>가족관계증명서</b>로 확인'],['opt','공동친권이면 대표자가 아닌 쪽 부모에게 확인서에 적힌 연락처로 의사 확인 <small>법정대리인 확인서 유의사항 3</small>']];
+ const MALT='법정대리인 확인을 받기 어렵거나 친권자 한 명이 동의하지 않으면 → 거절하지 말고 <b>사실조사</b>로 갈음해 접수해요 <small>(전입신고서 첨부서류 2 · 작성방법 3)</small>';
+ const NOTES={ALL:[],ALLCH:['2026. 10. 29. 시행(2026. 4. 28. 개정) 서식부터, 전입신고와 함께 세대주를 바꿀 때는 정정신고서(영 별지 제9호서식)를 따로 써서 세대주 변경을 신고해요. 2024 주민등록 사무편람 66쪽(전입신고서로 동시에 처리)은 개정 전 내용이에요','세대주를 바꾸지 않으면 전입신고서(영 별지 제15호서식)로, 바꾸면 전입신고서(영 별지 제15호의2서식)로 받아요'],
+  NEW:['세대주였던 사람이 나오는 경우(세대주 포함 일부 이동): 전입신고서의 "전에 살던 곳" 칸에 남은 세대의 세대주 성명 · 연락처를 적어요 (2024 주민등록 사무편람 67쪽)','세대주가 아닌 사람만 나와 새 세대를 만들 때는, 세대주를 바꾸는 경우와 달리 전 세대주의 확인(동의)은 필요 없어요 (2025 주민등록 질의회신 사례집 76쪽)'],
+  JOIN:['세대 합가(세대주였던 사람이 들어오는 경우)도 같아요. 들어온 사람을 세대주로 바꾸려면 전입 처리 뒤에 따로 정정신고(영 별지 제9호서식)를 해요 (2024 주민등록 사무편람 67쪽)']}[S];
+ const NOSIG='<b>'+HN+' 서명을 못 받으면</b> 돌려보내기 전에 이렇게 해요<ol class="jd-ns"><li><b>세대를 관리하는 사람</b>의 확인을 대신 받아요 <small>'+HN+'의 배우자 등 같은 세대 식구 · 동거인은 안 돼요</small></li><li>그것도 안 되면 <b>동장의 사실조사</b>로 대신해요</li></ol>';
+ const fin=(R)=>{R.minor='';if(W==='SM'){R.nosig=NOSIG;R.src=R.src.concat([[0,21],[0,14]])}if(S!=='ALL'&&M&&R.r!=='X')R.add='법정대리인 확인서도 받으세요';R.notes=R.r==='X'?[]:NOTES;
+   if(CH&&R.r!=='X'){R.ev='i';R.src=R.src.concat([[0,66]])}
+   if(S!=='ALL'&&M&&R.r!=='X'){R.chk=R.chk.concat(MINOR);if(R.ev==='d')R.evl='편람 · 2026. 4. 28. 개정 서식에 있음';R.notes=R.notes.concat(['미성년자 부분 근거: 주민등록법 시행령 별지 제15호의2서식(개정 2026. 4. 28.) 첨부서류 2 · 작성방법 2~3, 별지 제15호의4서식(신설 2026. 4. 28.). 2024 주민등록 사무편람 92쪽은 개정 전 내용이에요 · <a class="jd-law" href="https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsiSeq=285733&lsNm=%EC%A3%BC%EB%AF%BC%EB%93%B1%EB%A1%9D%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&bylNo=0015&bylBrNo=04&bylCls=BF&bylEfYd=20260428&bylEfYdYn=Y" target="_blank" rel="noopener">법정대리인 확인서 서식 보기 (법제처) ›</a>']);R.alt=(R.alt?R.alt+'<br>':'')+'💡 '+MALT;R.src=R.src.concat([[0,92],[1,126]])}
+   if(S==='ALL'&&R.r!=='X')R.minor='세대 전체가 이사하고 세대주가 그대로면, 미성년 자녀가 있어도 법정대리인 확인서를 받지 않아요.<small>법정대리인 확인서(영 별지 제15호의4서식)는 일부 이사 · 편입 · 세대주 변경에 쓰는 전입신고서(영 별지 제15호의2서식)의 첨부서류로만 정해져 있고, 전입신고서(영 별지 제15호서식)에는 없어요. <span class="jd-ev d">2026. 4. 28. 개정 서식 원문 기준</span> · 우리 기관 방식과 같음</small>';
+   return R};
+ const fam=(why)=>fin({r:'A',big:'위임장이 있으면 가능',ev:'d',why,say:['<b>'+HN+'가 서명(날인)한 위임장</b>과 <b>'+HN+' 신분증</b>을 가져오게 하세요'],
+   chk:[['','위임용 '+(S==='ALL'?'전입신고서(영 별지 제15호의2서식)':F)+' — 위임란에 <b>'+HN+' 서명 또는 날인</b> '+JDLOC+'<small>이름이 나와 있는 인감 · 도장도 인정해요 (서식에도 "서명 또는 인"으로 되어 있어요)</small>'],['','<b>'+HN+' 신분증</b> 제시'],['','<b>대신 온 사람 신분증</b>']].concat(CHX).concat(SIGN).concat(S==='ALL'?[['opt','세대원(전입자) 서명 · 신분증 — 세대 전체 이사 + 위임일 때는 편람에 따로 없어요 <i class="jd-inf">추론 · 구청 확인</i>']]:[]),
+   alt:'대신 온 사람이 형제자매 · 동거인 · 지인이면 → 위임장이 있어도 <b>불가</b>',src:[[0,90],[0,92],[1,124]]});
+ const no=(why,alt,src,ev)=>({r:'X',big:'불가',ev:ev||'d',why,say:['<b>'+(J?'이사 오는 본인':'이사 오는 사람(세대주 또는 세대원)')+'</b>이 직접 오게 하세요'+(J?' — 그 집 세대주 서명만 받아 오면 돼요':''),'또는 <b>'+(J?'그 집 ':'')+'세대주의 배우자 · 부모 · 자녀</b> 등이 위임장을 받아 오게 하세요'],chk:[],alt,src,minor:'',notes:[],note:'참고: 정부24 온라인 전입신고는 이사 오는 본인만 할 수 있어요 (2024 주민등록 사무편람 97쪽)'});
+ if(W==='SH'){
+  if(S==='ALL')return fin({r:'B',big:'가능',ev:'d',why:'세대주가 직접 신고하는 가장 기본 경우예요',say:[F+'에 세대주가 서명하고, 신분증을 확인해 접수하세요'],chk:[['','<b>세대주(신고인) 서명</b>'],['','<b>세대주(신고인) 신분증</b>']],alt:'',src:[[0,91],[0,92]]});
+  if(CH)return fin({r:'A',big:'바꾸기 전 세대주 서명이 있으면 가능',ev:'i',why:'새로 세대주가 될 사람이 직접 신고하는 경우예요. 세대주 변경은 정정신고서로 따로 신고하고, 바꾸기 전 세대주의 확인이 있어야 해요',say:[F+'와 함께 <b>정정신고서(영 별지 제9호서식)</b>를 써서 세대주 변경을 따로 신고하게 하세요','정정신고서에 <b>바꾸기 전 세대주의 서명(날인)</b>을 받아 오게 하세요','이사 오는 사람 모두의 서명과 신분증을 확인해 접수하세요'],chk:[['','<b>새 세대주(신고인) 신분증</b>']].concat(CHX).concat(SIGN),alt:'',src:[[0,91],[0,92]]});
+  if(S==='NEW')return fin({r:'B',big:'가능',ev:'d',why:'새로 만드는 세대의 세대주가 직접 신고하는 경우예요',say:[F+'에 세대주와 이사 오는 사람 모두가 서명하고, 신분증을 확인해 접수하세요'],chk:[['','<b>세대주(신고인) 신분증</b>']].concat(SIGN),alt:'',src:[[0,91],[0,92]]});
+  return fin({r:'B',big:'가능',ev:'d',why:'그 집 세대주가 직접 와서 들어오는 사람을 자기 세대에 넣는 경우예요',say:[F+'에 그 집 세대주와 이사 오는 사람 모두가 서명하고, 신분증을 확인해 접수하세요'],chk:[['','<b>그 집 세대주(신고인) 신분증</b>']].concat(SIGN),alt:'',src:[[0,92],[1,101]]})}
+ if(W==='SM'){
+  const say=[F+'에 <b>'+HN+' 서명</b>을 받아 오게 하세요'].concat(CH?['<b>정정신고서(영 별지 제9호서식)</b>를 따로 쓰고, 거기에 바꾸기 전 세대주의 서명(날인)을 받아 오게 하세요']:[]).concat(['세대주 신분증은 편람에는 없지만 우리 기관에서는 함께 가져오게 해요']);
+  if(S==='ALL')return fin({r:'A',big:'세대주 서명이 있으면 가능',ev:'d',why:'같이 이사 오는 세대원이 직접 신고하는 경우예요. 위임장은 필요 없고, 세대주 서명은 받아야 해요',say,chk:[['','<b>세대주 서명</b>'],SID,['','<b>신고인(세대원) 신분증</b>']],alt:'세대주가 직접 오면 → 세대주 서명과 신분증만으로 가능',src:[[0,91],[0,92]]});
+  return fin({r:'A',big:HN+' 서명이 있으면 가능',ev:'d',why:J?'이사 오는 본인이 신고하면 그 집 세대주의 서명(확인)만 있으면 돼요. 위임장은 필요 없어요':'같이 이사 오는 세대원이 직접 신고하는 경우예요. 위임장은 필요 없고, '+HN+' 서명은 받아야 해요',say,
+   chk:[['','<b>'+HN+' 서명</b>'],SID,['','<b>신고인(본인) 신분증</b>']].concat(CHX).concat([['','이사 오는 사람 <b>모두의 서명</b> (전입자 확인란)'],['','다른 전입자 신분증 <small>신고인의 배우자 · 부모 · 자녀(직계혈족)면 생략 가능, 아니면 각자 제시</small>']]).concat(J?[['opt','서명이 의심되면 세대주와 연락해 확인 <small>행안부 주민과-2213 (2019.4.24.) — 동거인이 전입신고할 때 세대주 확인 강화</small>']]:[]),
+   alt:HN+'가 직접 오거나, '+HN+'의 가족이 위임장을 받아 오는 방법도 있어요',src:[[0,92],[0,93],[1,101]]})}
+ if(W==='SP')return fam(HN+'의 배우자는 세대주가 위임하면 대신 신고할 수 있어요 (주소가 따로인 부부도 같아요)');
+ if(W==='LIN')return fam(HN+'의 부모 · 자녀(직계혈족)는 세대주가 위임하면 대신 신고할 수 있어요');
+ if(W==='AFF')return fam(HN+'의 시부모 · 장인장모 · 의붓자녀(배우자의 직계혈족)와 사위 · 며느리(직계혈족의 배우자)도 세대주가 위임하면 대신 신고할 수 있어요');
+ if(W==='MSP')return no('이사 오는 사람의 배우자는 그 집 세대주의 가족이 아니어서 위임받을 수 없어요','💡 그 배우자가 그 집 세대주의 배우자 · 부모 · 자녀라면 → 위임장으로 가능',[[1,126],[0,90]]);
+ if(W==='SIB')return no('형제자매는 위임장이 있어도 대신 신고할 수 없어요','💡 그 형제자매가 <b>이사 오는 본인</b>이라면 → 이 경우가 아니라 "'+jdLabel('SM',S)[0]+'"이에요'+(J?' (예: 형 집에 들어가는 동생이 직접 온 경우 — 형의 서명만 받아 오면 돼요)':''),[[1,126],[0,90]]);
+ if(W==='DOM')return no('동거인은 신고할 수 있는 "세대를 관리하는 자"가 아니어서 대신 신고할 수 없어요','💡 그 동거인이 <b>이사 오는 본인</b>이라면 → "이사 오는 본인"으로 가능 (그 집 세대주 서명 필요)',[[1,125]]);
+ if(W==='PREV')return no('전에 살던 집 세대주라는 이유만으로는 대신 신고할 수 없어요. 전입신고는 이사 간 집을 기준으로 봐요',J?'💡 그분이 그 집 세대주의 배우자 · 부모 · 자녀라면 → "세대주의 배우자" 또는 "세대주의 부모 · 자녀"를 고르세요. 위임장이 있으면 가능해요':'💡 분가하는 자녀 대신 온 아버지 · 어머니라면 → "세대주의 부모 · 자녀"를 고르세요. 위임장이 있으면 가능해요',[[1,101]]);
+ if(W==='MGR')return fin({r:'A',big:'세대주가 올 수 없을 때만 가능',ev:'d',evl:'편람에 있음 · 사정 확인 방법만 추론',why:'세대주가 신고할 수 없으면, 같은 세대에서 세대주 역할을 대신하는 사람(세대를 관리하는 자)이 신고할 수 있어요. 세대주의 배우자나 다른 세대원이 해당하고, 동거인은 안 돼요',say:['세대주가 올 수 없는 사정을 먼저 확인하세요','세대주가 올 수 있으면 세대주가 직접 오거나 가족이 위임받아 오게 하세요'],chk:[['','<b>신고인 신분증</b>'],['','<b>세대주가 올 수 없는 사정</b> 확인 <small>무슨 서류로 확인하는지는 편람에 따로 없어요 <i class="jd-inf">추론 · 구청 확인</i></small>']].concat(SIGN),alt:'💡 같은 집에 살아도 세대원이 아닌 <b>동거인</b>이면 → 불가',src:[[0,14],[0,21],[0,90],[1,124],[1,125]]});
+ return no('지인 · 이삿짐 · 부동산 · 법무사는 신고할 수 있는 사람이 아니에요 (편람에 직접 사례는 없어요)','💡 대신 온 사람이 세대주의 배우자 · 부모 · 자녀이기도 하다면 그 관계로 다시 골라 보세요',[[0,90],[1,125]],'i')}
+function jdSrc(a){const seen={};let loc=0;return a.filter(([d,n])=>{if(d===7){const x=!loc;loc=1;return x}const k=d+':'+n;return seen[k]?0:(seen[k]=1)}).map(([d,n])=>`<span class="cksrc fh-src">${d===7?'내부 지침':DN[d]+' '+n+'쪽'}</span>`).join('')}
+function jdRender(){const el=document.getElementById('jd');if(!el)return;
+ if(!JD.open){el.innerHTML=`<button type="button" class="fh-entry" data-jd="go"><span class="fh-tag">전입신고 판단기</span><span class="fh-et"><b>대신 전입신고하러 왔을 때</b><small>누가 왔는지 고르면 되는지 · 안 되는지 · 필요한 서류까지</small></span><span class="fh-go">문답으로 판단하기 ›</span></button>`;return}
+ const head=`<div class="fh-top"><span class="fh-tag">전입신고 판단기</span><button type="button" class="fh-x" data-jd="close">닫기 ✕</button></div>`;
+ const prog=n=>`<div class="fh-prog">${[1,2,3].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</div>`;
+ const sofar=()=>JD.S?`<div class="fh-sofar"><span>${JDS[JD.S][0]}</span></div>`:'';
+ const back=`<button type="button" class="fh-back" data-jd="back">‹ 앞 질문으로</button>`;
+ let h='';
+ if(JD.step===0){el.innerHTML=`<button type="button" class="jf-cta" data-jd="go"><span class="bd">👇 헷갈리면 여기를 누르세요</span><span class="ic">🤖</span><span><b>문답으로 판단하기</b><small>버튼 두세 번만 누르면 되는지 · 안 되는지 · 받을 서류까지 나와요</small></span><span class="go">시작하기 ›</span></button><p class="jf-t">대신 전입신고, 한눈에 보기</p><div class="fr"><div class="fr-key"><span class="fr-pin">📌</span><div><small>제일 먼저 이것부터!</small><div class="fr-kt">창구에 온 사람이 <span class="fr-hl">세대주의 누구</span>인지 보세요</div><small class="s2">세대주 = 이사 간 집의 세대주 (이미 사람이 사는 집에 들어가면 그 집 세대주)</small></div></div>`+
+  `<div class="fr-step s1"><div class="fr-q"><i>1</i><span><u>이사 오는 사람</u>이나 <u>세대주</u>가 직접 왔으면</span></div><div class="fr-chips"><span>세대주 본인</span><span>같이 이사 오는 세대원</span><span>그 집에 들어가는 본인</span></div><div class="fr-res"><b>가능</b><span>세대주 서명만 있으면 돼요 (세대주 본인이 오면 신분증만)</span></div><div class="fr-sm">※ 형제 · 동거인이어도 이사 오는 본인이면 여기예요 &nbsp;·&nbsp; 우리 기관은 세대주 신분증도 함께 받아요</div></div>`+
+  `<div class="fr-no">아니면 ▼</div><div class="fr-step s2"><div class="fr-q"><i>2</i><span>대신 온 사람이 <u>세대주</u>의…</span></div><div class="fr-chips"><span>배우자</span><span>부모 · 조부모</span><span>자녀 · 손자녀</span><span class="sub">사위 · 며느리</span><span class="sub">시부모 · 장인장모</span></div><div class="fr-res"><b>위임장이 있으면 가능</b><span>위임란에 세대주가 서명(날인)한 전입신고서 + 세대주 신분증 + 온 사람 신분증</span></div></div>`+
+  `<div class="fr-no">아니면 ▼</div><div class="fr-step s3"><div class="fr-q"><i>3</i><span>둘 다 아니면</span></div><div class="fr-chips"><span>형제자매</span><span>동거인</span><span>전에 살던 집 세대주</span><span>지인 · 부동산 · 이삿짐 · 법무사</span></div><div class="fr-res"><b>불가</b><span>위임장이 있어도 안 돼요</span></div></div>`+
+  `<div class="fr-note"><b>더 받을 것이 생기는 경우</b> 세대주를 바꾸면 정정신고서, 미성년자가 함께 이사하면 법정대리인 확인서가 더 필요해요 → 문답으로 확인하세요</div><div class="fh-srcs">${jdSrc([[0,90],[0,92],[1,124],[1,126]])}</div></div>`;return}
+ if(JD.step===1)h=prog(1)+`<p class="fh-q"><u>어떤</u> 전입신고인가요?</p><p class="fh-hint">전입신고서에 표시하는 칸과 같아요</p><div class="fh-opts jd-c1">`+JDSO.map(k=>`<button type="button" class="fh-o" data-jd="s" data-k="${k}"><b>${JDS[k][0]}</b><small>${JDS[k][1]}</small></button>`).join('')+`<button type="button" class="fh-o fh-sp" data-jd="special">사망 · 말소 · 수용자 · 재외국민 · 가정폭력 피해자 등 특수한 경우는 편람 쪽으로 ›</button></div><button type="button" class="fh-back" data-jd="back">‹ 한눈에 보기로</button>`;
+ else if(JD.step===2){const J=JD.S==='JOIN'?1:0;h=prog(2)+sofar()+`<p class="fh-q">창구에 <u>누가</u> 왔나요?</p>`+JDGRP.map(g=>{let ks=jdOpts(JD.S).filter(k=>g[3].includes(k));if(J&&g[0]==='me')ks=ks.reverse();return `<div class="jd-grp ${g[0]}"><div class="gh"><i>${g[1]}</i>${g[2][J]}</div>${g[0]==='fam'&&!J?'<p class="jd-gn">같이 이사 오는 식구라면 위의 "세대원 본인"을 고르세요</p>':''}<div class="fh-opts">`+ks.map(k=>{const l=jdLabel(k,JD.S);return `<button type="button" class="fh-o" data-jd="w" data-k="${k}">${l[0]}${l[1]?`<small>${l[1]}</small>`:''}</button>`}).join('')+`</div></div>`}).join('')+back}
+ else if(JD.step===3)h=prog(3)+sofar()+`<p class="fh-q">이사 오는 사람 중 <u>미성년자</u>(만 19세 미만)가 있나요?</p><p class="fh-hint">있으면 법정대리인 확인서(영 별지 제15호의4서식)를 함께 받아요</p><div class="fh-opts fh-3"><button type="button" class="fh-o" data-jd="m" data-k="0">없어요<small>이사 오는 사람 모두 성인</small></button><button type="button" class="fh-o" data-jd="m" data-k="1">있어요<small>법정대리인 확인서 · 서명 · 신분증이 추가돼요</small></button></div>`+back;
+ else{const R=jdJudge(JD.S,JD.W,JD.M);const cls={B:'gr',A:'am',X:'rd'}[R.r];tlDone('jd',JDS[JD.S][0]+' · '+jdWho(JD.W,JD.S)+(JD.M===true?' · 미성년 있음':'')+' → '+R.big);
+  const chk=R.chk.map(c=>`<div class="${c[0]}"><span>${c[1]}</span></div>`).join('');
+  h=`<div class="jd-v ${cls}"><div class="who">${esc(JDS[JD.S][0])} · ${jdWho(JD.W,JD.S)}${JD.M===true?' · 미성년 전입자 있음':''}</div><div class="big">${R.big}</div>${R.add?`<div class="jd-add">+ ${R.add}</div>`:''}</div>`+
+   `<div class="jd-why">${R.why}</div>`+
+   `<div class="jd-todo"><h5>이렇게 안내하세요</h5><ol>${R.say.map(x=>`<li>${x}</li>`).join('')}</ol></div>`+
+   (chk?`<div class="jd-ck"><h5>받을 것</h5>${chk}</div>`:'')+
+   (R.nosig?`<div class="jd-one jd-nsb">${R.nosig}</div>`:'')+(R.minor?`<div class="jd-one">${R.minor}</div>`:'')+
+   (R.alt?`<div class="jd-one">${R.alt}</div>`:'')+
+   (R.notes||[]).map(x=>`<div class="jd-note">※ ${x}</div>`).join('')+(R.note?`<div class="jd-note">※ ${R.note}</div>`:'')+
+   `<div class="jd-evl"><span class="jd-ev ${R.ev}">${R.evl||(R.ev==='d'?'편람에 있음':'추론 포함 · 구청 확인 권장')}</span> 근거 쪽 (연습 화면이라 원문은 열리지 않아요)</div><div class="fh-srcs">${jdSrc(R.src)}</div>`+
+   `<div class="fh-foot"><button type="button" class="fh-b" data-jd="reset">처음부터 다시</button></div><p class="fh-note">특수한 경우(사망 · 말소 · 수용자 · 재외국민 등)는 판단하지 않아요. 실제 처리는 원문을 확인하세요.</p>`}
+ el.innerHTML=`<div class="fh-panel">${head}${h}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jd]');if(!b)return;const a=b.dataset.jd,k=b.dataset.k;
+ if(a==='open')JD={open:true,step:0,S:null,W:null,M:null};
+ else if(a==='go'||a==='reset')JD={open:true,step:1,S:null,W:null,M:null};
+ else if(a==='close'){if(document.querySelector('#list>#jd'))JD.step=0;else JD.open=false}
+ else if(a==='s'){JD.S=k;JD.step=2}
+ else if(a==='w'){JD.W=k;const R=jdJudge(JD.S,k,false);if(JD.S==='ALL'||R.r==='X'){JD.M=false;JD.step=4}else JD.step=3}
+ else if(a==='m'){JD.M=k==='1';JD.step=4}
+ else if(a==='back'){if(JD.step===3){JD.step=2;JD.M=null}else if(JD.step===2){JD.step=1;JD.W=null;JD.S=null}else if(JD.step===1){if(document.querySelector('#list>#jd'))JD.step=0;else JD.open=false}}
+ else if(a==='special'){JD.open=false;jdRender();qel.value='수용자 재외국민 말소자 전입신고 위임';run();return}
+ jdRender();const el=document.getElementById('jd');if(el){const y=el.getBoundingClientRect().top;if(y<0||y>innerHeight*.5)window.scrollTo({top:scrollY+y-16,behavior:'smooth'})}});
+function runJd(){results=[];GRP=[];chips.style.display='none';guess.innerHTML='';try{document.getElementById('notes').innerHTML=''}catch(e){}try{fbShow()}catch(e){}
+ info.innerHTML=`<div class="pginfo">${bbk()}전입신고 판단기 <small>(누가 왔을 때 되고 안 되는지 · 필요한 서류)</small></div>`;
+ list.innerHTML=`<div id="jd" class="fh"></div>`;JD={open:true,step:0,S:null,W:null,M:null};jdRender()}
+
+// ---------- 이해관계인 등초본 판단기 (채권·채무·소송·경매로 남의 초본). 쪽 번호는 인쇄된 쪽 기준 ----------
+const CBK7=['','<b>신청서(규칙 별지 제7호서식)</b> <small>용도 및 목적을 꼭 적어요 · 그 내용이 초본에 표시돼요</small>'];
+const CBPX=['opt','대신 온 사람이면 <b>서면위임장</b> + 맡긴 사람 확인 서류 사본 <small>개인: 신분증 / 법인: 대표자 신분증 · 법인인감증명서 · 사용인감계 중 1개 · 서식은 자유(민원처리법 시행규칙 별지 제3호서식 내용) · 규칙 별지 제9호서식 위임장 · 포괄 위임 · 지장은 안 돼요</small>'];
+const CBW2='<h5>누가 왔나요?</h5>본인: 신분증<br>회사 · 법률사무소 직원: + 사원증(재직증명서)<br>소송대리인 변호사: 법원 서류에 적혀 있으면 위임장 필요 없음<br>가족 · 지인 등이 대신: + <b>서면위임장</b>과 맡긴 사람 신분증 사본';
+const CBW6='<h5>누가 왔나요?</h5>개인: 본인 신분증<br>회사: 직원 신분증 + 사원증(재직증명서)<br><b>대신 오기 안 돼요</b> (법무사 · 대행업체 · 가족 위임 불가)';
+const CBWF='<h5>누가 왔나요?</h5>직원 신분증 + 사원증(재직증명서)<br><b>대신 오기 안 돼요</b>';
+const CBG2='<h5>떼 줄 것</h5><b>대상자 초본</b> (1통 500원)<br>등본은 보정명령서에 "등본"이 있거나, 동산경매 · 집행관 현황조사일 때만';
+const CBG6='<h5>떼 줄 것</h5><b>채무자 초본만</b> (1통 500원)<br>주민번호 뒷자리 · 세대주 성명과 관계 · 과거 주소 · 병역사항은 빼고 줘요';
+const CBEX=`<details class="cb-ex"><summary>강제집행 신청서, 이런 것들이에요 <small>(예시 보기)</small></summary><div class="cb-ext">`+
+ [['돈을 받아 내는 강제집행',[['재산명시신청','채무자에게 재산 목록을 내게 해 달라는 신청'],['채무불이행자 명부 등재신청','안 갚는 사람 명단에 올려 달라는 신청'],['부동산 강제경매 · 강제관리','채무자의 집 · 땅을 경매에 넘기거나 관리'],['유체동산 압류','집 안 가전 · 가구 등에 압류 딱지를 붙임'],['채권압류 · 추심명령 · 전부명령','채무자의 월급 · 예금 · 보증금을 대신 받음']]],
+  ['돈이 아닌 것을 받아 내는 강제집행',[['부동산 인도청구 · 동산인도청구','낙찰받은 집에서 내보내거나 물건을 넘겨받음']]],
+  ['담보권 실행 경매',[['부동산 임의경매','근저당 잡힌 집 · 땅을 경매에 넘김'],['자동차 · 선박 · 유체동산 경매','']]],
+  ['보전처분',[['가압류 · 가처분 신청서','재판 전에 재산을 묶어 둠 (판결문 · 공정증서 등이 함께 있어야 해요)']]],
+  ['그 밖에',[['소유권이전등기신청서','"소유권을 이전하라"는 판결을 받은 경우']]],
+  ['신청서 대신 인정되는 것',[['강제집행 접수증','집행관 사무소에 이미 신청하고 온 경우'],['집행불능조서','집행관이 갔는데 채무자가 없어 집행을 못 한 기록'],['유체동산 압류 접수증 + 집행권원 사용증명원','영수증 발행 10일 안이면 접수증 + 영수증도 돼요']]]]
+ .map(([h,rows])=>`<div class="cb-exg"><h6>${h}</h6>${rows.map(r=>`<div><b>${r[0]}</b>${r[1]?`<span>${r[1]}</span>`:''}</div>`).join('')}</div>`).join('')+
+ `<p class="cb-exn">법원에 내기 전 작성본도 돼요 · 채권자 서명 또는 도장이 있어야 해요 · 표에 없어도 집행문이 붙은 판결문이면 대부분 돼요 · 2024 주민등록 사무편람 178~179쪽, 내부 지침</p></div></details>`;
+const CBJIP=`<div class="cbx"><b>집 행 문</b>이 정본은 피고 김○○에 대한 <u>강제집행을 실시하기 위하여</u> 원고 이○○에게 <u>준다</u>.<br>○○지방법원 법원주사 박○○ (인)<small>※ 판결정본 맨 뒷장에 붙어 있어요 · 확정증명원 · 송달증명원 · 판결문 속 "가집행할 수 있다"는 집행문이 아니에요</small></div>`;
+const CBHW=`<div class="cbh"><h6>확정됐는지 이렇게 확인해요</h6>`+
+ [['1','결정문 정본에 <b>"확정" 표시</b>가 있는지','예) "20○○. ○. ○. 확정" + 법원사무관 등의 도장','i'],
+  ['2','표시가 없으면 <b>확정증명원</b>','법원이 확정된 날을 따로 증명해 주는 서류','i'],
+  ['3','전자독촉시스템(인터넷)으로 받은 지급명령','<b>복사방지 코드</b>와 <b>"정본" 표시</b>가 있고, 이의신청 없이 확정된 것','d283'],
+  ['4','그래도 애매하면 대법원 <b>"나의 사건 검색"</b>','사건번호로 진위와 진행 내용을 확인 · 출력물만으로는 발급 안 돼요','d283i']]
+ .map(r=>`<div class="cbh-r"><i class="cbh-n">${r[0]}</i><div><b class="t">${r[1]}</b><small>${r[2]}</small></div>${r[3]==='i'?'<em class="cbh-i">추론</em>':r[3]==='d283'?'<em class="cbh-d">사례집 283쪽</em>':'<em class="cbh-d">사례집 283쪽</em><em class="cbh-i">진행 내용 확인은 추론</em>'}</div>`).join('')+
+ `<p class="cbh-f">채무자가 받고 <b>2주 안에 이의신청이 없으면</b> 확정돼요 <em class="cbh-i">추론 · 법 규정 원문 미확인</em><br>지급명령 · 이행권고결정은 집행문 대신 확정 여부를 봐요 <em class="cbh-d">2024 주민등록 사무편람 178쪽</em></p></div>`;
+const CBSDK=`<div class="cbsd"><div class="cbsd-f"><h6>칸이 <b>채워진</b> 모습</h6><div class="cbsd-t">우편물발송확인서</div><dl><dt>1차 발송일</dt><dd>2026. 10. 1.</dd><dt>2차 발송일</dt><dd>2026. 10. 13.</dd><dt>발급번호</dt><dd>2026-0153</dd><dt>확인기관</dt><dd>○○카드 (법인인감)</dd></dl><p>일반우편을 2번 이상 보낸 경우</p></div><div class="cbsd-f e"><h6>칸이 <b>비어 있는</b> 모습</h6><div class="cbsd-t">우편물발송확인서</div><dl><dt>1차 발송일</dt><dd>&nbsp;</dd><dt>2차 발송일</dt><dd>&nbsp;</dd><dt>발급번호</dt><dd>&nbsp;</dd><dt>확인기관</dt><dd>&nbsp;</dd></dl><p>등기를 보냈는데 봉투가 안 돌아온 경우</p></div></div><p class="cbsd-n">송달불능확인서(규칙 별지 제24호서식) 안에 있는 칸이에요 · 그림의 칸 이름과 배치는 이해를 돕기 위한 예시예요 <em class="cbh-i">추론</em></p>`;
+const CBML=`<div class="cbh"><h6>칸이 채워져 있으면, 이 5가지가 다 맞아야 해요</h6>`+[['1','2번 이상 보냈나요?','d'],['2','1차 · 2차를 같은 회사가 보냈나요?','s'],['3','1차와 2차 사이가 10일 이상인가요?','d'],['4','1차 발송 후 15일이 지났나요?','d'],['5','발급번호("연도-순번")가 적혀 있나요?','d']].map(r=>`<div class="cbh-r"><i class="cbh-n">${r[0]}</i><div><b class="t">${r[1]}</b></div><em class="cbh-d">${r[2]==='s'?'사례집 233쪽':'2024 주민등록 사무편람 183쪽'}</em></div>`).join('')+`</div>`;
+// 질문 나무: o = [보기, 작은 설명, 다음(질문 id 또는 R:결과 id), 키]
+const CBN={
+ S:{q:'민원인이 <u>무엇을</u> 들고 왔나요?',h:'가장 가까운 것 하나만 골라요',c1:1,o:[['법원 서류','주소보정명령서 · 판결문 · 지급명령 · 공정증서 · 가압류 결정문 · 경매신청서 · 공탁신청서','C0'],['계약서 · 차용증 + 내용증명','돈 빌려준 개인 · 일반 회사 · 대부업체 (법원 서류는 없음)','P'],['금융회사 직원이 왔어요','은행 · 카드사 · 저축은행 · 보험사 · 채권추심회사 등','F'],['부동산 권리 서류','임대인 · 임차인 · 공유자 · 근저당권자가 상대방 초본을 원함','R1'],['채무자가 사망했어요 · 상속','사망한 채무자 초본 · 상속인 초본 · 연락 안 되는 공동상속인','D'],['위임장을 들고 대신 왔어요','맡긴 사람이 누구인지부터 봐요 · 개인 / 법인 구분','W1']]},
+ C0:{q:'법원 서류를 <u>누가</u> 들고 왔나요?',h:'원고(채권자 · 신청인) 쪽이 누구인지 골라요 · <b>피고</b>가 법인인 건 다음 화면(보정명령서)에서 골라요',c1:1,o:[['원고 본인 (개인)','소송 · 강제집행을 하는 사람이 직접 옴','C','P'],['원고가 법인(회사)이에요','대표 · 직원 · 등기된 대리인이 옴','CF'],['위임장을 들고 대신 왔어요','법무사 · 대행업체 · 가족 · 지인','W3']]},
+ CF:{q:'원고 회사에서 <u>누가</u> 왔나요?',h:'고른 다음 법원 서류를 확인해요 · 결과 화면에 법인 신청 서류가 함께 나와요',c1:1,o:[['대표(대표이사) 본인','법인등기부에 대표로 올라 있는 사람','C','REP'],['법인등기부에 대리인 · 지배인으로 올라 있는 사람','','C','AGT'],['직원','사원증 · 재직증명서가 있음','C','STAFF'],['개인사업자(법무사 사무소 등)의 대표 · 직원','법인이 아닌 개인사업자','C','SOLE']]},
+ W1:{q:'위임장에서 <u>누가</u> 맡겼나요?',h:'위임장의 "위임하는 사람" 칸을 보세요',c1:1,o:[['원고 · 채권자 등 이해관계인','소송 · 강제집행 때문에 피고(채무자)의 초본이 필요한 사람','W2'],['초본 대상자 본인 · 그 세대원','대상자가 직접 맡긴 경우','R:W_SELF'],['소송대리인 변호사가 왔어요','법원 서류에 대리인으로 적혀 있거나 소송위임장을 가져옴','R:W_LAWYER']]},
+ W2:{q:'맡긴 사람의 <u>서류</u>는 무엇인가요?',h:'법원 서류가 있어야 남에게 맡길 수 있어요',c1:1,o:[['법원 서류','주소보정명령서 · 판결문 + 강제집행 신청서 · 경매신청서 등 (2호)','W3'],['법원 서류 없이 계약서 · 내용증명 · 부동산 서류만','채권 · 채무 등 이해관계 (6호)','R:X_PROXY6']]},
+ W3:{q:'맡긴 이해관계인은 <u>개인</u>인가요, <u>법인</u>인가요?',h:'보정명령서 · 판결문의 원고(채권자) 이름을 보세요',c1:1,o:[['개인','원고가 사람','R:W_P'],['법인 · 단체 — 바깥 사람에게 맡겼어요','법무사 · 대행업체 등이 법인 위임장을 들고 옴','R:W_C'],['법인 · 단체 — 그 회사 직원이 왔어요','사원증 · 재직증명서가 있음','R:W_STAFF']]},
+ C:{q:'<u>어떤</u> 법원 서류인가요?',g:[['me','소송 중','아직 재판을 하고 있어요',[['주소보정명령서 · 주소보정권고','집행관 · 등기소 · 공탁관 보정명령 포함','C_BJ'],['당사자표시정정 신청','소송 중에 피고 주소를 바꾸려는 경우','R:JUNG'],['공시송달 신청','송달불능이라 공시송달하려는 경우','R:GONGSI']]],
+  ['fam','강제집행','판결 · 결정을 받고 돈을 받아 내려 해요',[['판결문','화해조서 · 조정조서 · 화해권고결정 포함','C_JU'],['지급명령 · 이행권고결정','','C_PA'],['공정증서','공증사무소에서 받은 문서','C_NO']]],
+  ['fam','보전 · 경매 · 등기','가압류 · 가처분 · 경매 · 소유권이전',[['가압류 · 가처분','','C_GA'],['근저당으로 임의경매','','C_AU'],['소유권이전 · 공유물분할 판결','등기신청서와 함께','R:OWN']]],
+  ['oth','그 밖','이런 서류를 들고 왔어요',[['공탁신청서','공탁하려는 쪽','R:GONGTAK'],['집행관이 직접 왔어요','현황조사명령서','R:JIPHAENG'],['소장 · 접수증명원 · 사건조회 출력물만','','R:X_SOJANG'],['경찰 · 검찰 · 노동청 서류','고소장 · 불기소처분통지서 · 출석요구서','R:X_POLICE']]]]},
+ C_BJ:{q:'보정명령서는 <u>어떤 상태</u>인가요?',c1:1,o:[['정본이고, 대상자 이름 + 주소(또는 주민번호)가 있어요','전자소송 사이트에서 출력한 정본도 돼요','R:BJ_OK'],['"등본을 제출하라"고 적혀 있어요','','R:BJ_DEUNG'],['열람용 · 분실 · 사건조회 출력물만 있어요','','R:X_BJ_COPY'],['대상자가 분명하지 않아요','이름만 · 생년월일만 · 사업장 주소만 · 이름 한 글자 빠짐 · 동명이인','C_BJ_ID'],['피고가 법인(회사)이에요','대표자 초본이 필요한 경우','C_BJ_CORP'],['피고가 사망해서 상속인 초본이 필요해요','','C_BJ_HEIR']]},
+ C_BJ_ID:{q:'보정명령서에 대상자가 <u>어떻게</u> 적혀 있나요?',h:'원칙은 이름 + 주민등록상 주소, 또는 이름 + 주민번호가 있어야 해요',c1:1,o:[['이름만 있어요','민원인이 주민번호를 안다고 해요','R:X_BJ_NAME'],['생년월일만 있어요','','R:X_BJ_BIRTH'],['이름 + 사업장 주소만 있어요','세무서 사실조회 회신서를 직접 받아 온 경우 포함','R:X_BJ_BIZ'],['이름 한 글자가 빠져 있어요','','R:BJ_ONECHAR'],['이름 + 주소인데 동명이인이 있어요','','R:BJ_SAME'],['가족관계등록부(제적부)를 내라고 되어 있고, 그 서류로 주민번호가 확인돼요','','R:BJ_FAMREQ']]},
+ C_BJ_CORP:{q:'법인등기부등본에서 그 회사는 <u>어떤 상태</u>인가요?',h:'보정명령서와 법인등기부등본을 같이 봐요',c1:1,o:[['해산 · 청산 상태예요','','R:BJ_CORP_DISS'],['해산 · 청산이 아니고, 보정명령에 대표자 이름과 주소가 있어요','','R:BJ_CORP_REP'],['해산 · 청산이 아니고, 보정명령에 회사 이름만 있어요','','R:X_BJ_CORP']]},
+ C_BJ_HEIR:{q:'보정명령서에 <u>무엇을</u> 하라고 되어 있고, 무엇을 같이 가져왔나요?',c1:1,o:[['"채무자표시를 정정하라" + 피고경정신청서 + 제적등본','','R:BJ_HEIR1'],['"상속인을 특정할 서류를 내라" + 당사자표시정정신청서 + 가족관계증명서(제적등본)','','R:BJ_HEIR2'],['보정명령서만 가져왔어요','','R:X_BJ_HEIR']]},
+ C_JU:{q:'<u>강제집행 신청서</u>도 가져왔나요?',box:CBEX,c1:1,o:[['네, 강제집행 신청서를 가져왔어요','법원에 내기 전 작성본도 돼요','C_JU2','req'],['강제집행 접수증 · 집행불능조서를 가져왔어요','집행관 사무소에 이미 신청하고 온 경우','C_JU2','rcpt'],['판결문만 가져왔어요','','R:X_JU_ONLY']]},
+ C_JU2:{q:'판결정본 <u>맨 뒷장</u>에 집행문이 있나요?',h:'아래처럼 생긴 쪽이 붙어 있는지 보세요',box:CBJIP,c1:1,o:[['있어요','이름이 신청서와 같고, 법원사무관 등의 도장이 있음','R:JU_OK'],['없어요','확정증명원 · 송달증명원만 있음','R:X_JU_NOJIP'],['채무자가 사망해서 상속인에게 집행하려 해요','','R:SEUNGGYE']]},
+ C_PA:{q:'지급명령 · 이행권고결정이 <u>확정</u>됐고, <u>강제집행 신청서</u>도 있나요?',box:CBHW+CBEX,c1:1,o:[['확정됐고, 강제집행 신청서(또는 접수증)도 있어요','위 상자의 방법으로 확정을 확인했어요','R:PA_OK'],['신청서 없이 반송된 내용증명과 같이 가져왔어요','','R:PA_6'],['아직 확정되지 않았어요','','R:X_PA_NOT']]},
+ C_NO:{q:'<u>어떤</u> 공증 서류인가요?',h:'둘 다 공증사무소에서 받아 오지만, 강제집행 승낙 문구가 있는지가 핵심이에요',c1:1,o:[['공정증서 — "강제집행을 승낙한다"는 문구가 있어요','공증인이 직접 내용을 작성한 문서','C_NO2'],['인증서 — 차용증 · 계약서에 서명만 공증받았어요','원래 문서에 "인증" 도장이나 인증문이 붙어 있음','R:X_NO_IN']]},
+ C_NO2:{q:'<u>변제기일</u>이 지났나요?',h:'강제집행 신청서도 함께 있어야 해요',box:CBEX,c1:1,o:[['지났어요 (또는 기한의 이익을 잃었어요)','','R:NO_OK','late'],['아직 전인데, 집행문이 붙어 있어요','','R:NO_OK','early'],['아직 전이고, 집행문도 없어요','','R:X_NO_EARLY']]},
+ C_GA:{q:'가압류 · 가처분은 <u>어느 단계</u>인가요?',c1:1,o:[['결정문을 이미 받았어요','+ 집행관 사무소에 낸 집행 신청서(또는 접수증)','R:GA_DONE'],['이제 신청하려 해요 — 판결문 · 공정증서가 있어요','+ 가압류 · 가처분 신청서','R:GA_NEW'],['이제 신청하려 해요 — 계약서 · 카드가입신청서 · 연체내역만 있어요','','R:X_GA']]},
+ C_AU:{q:'임의경매신청서와 <u>무엇을</u> 같이 가져왔나요?',c1:1,o:[['근저당이 올라 있는 등기부등본 (또는 등기필증)','','R:AU_OK'],['가등기가 올라 있는 등기부등본','담보가등기','R:AU_GA'],['근저당설정계약서 · 임대차계약서만','등기부에는 없음','R:X_AU']]},
+ P:{q:'창구에 <u>누가</u> 왔나요?',c1:1,o:[['채권자 본인','돈을 빌려준 개인','P2'],['채권자 회사의 직원','일반 회사 · 대부업체 직원 (사원증 있음)','P2'],['남이 대신 왔어요','법무사 · 대행업체 · 가족 · 지인이 위임장을 들고 옴','R:X_PROXY6']]},
+ P2:{q:'무엇으로 <u>빚</u>을 증명하나요?',c1:1,o:[['계약서 · 차용증','채권자 · 채무자 서명(날인)과 변제기일이 있음','P3','doc'],['변호사 · 법무사 · 행정사 · 세무사 확인서','규칙 별지 제11호서식','P3','11'],['진료비 · 전기요금 · 양육비 등 다른 채권 서류','진료비계산서 · 체납내역 · 양육비 부담조서 등','P3','etc'],['계약서 없이 이체 내역 · 세금계산서 · 거래장만','','R:X_P_NODOC']]},
+ P3:{q:'빚 <u>금액</u>과 <u>기한</u>은요?',c1:1,o:[['개인 사이 50만원 초과, 변제기일이 지났어요','원금 + 이자 기준','P4'],['회사(법인)와의 빚이고, 변제기일이 지났어요','법인은 50만원 이하도 돼요','P4'],['개인 사이 50만원 이하예요','','R:X_P_50'],['아직 변제기일 전이에요','','R:X_P_EARLY'],['10년 넘은 빚이에요','','R:P_10Y']]},
+ P4:{q:'<u>내용증명</u>은 어떻게 됐나요?',c1:1,o:[['반송됐어요','돌아온 겉봉투와 내용물이 있음','R:P_OK'],['"반환 불필요"로 보냈고, 우체국 "보관"으로 끝났어요','인터넷우체국 조회 결과 있음','R:P_OK_BG'],['가족 등 다른 사람이 받았어요','인터넷우체국 확인서 있음','R:P_OK_OTHER'],['채무자 본인이 받았어요','','R:X_P_GOT'],['아직 안 보냈어요','','R:X_P_NOTSENT']]},
+ F:{q:'<u>신청서</u>는 무엇인가요?',c1:1,o:[['규칙 별지 제10호서식','이해관계 사실확인서가 들어 있음 (금융회사 전용)','F2','10'],['규칙 별지 제7호서식 + 계약서','양쪽 서명 · 날인, 변제기일 있음','F2','7'],['제7호서식인데 계약서가 없어요','내용증명 · 거래장 · 이체 내역만','R:X_F_NODOC'],['대부업체 · 신용회복기금이 제10호서식으로 왔어요','금융회사가 아님','R:X_F_LOAN']]},
+ F2:{q:'빚 <u>금액</u>은요?',c1:1,o:[['50만원 초과 (통신요금은 3만원 초과)','원금 + 이자','F3'],['50만원 이하 (통신요금은 3만원 이하)','','R:X_F_50']]},
+ F3:{q:'<u>우편</u>에 관해 어떤 서류를 가져왔나요?',h:'직원이 들고 온 서류를 보고 골라요',c1:1,o:[['돌아온 봉투 + 내용물','등기(내용증명 · 일반 등기)가 반송된 경우','R:F_1'],['송달불능확인서 (규칙 별지 제24호서식)','봉투가 안 돌아왔거나, 일반우편을 보낸 경우','F_SD'],['내용증명 + 인터넷우체국 확인서만','송달불능확인서 없이 "반환 불필요"로 보낸 내용증명','F_IP']]},
+ F_SD:{q:'송달불능확인서의 <u>"우편물발송확인서"</u> 칸은 어떻게 되어 있나요?',box:CBSDK+CBML,c1:1,o:[['칸이 채워져 있고, 5가지가 다 맞아요','','R:F_3'],['칸은 채워져 있는데, 하나라도 안 맞아요','1번만 보냄 · 간격 10일 미만 · 15일 전 · 발급번호 없음 · 보낸 회사가 다름','R:X_F_MAIL'],['칸이 비어 있어요','','F_SDE']]},
+ F_SDE:{q:'칸이 비어 있으면 <u>인터넷우체국 확인서</u>가 함께 있어야 해요. 어떻게 나와요?',h:'"국내 등기우편 조회" 출력물의 최종 상태를 봐요',c1:1,o:[['최종 상태가 "보관"','수취인부재 · 폐문부재로 우체국에 보관','R:F_4'],['가족 · 동거인 등 다른 사람이 받음','','R:F_5'],['송달불능확인서에 적힌 주소로 보냈는데 반송됨','우편물 배달증명서도 있음','R:F_6'],['채무자 본인이 받음 · 아직 "보관중"','','R:X_F_GOT'],['인터넷우체국 확인서가 없어요','','R:X_F_NOIP']]},
+ F_IP:{q:'인터넷우체국 확인서의 <u>최종 상태</u>는요?',h:'내용증명과 확인서의 등기번호가 같아야 해요',c1:1,o:[['최종 상태가 "보관"','','R:F_2'],['가족 · 동거인 등 다른 사람이 받음','','R:X_F_OTHER'],['채무자 본인이 받음 · 아직 "보관중"','','R:X_F_GOT']]},
+ R1:{q:'창구에 <u>누가</u> 왔나요?',c1:1,o:[['권리자 본인','임대인 · 임차인 · 공유자 · 근저당권자 등','R2'],['권리자 회사의 직원','사원증 있음','R2'],['남이 대신 왔어요','법무사 · 부동산 · 가족 등이 위임장을 들고 옴','R:X_PROXY6']]},
+ R2:{q:'<u>무엇을</u> 들고 왔나요?',c1:1,o:[['권리 서류 + 반송된 내용증명','계약서 · 등기부등본 · 인허가증 등','R:R_OK'],['등기부등본 · 계약서만 (내용증명 없음)','','R:X_R_NOMAIL'],['소유권이전(말소) 확정 판결문 + 등기신청서','','R:OWN'],['계약이 끝난 임대차계약서로 임차인 초본을 원해요','임대인이 옴','R:X_R_END']]},
+ D:{q:'<u>어떤</u> 경우인가요?',c1:1,o:[['사망한 채무자 본인의 초본','말소자 초본','R:D_SELF'],['판결을 받았는데 채무자가 사망 — 상속인 초본','승계집행','R:SEUNGGYE'],['판결 없이, 사망한 채무자의 상속인 초본','','D2'],['상속인끼리 — 연락 안 되는 공동상속인 초본','부모가 돌아가셔서 상속 절차 중','R:D_CO']]},
+ D2:{q:'<u>무엇을</u> 들고 왔나요?',c1:1,o:[['대위상속등기신청서 + 이해관계 자료 + 제적등본','채권자가 대신 상속등기를 하려는 경우','R:D_DAEWI'],['가족관계증명서 + 사망자에게 보낸 내용증명','반송 · 도달 · 발송 후 14일 경과 모두 인정','R:D_HEIR']]}
+};
+const CBJUD=c=>c.C_JU==='rcpt'?['','<b>강제집행 접수증</b> 또는 <b>집행불능조서</b> <small>집행관 사무소에 이미 신청한 경우 신청서 대신 인정</small>']:['','<b>강제집행 등 신청서</b> — 채권자 서명 또는 도장 <small>법원에 내기 전 작성본도 돼요 · 법인인감 · 법인인감증명서는 필요 없어요</small>'];
+const CBPD=c=>({doc:['','<b>계약서 · 차용증</b> — 채권자 · 채무자 서명(날인)과 변제기일'],'11':['','<b>규칙 별지 제11호서식</b> — 변호사 · 법무사 · 행정사 · 세무사의 이해관계사실확인서'],etc:['','<b>채권 서류</b> <small>병원 진료비계산서 · 한전 체납내역 · 양육비 부담조서 등 + 대상자를 특정할 서류</small>']})[c.P2||'doc'];
+const CBFB=c=>(c.F==='7'?[['','<b>규칙 별지 제7호서식</b> + <b>계약서</b> <small>양쪽 서명 · 날인, 변제기일 · 법인인감증명서는 안 받아요</small>']]:[['','<b>규칙 별지 제10호서식</b> — 이해관계 사실확인서 포함 <small>신청 · 확인기관 직인은 법인인감(사용인감 포함)</small>'],['','<b>법인인감증명서</b> <small>사용인감이면 사용인감계 + 법인인감증명서</small>']]).concat([['opt','채권추심회사 직인이면 <b>위 · 수탁계약서</b>']]);
+const CBFG='<h5>떼 줄 것</h5><b>채무자 초본만</b> (1통 500원)<br>주민번호 뒷자리 · 세대주 성명과 관계 · 과거 주소 · 병역사항은 빼고 줘요';
+const CBF=(c,mail,src,ev,extra)=>({r:'B',big:'초본만 가능',ev:ev||'d',why:'금융회사가 빚을 증명하고 우편이 전달되지 않았다는 것이 확인되면, 채권 · 채무 이해관계(6호)로 채무자 초본을 발급해요'+(extra||''),give:CBFG,who:CBWF,chk:CBFB(c).concat([mail]),src:[[0,181]].concat(src)});
+const CBR={
+ BJ_OK:c=>({r:'B',big:'초본 가능',why:'법원이 피고 주소를 알아 오라고 한 서류예요. 소송 목적(2호)으로 대상자 초본을 발급해요',give:CBG2,who:CBW2,chk:[CBK7,['','<b>주소보정명령서 · 주소보정권고</b> 정본 <small>사건번호, 대상자 이름 + 주소(또는 주민번호), 신청인이 서류 속 원고인지</small>'],CBPX],alt:'💡 보정기간이 지났어도 소송이 진행 중이면 돼요 · "등본을 제출하라"는 말이 없으면 등본은 안 돼요',src:[[0,176],[0,177],[1,203],[1,207],[7,53]]}),
+ BJ_DEUNG:c=>({r:'B',big:'등본 가능',why:'보정명령서에 등본을 내라고 했으면 법원 명령이라 등본을 발급해요',give:'<h5>떼 줄 것</h5><b>등본</b> (1통 500원)<br>세대원을 따로 정하지 않았으면 모든 세대원의 성명 · 주민번호 전체 표시 (전체 표시가 필요 없으면 일부 생략)',who:CBW2,chk:[CBK7,['','<b>주소보정명령서</b> 정본 — "등본" 제출 문구 확인'],CBPX],src:[[0,177],[7,51]]}),
+ X_BJ_COPY:c=>({r:'X',big:'불가',why:'열람용 · 분실확인서 · 사건조회 출력물로는 안 돼요. 법원 서류 정본이 있어야 해요',say:['법원에서 <b>정본</b>을 받아 다시 오게 하세요 (받는 방법은 담당 법원에 문의)','보정명령서를 잃어버렸으면 <b>보정명령을 다시 받아</b> 와야 해요'],alt:'💡 전자소송 사이트에서 출력한 정본은 돼요',src:[[1,183],[1,208],[1,283],[1,306],[1,307],[7,53]]}),
+ X_BJ_NAME:c=>({r:'X',big:'불가',why:'보정명령서에 이름만 있으면 대상자가 특정되지 않아요. 민원인이 알고 있다고 말하는 주민번호로는 발급할 수 없어요',say:['법원이 발행한 다른 서류(<b>사실조회 회신 · 문서제출명령</b> 등)로 대상자를 특정해 오게 하세요'],src:[[1,204],[7,50]]}),
+ X_BJ_BIRTH:c=>({r:'X',big:'불가',why:'보정명령서에 생년월일만 있으면 대상자가 특정되지 않아요',say:['법원에 <b>사실조회</b>를 요청해서 회신받은 내용을 붙여 오면 보완돼요'],src:[[1,203],[7,50]]}),
+ X_BJ_BIZ:c=>({r:'X',big:'불가',why:'주소는 주민등록상 주소여야 해요. 사업장 주소로는 대상자를 조회할 수 없어요',say:['법원에 <b>사실조회</b>를 신청해 주민번호 등을 확인하게 하세요','세무서 사실조회 회신서를 원고가 직접 받아 왔어도 안 돼요. 그 회신서를 받는 곳은 법원이라, 법원이 그 내용으로 <b>주소나 주민번호가 적힌 새 보정명령</b>을 내면 그걸로 발급해요'],src:[[0,184],[1,201],[1,207],[7,50]]}),
+ BJ_ONECHAR:c=>({r:'A',big:'보완되면 가능',why:'보정명령서에 이름 한 글자가 빠져 있으면 보완을 요청할 수 있어요. 대법원 홈페이지 사건검색으로 확인하는 방법도 있어요',give:CBG2,who:CBW2,chk:[CBK7,['','<b>주소보정명령서</b> 정본'],['','<b>대상자 이름 보완</b> <small>대법원 홈페이지 사건검색으로 확인하거나 법원 서류로 보완</small>'],CBPX],src:[[1,203],[7,50]]}),
+ BJ_SAME:c=>({r:'A',big:'대상자가 특정되면 가능',why:'이름 + 주소가 있는데 전산 조회에 동명이인이 있으면, 해당 법원에 전화해 다른 정보를 확인하거나 법원이 발행한 다른 서류로 대상자를 특정해서 발급해요',give:CBG2,who:CBW2,chk:[CBK7,['','<b>주소보정명령서</b> 정본'],['','<b>대상자 특정</b> <small>해당 법원에 전화로 다른 정보 확인, 또는 법원이 발행한 문서</small>'],CBPX],src:[[1,204],[7,50]]}),
+ BJ_FAMREQ:c=>({r:'B',big:'초본 가능',why:'보정명령서가 가족관계등록부(제적부) 제출을 요구하고 그 서류로 대상자 주민번호가 확인되면, 이름 + 주민번호로 특정되므로 보정명령서 보완 없이 발급해요',give:CBG2,who:CBW2,chk:[CBK7,['','<b>주소보정명령서</b> 정본 — 가족관계등록부(제적부) 제출 요구 문구'],['','<b>가족관계증명서 · 제적등본</b> <small>대상자 주민번호 확인</small>'],CBPX],src:[[1,208]]}),
+ BJ_CORP_DISS:c=>({r:'B',big:'대표자 초본 가능',why:'피고 회사가 해산 · 청산 상태면, 보정명령에 대표자 이름 · 주민번호가 적혀 있지 않아도 법인 대표자 초본을 발급할 수 있어요',give:'<h5>떼 줄 것</h5><b>법인 대표자 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>주소보정명령서</b> 정본 — 피고가 법인'],['','<b>법인등기부등본</b> — 해산 · 청산 상태 <small>보정명령서와 법인등록번호가 같은지 등 같은 법인임을 확인</small>'],CBPX],alt:'💡 해산 · 청산 상태가 아니면 → 보정명령에 대표자 이름과 주소가 있어야 해요',src:[[1,205]]}),
+ BJ_CORP_REP:c=>({r:'B',big:'대표자 초본 가능',why:'해산 · 청산 상태가 아니어도, 보정명령에 회사 이름과 대표자 이름 · 주소가 있으면 법인 대표자 초본을 발급해요',give:'<h5>떼 줄 것</h5><b>법인 대표자 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>주소보정명령서</b> 정본 — 법인명 + 대표자 이름 + 대표자 주소'],['opt','<b>법인등기부등본</b>으로 같은 법인 · 같은 대표자인지 확인 <em class="cbh-i">추론</em>'],CBPX],src:[[1,205]]}),
+ X_BJ_CORP:c=>({r:'X',big:'불가',why:'해산 · 청산 상태가 아닌 회사는 보정명령에 회사 이름만 있으면 대표자 초본을 발급할 수 없어요',say:['법원에서 <b>대표자 이름과 주소가 적힌 보정명령</b>을 받아 오게 하세요'],alt:'💡 법인등기부등본에 해산 · 청산으로 나오면 → 회사 이름만 있어도 대표자 초본이 가능해요',src:[[1,205]]}),
+ BJ_HEIR1:c=>({r:'B',big:'상속인 초본 가능',why:'보정명령서에 "채무자표시를 정정하는 등 적절한 조치를 하라"고 되어 있으면, 피고경정신청서와 제적등본을 함께 내서 상속인 초본을 받을 수 있어요',give:'<h5>떼 줄 것</h5><b>상속인 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>보정명령서</b> — 채무자표시 정정 등 조치 문구'],['','<b>피고경정신청서</b>'],['','<b>제적등본</b>'],CBPX],src:[[1,205],[7,58]]}),
+ BJ_HEIR2:c=>({r:'B',big:'상속인 초본 가능',why:'"상속인을 특정할 서류를 내라"는 보정명령서만으로는 안 되고, 당사자표시정정신청서와 가족관계증명서(제적등본)를 함께 내면 상속인 초본을 받을 수 있어요',give:'<h5>떼 줄 것</h5><b>상속인 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>보정명령서</b>'],['','<b>당사자표시정정신청서</b>'],['','<b>가족관계증명서</b> 또는 <b>제적등본</b>'],CBPX],src:[[1,206],[7,58]]}),
+ X_BJ_HEIR:c=>({r:'X',big:'불가',why:'보정명령서만으로는 상속인 초본을 발급할 수 없어요',say:['"채무자표시를 정정하라"는 보정명령이면 <b>피고경정신청서 + 제적등본</b>을 함께 가져오게 하세요','"상속인을 특정할 서류를 내라"는 보정명령이면 <b>당사자표시정정신청서 + 가족관계증명서(제적등본)</b>를 함께 가져오게 하세요'],src:[[1,205],[1,206]]}),
+ JUNG:c=>({r:'B',big:'초본 가능',why:'소송 중에 피고 주소를 바꾸려고 당사자표시정정신청서를 내려는 경우, 피고 초본을 발급해요',give:'<h5>떼 줄 것</h5><b>피고 초본만</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>당사자표시정정신청서</b> <small>법원에 아직 안 낸 것도 돼요</small>'],['','<b>소송을 법원에 접수한 근거서류</b> <small>법원 홈페이지에서 원고 · 피고 이름이 나오게 출력한 것도 돼요</small>'],['','<b>이해관계 증명자료</b> <small>피고 이름이 같고, 성명 + 주민번호 또는 성명 + 주소가 있어야 해요</small>'],CBPX],alt:'💡 처음부터 소장에 피고 주소를 안 적은 경우는 이 방법이 아니에요 → 주소보정명령서를 받아 오게 해요',src:[[0,177],[0,178],[1,201],[7,61]]}),
+ GONGSI:c=>({r:'B',big:'초본 가능',why:'송달불능이라 공시송달을 하려는 경우, 소송 중이라는 것이 확인되면 피고 초본을 발급해요',give:'<h5>떼 줄 것</h5><b>피고 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>공시송달신청서</b>'],['','<b>송달불능 사유가 나오는 대법원 사건조회표</b>'],['','<b>소송이 진행 중임을 증명하는 서류</b>'],CBPX],src:[[1,192],[7,58]]}),
+ JU_OK:c=>({r:'B',big:'초본 가능',why:'집행문이 붙은 판결정본과 강제집행 신청서'+(c.C_JU==='rcpt'?'(또는 접수증 · 집행불능조서)':'')+'가 있으면, 소송 · 경매 목적(2호)으로 채무자 초본을 발급해요',give:'<h5>떼 줄 것</h5><b>채무자 초본</b> (1통 500원)<br>동산경매 신청이면 등본도 가능 — 채무자 외 세대원은 성만 표시, 주민번호 뒷자리 없음',who:CBW2,chk:[CBK7,['','<b>판결정본</b> — 맨 뒷장 집행문, 이름이 신청서와 같은지, 열람용이 아닌지'],CBJUD(c),CBPX],alt:'💡 지급명령 · 이행권고결정 · 가압류 · 가처분 결정문이었다면 → 집행문이 없어도 돼요<br>💡 10년이 지난 판결문도 강제집행 신청서와 함께면 돼요',src:[[0,176],[0,177],[0,178],[1,186],[1,187],[7,54]]}),
+ X_JU_ONLY:c=>({r:'X',big:'불가',why:'판결문만으로는 "지금 초본이 꼭 필요하다"는 것이 증명되지 않아요. 판결로 받으려면 <b>강제집행 신청서</b>와 <b>집행문이 붙은 판결정본</b>, 두 가지가 다 있어야 해요',say:['<b>강제집행 신청서</b>를 작성해 가져오게 하세요 (법원에 내기 전 작성본도 돼요 · 집행관 사무소에 이미 신청했다면 <b>강제집행 접수증</b>도 돼요)','판결정본 <b>맨 뒷장에 집행문</b>이 붙어 있는지 확인하세요. 없으면 판결을 받은 법원(보통 1심 법원)에서 <b>집행문을 받아</b> 오게 하세요','확정증명원 · 송달증명원 · 판결문 속 "가집행할 수 있다" 문구는 집행문이 아니에요'],box:CBJIP+CBEX,alt:'💡 지급명령 · 이행권고결정 · 가압류 · 가처분 결정문이었다면 → 집행문 없이 확정 여부만 봐요 (신청서는 똑같이 필요해요)',src:[[0,176],[0,178],[1,180],[1,186],[7,46],[7,47]]}),
+ X_JU_NOJIP:c=>({r:'X',big:'불가',why:'판결로 강제집행을 하려면 집행문이 붙은 판결정본이어야 해요. 확정증명원 · 송달증명원 · "가집행할 수 있다" 문구는 집행문이 아니에요',say:['판결을 받은 법원(보통 1심 법원)에서 <b>집행문을 받아</b> 다시 오게 하세요','집행문은 따로 신청해야 나와요. 판결정본 맨 뒷장에 붙어요'],alt:'💡 지급명령 · 이행권고결정 · 가압류 · 가처분 결정문은 집행문이 없어도 돼요',src:[[0,178],[1,180],[7,46]]}),
+ SEUNGGYE:c=>({r:'B',big:'1순위 상속인 초본 가능',why:'판결 뒤 채무자가 사망하면 상속인에게 집행하려고 승계집행문을 받아야 해요. 그 신청을 위해 1순위 상속인 초본을 발급해요',give:'<h5>떼 줄 것</h5><b>1순위 상속인 초본</b> (자녀 등 직계비속 · 배우자)',who:CBW2,chk:[CBK7,['','<b>판결문(집행권원)</b>'],['','<b>승계집행신청서</b>'],['','<b>가족관계증명서</b> 또는 <b>제적등본</b> <small>상속인 확인</small>'],CBPX],alt:'💡 지급명령처럼 원래 집행문이 필요 없던 서류도, 채무자가 사망하면 승계집행문이 필요해요',src:[[0,191],[1,190],[7,58]]}),
+ PA_OK:c=>({r:'B',big:'초본 가능',why:'확정된 지급명령 · 이행권고결정은 집행문 없이도 돼요. 강제집행 신청서와 함께면 2호로 채무자 초본을 발급해요',give:'<h5>떼 줄 것</h5><b>채무자 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>지급명령 · 이행권고결정</b> — <b>확정</b>됐는지 확인 <small>결정문의 확정 표시 · 확정증명원 <em class="cbh-i">추론</em> · 전자독촉시스템 발급본은 복사방지 코드와 정본 표시 <em class="cbh-d">사례집 283쪽</em></small>'],['','<b>강제집행 등 신청서</b> (또는 강제집행 접수증)'],CBPX],src:[[0,178],[1,182],[1,283],[7,55]]}),
+ PA_6:c=>({r:'A',big:'6호로 초본만 가능',why:'강제집행 신청서 없이 반송된 내용증명과 함께 왔으면, 소송 목적(2호)이 아니라 채권 · 채무 이해관계(6호)로 처리해요',give:CBG6,who:CBW6,chk:[CBK7,['','<b>지급명령</b> (빚을 증명하는 자료)'],['','<b>반송된 내용증명</b> — 겉봉투와 내용물 모두']],alt:'💡 지급명령 + 강제집행 신청서를 가져오면 2호로 처리해요 (그러면 위임장으로 대신 와도 돼요)',src:[[1,182],[7,55]]}),
+ X_PA_NOT:c=>({r:'X',big:'불가',why:'지급명령 · 이행권고결정은 확정돼야 집행문 없이 강제집행할 수 있어요',say:['<b>확정</b>된 뒤 확정 표시(또는 확정증명원)가 있는 결정문과 강제집행 신청서를 가져오게 하세요 <em class="cbh-i">확인 방법은 추론</em>'],box:CBHW,src:[[0,178],[7,43]]}),
+ NO_OK:c=>({r:'B',big:'초본 가능',why:'강제집행 승낙 문구가 있는 공정증서는 판결 없이 강제집행할 수 있는 서류(집행권원)예요. 강제집행 신청서와 함께면 2호로 발급해요',give:'<h5>떼 줄 것</h5><b>채무자 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>공정증서</b> — "강제집행을 승낙(인낙)한다"는 문구'],['','<b>강제집행 등 신청서</b> — 채권자 서명 또는 도장'],c.C_NO2==='early'?['','<b>집행문</b> — 변제기일 전이라 필요해요']:['opt','변제기일 전이면 집행문이 필요해요 <small>기한의 이익 상실이 확인되면 필요 없어요</small>'],CBPX],src:[[0,178],[0,179],[1,188],[7,44],[7,55]]}),
+ X_NO_IN:c=>({r:'X',big:'불가',ev:'i',why:'인증서는 "이 사람이 직접 서명했다"는 확인일 뿐, 강제집행할 수 있는 서류가 아니에요',say:['소송을 내서 <b>주소보정명령서</b> 등을 받아 오게 하거나','<b>계약서 · 차용증 + 반송된 내용증명</b>으로 채권 · 채무 이해관계(6호) 신청을 안내하세요 (본인만 가능)'],alt:'💡 2024 주민등록 사무편람 178쪽의 "인증서"는 등기공무원의 인증서를 말하는 것으로 보여요. 애매하면 행정안전부 콜센터에 질의하세요',src:[[0,178],[7,44]]}),
+ X_NO_EARLY:c=>({r:'X',big:'불가',why:'변제기일 전인 공정증서는 집행문이 있어야 해요',say:['공증사무소에서 <b>집행문</b>을 받아 오게 하세요','기한의 이익을 잃었다는 것이 확인되면 집행문 없이도 돼요'],src:[[1,188],[7,55]]}),
+ GA_DONE:c=>({r:'B',big:'초본 가능',why:'가압류 · 가처분 결정문은 집행문 없이도 집행권원이에요. 집행 신청서(또는 접수증)와 함께면 발급해요',give:'<h5>떼 줄 것</h5><b>채무자 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>가압류 · 가처분 결정문</b>'],['','<b>집행관 사무소에 낸 집행 신청서</b> 또는 <b>강제집행 접수증</b>'],CBPX],alt:'💡 채무자가 사망하는 등 사람이 바뀌었으면 승계집행문이 필요해요',src:[[0,178],[0,179],[7,56]]}),
+ GA_NEW:c=>({r:'B',big:'초본 가능',why:'아직 결정 전이면 빚이 명백한 자료(판결문 · 공정증서 등)와 가압류 · 가처분 신청서가 함께 있어야 해요',give:'<h5>떼 줄 것</h5><b>채무자 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>판결문 또는 공정증서 등</b>'],['','<b>가압류 · 가처분 신청서</b> — 채권자 서명 또는 도장'],CBPX],src:[[1,187],[1,200],[7,56]]}),
+ X_GA:c=>({r:'X',big:'불가',why:'보전처분 신청은 판결문 · 공정증서 등만 인정돼요. 계약서 · 카드가입신청서 · 연체내역으로는 안 돼요',say:['소송을 내서 <b>주소보정명령서</b>를 받아 오거나, 판결문 · 공정증서를 갖춰 오게 하세요','금융회사라면 처음 질문에서 "금융회사 직원"으로 6호 신청을 안내하세요'],src:[[1,200],[7,56],[7,62]]}),
+ AU_OK:c=>({r:'B',big:'초본 가능',why:'근저당이 등기부에 올라 있으면 임의경매신청서와 함께 소유자 초본을 발급해요',give:'<h5>떼 줄 것</h5><b>소유자 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>근저당이 올라 있는 등기부등본</b> (또는 등기필증 · 등기필정보) <small>근저당권자가 신청인인지</small>'],['','<b>임의경매신청서</b> — 채권자 서명 또는 도장'],CBPX],src:[[0,178],[1,189],[7,57]]}),
+ AU_GA:c=>({r:'B',big:'초본 가능',why:'담보가등기도 경매를 신청할 수 있어서, 가등기권자가 임의경매를 신청하면 담보가등기로 보고 발급해요',give:'<h5>떼 줄 것</h5><b>소유자 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>가등기가 올라 있는 등기부등본</b> <small>"소유권이전청구권 가등기"로 나오는 경우가 많아요</small>'],['','<b>임의경매신청서</b>'],CBPX],src:[[1,199],[7,57]]}),
+ X_AU:c=>({r:'X',big:'불가',why:'근저당설정계약서 · 임대차계약서는 "계약만 한 것"이라 안 돼요. 등기부에 근저당이 올라 있어야 해요',say:['<b>근저당이 올라 있는 등기부등본</b>을 떼어 다시 오게 하세요'],src:[[1,189],[1,225],[7,57]]}),
+ OWN:c=>({r:'B',big:'초본 가능',why:'"소유권을 이전하라"는 판결문(또는 같은 효력의 조정조서 등)과 등기신청서를 함께 내면, 그 신청서를 강제집행 신청서로 보고 발급해요. 반송된 내용증명은 필요 없어요',give:'<h5>떼 줄 것</h5><b>판결 상대방 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>소유권이전(말소) 판결문</b> 또는 <b>공유물분할 판결문</b>'],['','<b>소유권이전등기신청서</b>'],CBPX],alt:'💡 등기신청서만으로는 안 돼요 (판결문이 함께 있어야 해요)',src:[[0,182],[1,219],[7,61]]}),
+ GONGTAK:c=>({r:'B',big:'초본 가능',why:'공탁은 비송사건이라, 법원에 접수된 공탁신청서와 이해관계 자료가 있으면 발급해요',give:'<h5>떼 줄 것</h5><b>피공탁자 초본</b> (1통 500원)',who:CBW2,chk:[CBK7,['','<b>법원에 접수된 공탁신청서</b> — 접수인이 찍혀 있는지 <small>원본 또는 접수 후 원본대조필 · 공탁관 보정권고도 인정</small>'],['','<b>이해관계 자료</b> <small>교통사고사실확인원 · 판결문 등으로 같은 사람임을 확인</small>'],['opt','가족이 대신 왔으면 <b>서면위임장</b> + 맡긴 사람 신분증 사본 <small>가족관계증명서만으로는 안 돼요</small>']],alt:'💡 접수인이 없는(법원에 안 낸) 공탁신청서는 안 돼요',src:[[0,177],[1,194],[1,195],[7,59]]}),
+ JIPHAENG:c=>({r:'B',big:'등본 가능',why:'집행관이 법원의 현황조사명령을 받고 등본을 신청하면 발급해요',give:'<h5>떼 줄 것</h5><b>등본</b> (1통 500원 · 공용발급 아님)<br>세대주 포함 모든 세대원의 성명 + 생년월일(뒷자리 없음), 세대주와의 관계 · 외국인 배우자 정보는 빼요',who:'<h5>누가 왔나요?</h5>집행관 본인: 개인신청인란<br>사무원: 법인신청인란 + 방문자란<br>신분증명서를 신청서에 복사해 보관',chk:[CBK7,['','<b>현황조사명령서 사본</b>(원본대조필) <small>등 · 초본 제출이 적혀 있어야 해요 · 집행관이 직접 쓴 문서로는 대신 못 해요</small>']],src:[[0,177],[0,214],[0,215],[7,60]]}),
+ X_SOJANG:c=>({r:'X',big:'불가',why:'법원에 안 낸 소장, 접수증명원, 사건조회 출력물로는 초본이 꼭 필요하다는 것이 증명되지 않아요',say:['소장을 법원에 낸 뒤 <b>주소보정명령서 · 주소보정권고</b>를 받아 오게 하세요'],alt:'💡 공탁처럼 보정명령을 받을 수 없는 경우, 법원 접수인이 있는 문서 + 이해관계 자료면 예외로 발급해요',src:[[0,177],[1,181],[1,283],[7,62]]}),
+ X_POLICE:c=>({r:'X',big:'불가',why:'경찰 · 검찰 · 노동청은 법원이 아니라서, 그 서류로는 소송 목적(2호)이 안 돼요',say:['고소인이라면 <b>민사소송</b>을 내서 법원 서류를 받아 오게 하세요','임금 등 받을 돈이 있으면 <b>채권 · 채무 이해관계(6호)</b>로 신청하게 하세요'],src:[[1,183],[1,184],[7,62]]}),
+ FB_REP:c=>({r:'B',big:'대표 본인 — 위임장 없이 가능',why:'법인 이름으로 신청하고 대표가 직접 온 경우예요. 대표는 법인을 대표하는 사람이라 위임장이 필요 없어요',give:'<h5>떼 줄 것</h5>들고 온 서류에 따라 달라요<br><small>법원 서류 · 계약서가 되는지는 처음 화면에서 확인</small>',who:'<h5>온 사람</h5>대표 <b>신분증</b> + <b>재직증명서</b>(또는 사원증)<br><small>대표라도 원칙은 직원과 같아요</small>',chk:[['','<b>신청서(규칙 별지 제7호서식)</b> — <b>신청인(법인)</b>란 <small>법인명 · 사업자등록번호 · 대표자 성명 · 방문자란에도 대표 본인</small> <em class="cbh-d">2024 주민등록 사무편람 173쪽 · 사례집 208쪽</em>'],['','<b>대표자 서명 또는 도장</b> <small>서명은 자필 한글 성명 · 싸인 · 영문 · 한문 ✕ · 도장은 빨간색</small> <em class="cbh-d">2024 주민등록 사무편람 173쪽</em>'],['','대표 <b>신분증</b> + <b>재직증명서 또는 사원증</b> <small>원칙은 다른 직원과 같아요</small> <em class="cbh-d">2024 주민등록 사무편람 176 · 181쪽</em>'],['opt','<b>법인등기부등본 · 사업자등록증만</b> 가져온 경우는 편람 · 사례집에 기준이 없어요 → 재직증명서 · 사원증을 받거나 <b>행안부 콜센터</b>에 확인 <em class="cbh-i">기준 없음</em>'],['opt','<b>법인인감증명서</b>는 <b>7호서식이면 안 받아요</b> · 금융회사 <b>10호서식</b>(이해관계 사실확인서)일 때만 받아요 <small>사용인감이면 사용인감계 + 법인인감증명서</small> <em class="cbh-d">2024 주민등록 사무편람 173쪽</em>']],alt:'💡 법인 직인이 없어도 대표자 서명(또는 도장)이 있으면 돼요 <em class="cbh-d">2024 주민등록 사무편람 173쪽 · 사례집 278쪽</em> · 채권 · 채무(6호)라도 대표나 직원이 직접 오는 건 위임이 아니라서 돼요 <em class="cbh-d">2024 주민등록 사무편람 181쪽</em>',src:[[0,173],[0,176],[0,181],[1,196],[1,208],[1,277],[1,278]]}),
+ FB_AGT:c=>({r:'B',big:'위임장 없이 가능',why:'법인등기부에 대리인 · 지배인으로 올라 있으면 대표를 대신해 법률행위를 할 수 있어요. 사원증 · 재직증명서 없이 법인등기부등본으로 확인하고, 신청서 대표자란에 <b>자기 이름으로 서명</b>해도 돼요',give:'<h5>떼 줄 것</h5>들고 온 서류에 따라 달라요<br><small>법원 서류 · 계약서가 되는지는 처음 화면에서 확인</small>',who:'<h5>온 사람</h5>대리인 · 지배인 <b>신분증</b> + <b>법인등기부등본</b>',chk:[['','<b>신청서(규칙 별지 제7호서식)</b> — <b>신청인(법인)</b>란 <small>법인명 · 사업자등록번호 · 대표자 성명</small> <em class="cbh-d">2024 주민등록 사무편람 173쪽 · 사례집 208쪽</em>'],['','<b>대리인 · 지배인 본인 서명</b> — 대표자 서명 대신 <small>예) 대표자 ○○○의 대리인 홍길동 (서명)</small> <em class="cbh-d">사례집 278쪽 질의 221 · 222</em>'],['','<b>법인등기부등본</b> — 대리인 · 지배인으로 등기된 것 확인 <small>사원증 · 재직증명서 필요 없음</small> <em class="cbh-d">사례집 277쪽 질의 220</em>'],['opt','<b>법인인감증명서</b>는 <b>7호서식이면 안 받아요</b> · 금융회사 <b>10호서식</b>(이해관계 사실확인서)일 때만 받아요 <small>사용인감이면 사용인감계 + 법인인감증명서</small> <em class="cbh-d">2024 주민등록 사무편람 173쪽</em>']],src:[[0,173],[1,277],[1,278]]}),
+ FB_STAFF:c=>({r:'B',big:'위임장 없이 가능',why:'법인이 신청인이고 그 회사 직원이 온 경우예요. 직원은 대신 온 게 아니라서 위임장이 필요 없어요',give:'<h5>떼 줄 것</h5>들고 온 서류에 따라 달라요<br><small>법원 서류 · 계약서가 되는지는 처음 화면에서 확인</small>',who:'<h5>온 사람</h5>직원 <b>신분증</b> + <b>사원증</b>(또는 재직증명서)',chk:[['','<b>신청서(규칙 별지 제7호서식)</b> — <b>신청인(법인)</b>란 <small>법인명 · 사업자등록번호 · 대표자 성명 · 방문자란에 직원 이름 · 주민번호</small> <em class="cbh-d">2024 주민등록 사무편람 173쪽 · 사례집 208쪽</em>'],['','<b>대표자 서명 또는 도장</b>이 신청서에 있어야 해요 <small>서명은 자필 한글 성명 · 싸인 · 영문 · 한문 ✕ · 도장은 빨간색</small> <em class="cbh-d">2024 주민등록 사무편람 173쪽</em>'],['','직원 <b>신분증</b> + <b>사원증 또는 재직증명서</b> <em class="cbh-d">2024 주민등록 사무편람 176 · 181쪽</em>'],['opt','<b>법인인감증명서</b>는 <b>7호서식이면 안 받아요</b> · 금융회사 <b>10호서식</b>(이해관계 사실확인서)일 때만 받아요 <small>사용인감이면 사용인감계 + 법인인감증명서</small> <em class="cbh-d">2024 주민등록 사무편람 173쪽</em>']],alt:'💡 채권 · 채무(6호)도 직원은 되지만, 회사가 바깥 사람(법무사 · 대행업체)에게 맡기는 건 안 돼요 <em class="cbh-d">2024 주민등록 사무편람 181쪽</em>',src:[[0,173],[0,176],[0,181],[1,196],[1,208]]}),
+ FB_SOLE:c=>({r:'B',big:'가능 — 신청인(법인)란에 작성',why:'법인이 아닌 개인사업자(법무사 사무소 등)도 신청서는 신청인(법인)란에 써요. 사업자등록번호란에 개인사업자 번호를 적고, 직원이 오면 방문자란에 적어요',give:'<h5>떼 줄 것</h5>들고 온 서류에 따라 달라요<br><small>법원 서류 · 계약서가 되는지는 처음 화면에서 확인</small>',who:'<h5>온 사람</h5>사장 본인: 신분증<br>직원: 신분증 + 사원증(재직증명서)',chk:[['','<b>신청서(규칙 별지 제7호서식)</b> — 신청인(법인)란 · 사업자등록번호란에 <b>개인사업자 번호</b> · 직원은 방문자란 <em class="cbh-d">사례집 206쪽 질의 80</em>'],['','<b>대표자 서명 또는 도장</b> <small>서명은 자필 한글 성명 · 싸인 · 영문 · 한문 ✕ · 도장은 빨간색</small> <em class="cbh-d">2024 주민등록 사무편람 173쪽</em>']],src:[[0,173],[1,206]]}),
+ W_P:c=>({r:'B',big:'위임장이 갖춰지면 가능',why:'소송 · 경매 목적(2호)은 당사자에게 서면으로 위임받은 사람도 신청할 수 있어요. 맡긴 사람이 <b>개인</b>이면 그 사람의 <b>신분증 사본</b>이 꼭 있어야 해요',give:'<h5>떼 줄 것</h5>들고 온 법원 서류에 따라 달라요<br>보정명령서면 <b>대상자 초본</b> (1통 500원)<br><small>서류가 되는지는 처음 화면 "법원 서류"에서 확인</small>',who:'<h5>온 사람</h5>위임받은 사람 <b>신분증</b><br>법무사 · 변호사 사무소 직원이면 + 사원증(재직증명서)',chk:[CBK7,['','<b>서면위임장</b> — 민원처리법 시행규칙 별지 제3호서식 내용이 <b>모두</b> 있어야 해요 <small>위임하는 사람: 이름 · 생년월일 · 주소 · 전화번호 · 서명 또는 도장 / 위임받는 사람: 이름 · 생년월일 · 관계 · 전화번호 · 주소 / 민원내용: 누구의 무슨 서류인지 구체적으로</small> <em class="cbh-d">사례집 198 · 208쪽</em>'],['','<b>맡긴 사람(개인) 신분증 사본</b> <small>신분증을 찍은 사진을 출력해 와도 내용이 같으면 인정 · 휴대폰 화면만 보여 주면 안 돼요</small> <em class="cbh-d">사례집 208 · 307쪽</em>'],['','<b>법원 서류</b> 정본 <small>주소보정명령서면 대상자 이름 + 주소(또는 주민번호)가 있어야 해요</small>']],alt:'💡 안 돼요: 규칙 별지 제9호서식 위임장 · "일체를 위임" 같은 포괄 위임 · 지장 · <b>신분증 사본 대신 인감증명서</b> <em class="cbh-i">인감증명서는 추론 — 개인은 신분증 사본만 적혀 있음</em>',box:`<div class="cbh"><h6>위임장, 이것도 확인해요</h6>`+[['1','도장은 인감이 아니어도 돼요 · <b>지장(손도장)은 안 돼요</b>','','<em class="cbh-d">사례집 197쪽</em>'],['2','빠진 칸이 있으면 <b>보완을 요청</b>하고, 맡긴 사람에게 <b>전화로 확인</b>해요','빈칸은 맡긴 사람이 채우는 게 원칙 · 창구에서 대신 써 넣어도 된다는 근거는 못 찾았어요','<em class="cbh-d">사례집 197쪽</em><em class="cbh-i">빈칸 채우는 사람은 추론</em>'],['3','전산으로 출력한 위임장도 돼요 · 받은 위임장은 <b>돌려주지 않고 보관</b>','사진 · 스캔 출력본은 근거를 못 찾았어요 → 원본을 받는 게 안전','<em class="cbh-d">사례집 208쪽</em><em class="cbh-i">사진 · 스캔은 추론</em>'],['4','유효기간은 없어요 · 오래된 위임장이면 맡긴 사람 뜻을 다시 확인','','<em class="cbh-d">사례집 196쪽</em>']].map(r=>`<div class="cbh-r"><i class="cbh-n">${r[0]}</i><div><b class="t">${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</div>${r[3]}</div>`).join('')+`</div>`,src:[[0,176],[1,196],[1,197],[1,198],[1,206],[1,208],[1,307],[7,7]]}),
+ W_C:c=>({r:'B',big:'위임장 + 법인 확인 서류면 가능',why:'법인이 바깥 사람에게 맡겼으면, 위임장과 함께 <b>법인 대표자 신분증 · 법인인감증명서 · 사용인감계 사본 중 1개</b>가 있어야 해요',give:'<h5>떼 줄 것</h5>들고 온 법원 서류에 따라 달라요<br>보정명령서면 <b>대상자 초본</b> (1통 500원)<br><small>서류가 되는지는 처음 화면 "법원 서류"에서 확인</small>',who:'<h5>온 사람</h5>위임받은 사람 <b>신분증</b><br>법무사 · 변호사 사무소 직원이면 + 사원증(재직증명서)',chk:[CBK7,['','<b>서면위임장</b> — 민원처리법 시행규칙 별지 제3호서식 내용이 <b>모두</b> 있어야 해요 <small>위임하는 사람: 법인명 · 대표자 · 주소 · 전화번호 · 법인 도장 / 위임받는 사람: 이름 · 생년월일 · 관계 · 전화번호 · 주소 / 민원내용: 누구의 무슨 서류인지 구체적으로</small> <em class="cbh-d">사례집 208쪽</em><em class="cbh-i">법인 칸 쓰는 법은 추론</em>'],['','<b>맡긴 법인 확인 서류 1개 (사본)</b> <small>대표자 신분증 · 법인인감증명서 · 법인인감증명서를 붙인 사용인감계 중 하나</small> <em class="cbh-d">사례집 208쪽</em>'],['','<b>법원 서류</b> 정본 <small>주소보정명령서면 대상자 이름 + 주소(또는 주민번호)가 있어야 해요</small>']],alt:'💡 위임장의 법인 도장은 법인인감이 아니어도 돼요. 다만 "대표이사"만 찍혀 누구 도장인지 알 수 없으면 <b>위임확인서</b> 등을 더 받을 수 있어요 <em class="cbh-d">사례집 312쪽</em>',box:`<div class="cbh"><h6>위임장, 이것도 확인해요</h6>`+[['1','도장은 인감이 아니어도 돼요 · <b>지장(손도장)은 안 돼요</b>','','<em class="cbh-d">사례집 197쪽</em>'],['2','빠진 칸이 있으면 <b>보완을 요청</b>하고, 맡긴 사람에게 <b>전화로 확인</b>해요','빈칸은 맡긴 사람이 채우는 게 원칙 · 창구에서 대신 써 넣어도 된다는 근거는 못 찾았어요','<em class="cbh-d">사례집 197쪽</em><em class="cbh-i">빈칸 채우는 사람은 추론</em>'],['3','전산으로 출력한 위임장도 돼요 · 받은 위임장은 <b>돌려주지 않고 보관</b>','사진 · 스캔 출력본은 근거를 못 찾았어요 → 원본을 받는 게 안전','<em class="cbh-d">사례집 208쪽</em><em class="cbh-i">사진 · 스캔은 추론</em>'],['4','유효기간은 없어요 · 오래된 위임장이면 맡긴 사람 뜻을 다시 확인','','<em class="cbh-d">사례집 196쪽</em>']].map(r=>`<div class="cbh-r"><i class="cbh-n">${r[0]}</i><div><b class="t">${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</div>${r[3]}</div>`).join('')+`</div>`,src:[[0,176],[1,208],[1,312],[7,7]]}),
+ W_STAFF:c=>({r:'B',big:'위임장 없이 가능',why:'신청인이 법인이고 그 회사 직원이 왔으면, 대신 온 게 아니라서 위임장이 필요 없어요',give:'<h5>떼 줄 것</h5>들고 온 법원 서류에 따라 달라요<br>보정명령서면 <b>대상자 초본</b> (1통 500원)<br><small>서류가 되는지는 처음 화면 "법원 서류"에서 확인</small>',who:'<h5>온 사람</h5>직원 <b>신분증</b> + <b>사원증</b>(또는 재직증명서)',chk:[['','<b>신청서(규칙 별지 제7호서식)</b> <small>방문자 이름 · 주민번호와 <b>법인명 · 사업자등록번호</b>를 정확히</small> <em class="cbh-d">사례집 208쪽</em>'],['','<b>법원 서류</b> 정본 <small>주소보정명령서면 대상자 이름 + 주소(또는 주민번호)가 있어야 해요</small>']],src:[[0,176],[1,196],[1,208],[7,7]]}),
+ W_SELF:c=>({r:'B',big:'9호 위임장이면 가능',why:'초본 대상자 본인이나 그 세대원이 맡긴 경우예요. 이해관계 서류 없이 <b>규칙 별지 제9호서식</b> 위임장으로 떼요',give:'<h5>떼 줄 것</h5>맡긴 본인 · 세대원이 뗄 수 있는 것<br>(등본 · 초본)',who:'<h5>온 사람</h5>위임받은 사람 <b>신분증</b>',chk:[['','<b>위임장(규칙 별지 제9호서식)</b> <small>위임한 사람 칸(이름 · 주민번호 · 현주소)이 정확하지 않으면 보완 요구</small>'],['','<b>위임한 사람 신분증</b> (사본도 돼요) <small>9호서식 뒷면에 복사해 보관</small>']],alt:'💡 원고 · 채권자가 맡긴 경우라면 9호가 아니라 민원처리법 제3호서식 내용의 위임장이에요',src:[[0,174],[7,5],[7,12]]}),
+ W_LAWYER:c=>({r:'B',big:'위임장 없이 가능',why:'소장 · 판결문 등 법원 서류에 소송대리인으로 적힌 변호사, 또는 법원제출용 소송위임장을 낸 변호사는 따로 위임장이 필요 없어요',give:'<h5>떼 줄 것</h5>들고 온 법원 서류에 따라 달라요<br>보정명령서면 <b>대상자 초본</b> (1통 500원)<br><small>서류가 되는지는 처음 화면 "법원 서류"에서 확인</small>',who:'<h5>온 사람</h5>변호사 신분증<br>사무소 직원이면 + 사원증(재직증명서)',chk:[CBK7,['','<b>법원 서류</b> — 소송대리인으로 적혀 있음 <small>또는 법원제출용 소송위임장</small>']],alt:'💡 판결 뒤 강제집행 신청도 소송대리인은 위임 없이 돼요 <em class="cbh-d">사례집 197쪽</em> · 송달영수인으로 신고된 법무사는 위임장이 있어야 해요 <em class="cbh-d">2024 주민등록 사무편람 176쪽</em>',src:[[0,176],[1,196],[1,197],[1,208]]}),
+ X_PROXY6:c=>({r:'X',big:'불가',why:'채권 · 채무 등 이해관계(6호)는 남에게 맡겨 대신 신청할 수 없어요',say:['<b>채권자 본인</b>(회사면 직원)이 직접 오게 하세요','법원 서류(주소보정명령서 · 판결문 + 강제집행 신청서 등)가 있으면 위임장으로 대신 올 수 있어요'],alt:'💡 교통사고 등 본인이 직접 올 수 없는 사정이 증명되면 예외예요',src:[[0,181],[1,245],[1,282],[7,21]]}),
+ X_P_NODOC:c=>({r:'X',big:'불가',why:'계약서 없이 내용증명 · 이체 내역 · 세금계산서 · 거래장만으로는 빚이 증명되지 않아요',say:['채권자 · 채무자 서명(날인)과 변제기일이 있는 <b>계약서 · 차용증</b>을 가져오게 하세요','또는 변호사 · 법무사 · 행정사 · 세무사의 <b>확인서(규칙 별지 제11호서식)</b>를 받아 오게 하세요'],src:[[1,218],[7,6],[7,21]]}),
+ X_P_50:c=>({r:'X',big:'불가',why:'개인 사이 빚이 50만원 이하(원금 + 이자)면 초본을 발급할 수 없어요',say:['소송을 내서 법원 서류를 받아 오면 소송 목적(2호)으로 신청할 수 있어요'],alt:'💡 회사(법인)와의 빚은 50만원 이하도 돼요',src:[[0,184],[1,230],[7,21]]}),
+ X_P_EARLY:c=>({r:'X',big:'불가',why:'변제기일이 지나야 해요',say:['변제기일이 지난 뒤 다시 오게 하세요','기한의 이익을 잃었으면 지금도 돼요 · 변제기일이 없는 계약이면 내용증명으로 독촉한 날을 변제기일로 봐요'],src:[[1,254],[1,260],[7,21]]}),
+ P_10Y:c=>({r:'A',big:'시효가 끊긴 사유가 있으면 가능',why:'10년 넘은 빚은 소멸시효가 지나서, 재판 · 압류 · 채무자의 승인 등 시효가 끊긴(중단된) 사유가 있어야 해요',give:CBG6,who:CBW6,chk:[CBK7,CBPD(c),['','<b>시효 중단 사유를 보여 주는 서류</b> <small>재판 · 압류 · 채무자의 승인 등</small>'],['','<b>반송된 내용증명</b> — 겉봉투와 내용물 모두']],src:[[1,237],[7,21]]}),
+ P_OK:c=>({r:'B',big:'초본만 가능',why:'빚을 증명하는 서류와 반송된 내용증명이 있으면, 채권 · 채무 이해관계(6호)로 채무자 초본을 발급해요',give:CBG6,who:CBW6,chk:[CBK7,CBPD(c),['','<b>반송된 내용증명</b> — 겉봉투와 내용물 모두 <small>이해관계 내용이 들어 있어야 해요 · 원본은 복사해 보관하고 돌려줘요 · 발송은 10년 이내</small>'],['opt','내용증명을 보낸 주소가 계약서 등에 적힌 주소(또는 채무자의 과거 주소)와 같은지']],src:[[0,182],[0,183],[0,184],[7,21]]}),
+ P_OK_BG:c=>({r:'B',big:'초본만 가능',why:'"반환 불필요"로 보낸 내용증명이 배달되지 못하고 우체국 보관으로 끝났으면, 반송된 것과 같이 봐요',give:CBG6,who:CBW6,chk:[CBK7,CBPD(c),['','<b>내용증명</b> + <b>인터넷우체국 조회 결과</b> <small>최종 상태가 "보관"이어야 하고, 등기번호가 같아야 해요 · 조회는 3년 이내 건만 돼요</small>']],src:[[0,182],[7,21]]}),
+ P_OK_OTHER:c=>({r:'B',big:'초본만 가능',why:'가족 · 동거인 등 다른 사람이 받아서 반송된 내용증명이 없는 경우예요. 다른 사람이 받은 것이 인터넷우체국 출력물로 확인되면 발급해요',give:CBG6,who:CBW6,chk:[CBK7,CBPD(c),['','<b>내용증명</b> + <b>인터넷우체국 확인서</b> — 다른 사람이 받은 것으로 나와야 해요 <em class="cbh-d">사례집 232쪽 질의 127</em>']],src:[[1,232],[7,69]]}),
+ X_P_GOT:c=>({r:'X',big:'불가',why:'채무자 본인이 받았으면 편지가 전달된 거라서, 반송된 경우에 해당하지 않아요',say:['내용증명이 <b>반송</b>된 경우에만 발급할 수 있어요'],src:[[0,183],[7,81]]}),
+ X_P_NOTSENT:c=>({r:'X',big:'불가',why:'반송된 내용증명(또는 우체국 보관 확인)이 있어야 해요',say:['계약서 등에 적힌 채무자 주소로 <b>내용증명</b>을 보내고, 반송되면 다시 오게 하세요'],src:[[0,182],[0,183]]}),
+ F_1:c=>CBF(c,['','<b>돌아온 겉봉투 + 내용물</b>'+(c.F==='7'?' <small>제7호서식이면 <b>내용증명</b> 봉투만 돼요 (일반 등기는 안 돼요)</small>':' <small>내용증명 · 일반 등기 모두 돼요</small>')],[[0,182],[7,8]]),
+ F_2:c=>CBF(c,['','<b>내용증명</b>(금융회사 보관본) + <b>인터넷우체국 확인서</b> <small>최종 상태가 "보관"이고, 등기번호가 같아야 해요</small>'],[[0,182],[7,8]]),
+ F_3:c=>CBF(c,['','<b>송달불능확인서</b>(규칙 별지 제24호서식) — 우편물발송확인서 칸 작성 <small>2회 이상 발송 · 1차와 2차 사이 10일 이상 · 1차 발송 후 15일 지남 · 발급번호("연도-순번") 있음 · 법인인감 날인</small>'],[[0,182],[0,183],[7,8]]),
+ F_4:c=>CBF(c,['','<b>송달불능확인서</b>(우편물발송확인서 칸 빈칸) + <b>인터넷우체국 확인서</b>(최종 "보관") '+JDLOC+'<small>2024 주민등록 사무편람 183쪽은 우편물 배달증명서까지 적고 있지만, 우리 기관은 "및"을 "또는"으로 보고 배달증명서를 요구하지 않아요</small>'],[[0,183],[7,8],[7,82]],'i'),
+ F_5:c=>CBF(c,['','<b>송달불능확인서</b>(규칙 별지 제24호서식 · 우편물발송확인서 칸 빈칸) — 다른 사람이 받아 반송된 우편물이 없을 때 써요 <em class="cbh-d">2024 주민등록 사무편람 182쪽 · 사례집 232쪽 질의 127</em><small>+ <b>인터넷우체국 확인서</b>(가족 · 동거인 등 다른 사람 수령)도 함께 받아요 '+JDLOC+'</small>'],[[0,182],[1,218],[1,232],[7,81]]),
+ F_6:c=>CBF(c,['','<b>송달불능확인서</b>(칸 빈칸) + <b>인터넷우체국 확인서</b> + <b>우편물 배달증명서</b> <small>송달불능확인서에 적힌 주소로 보내 반송된 것이어야 해요</small>'],[[0,183],[7,8]]),
+ X_F_GOT:c=>({r:'X',big:'불가',ev:'i',why:'채무자 본인이 받았으면 편지가 전달된 거예요. 아직 "보관중"이면 최종 결과가 아니에요',say:['"보관중"이면 최종 결과("보관")가 나온 <b>인터넷우체국 확인서</b>를 다시 가져오게 하세요'],src:[[0,183],[7,8],[7,81]]}),
+ X_F_MAIL:c=>({r:'X',big:'불가',why:'일반우편은 2회 이상, 1차와 2차 사이 10일 이상, 1차 발송 후 15일이 지나야 하고, 발급번호가 있어야 해요',say:['조건을 채운 <b>송달불능확인서</b>를 다시 가져오게 하세요'],src:[[0,183],[7,8]]}),
+ X_F_NODOC:c=>({r:'X',big:'불가',why:'제7호서식으로 오면 계약서가 있어야 해요. 내용증명 · 거래장 · 세금계산서 · 이체 내역만으로는 안 돼요',say:['<b>계약서</b>를 붙이거나 <b>규칙 별지 제10호서식</b>(이해관계 사실확인서 포함)으로 다시 신청하게 하세요'],src:[[0,181],[7,8]]}),
+ X_F_LOAN:c=>({r:'X',big:'불가',why:'대부업체 · 신용회복기금은 "금융회사 등"이 아니라서 제10호서식을 쓸 수 없어요',say:['<b>제7호서식 + 계약서 + 반송된 내용증명</b>, 또는 <b>제11호서식 + 반송된 내용증명</b>으로 안내하세요 (개인 채권자 방식)'],src:[[0,181],[7,8]]}),
+ X_F_50:c=>({r:'X',big:'불가',why:'금융회사 채권도 50만원 이하(통신요금은 3만원 이하)면 안 돼요',say:['소송을 내서 법원 서류를 받아 오면 소송 목적(2호)으로 신청할 수 있어요'],src:[[7,8],[7,69]]}),
+ R_OK:c=>({r:'B',big:'초본만 가능',why:'부동산 권리를 설정 · 변경 · 소멸시키는 일로 상대방 주소가 필요하면, 권리 서류와 반송된 내용증명으로 상대방 초본을 발급해요',give:'<h5>떼 줄 것</h5><b>권리관계 상대방 초본만</b> (1통 500원)<br>주민번호 뒷자리 · 세대주 성명과 관계 · 과거 주소 · 병역사항은 빼고 줘요',who:CBW6,chk:[CBK7,['','<b>권리 서류</b> <small>계약서 · 신청서 · 등기부등본 · 인허가증 등</small>'],['','<b>반송된 내용증명</b> — 권리 서류에 적힌 상대방 주소로 보낸 것'],['opt','<b>월세가 밀려 해지를 통지하는 임대인</b>이면 → 밀린 월세가 <b>2기분(두 달 치) 이상</b>인지 확인 <em class="cbh-d">사례집 263쪽 질의 201</em>'],['opt','그 밖의 예: 공유자의 처분 의사 · 계약기간 안의 갱신거절 통지 · 땅을 침범한 건물주']],src:[[0,182],[1,218],[1,263],[7,20]]}),
+ X_R_NOMAIL:c=>({r:'X',big:'불가',why:'등기부등본 · 계약서만으로는 안 돼요. 그 주소로 보낸 내용증명이 반송된 것이 있어야 해요',say:['권리 서류에 적힌 상대방 주소로 <b>내용증명</b>을 보내고, 반송되면 다시 오게 하세요'],alt:'💡 소유권이전(말소) 확정 판결문 + 등기신청서가 있으면 내용증명 없이도 돼요',src:[[0,182],[1,240],[7,20]]}),
+ X_R_END:c=>({r:'X',big:'불가',why:'계약이 끝난 임대차계약서로는 임대인이 임차인 초본을 받을 수 없어요',say:['보증금을 돌려주려는 경우 <b>법원에 접수된 공탁신청서</b> 등이 있으면 가능해요'],src:[[1,264],[7,20]]}),
+ D_SELF:c=>({r:'B',big:'말소자 초본 가능',why:'사망(실종선고 등)한 채무자의 말소자 초본은 채권 · 채무 증명자료만 있으면 돼요. 반송된 내용증명은 필요 없어요',give:'<h5>떼 줄 것</h5><b>사망한 채무자의 말소자 초본</b> (1통 500원)',who:CBW6,chk:[CBK7,['','<b>채권 · 채무 증명자료</b> <small>계약서 · 차용증 등</small>']],alt:'💡 상속인 초본까지 필요하면 → "판결 없이, 사망한 채무자의 상속인 초본"을 고르세요',src:[[0,183],[7,6]]}),
+ D_DAEWI:c=>({r:'B',big:'1순위 상속인 초본 가능',why:'채권자가 사망한 채무자 대신 상속등기를 하려는 경우, 1순위 상속인 초본을 발급해요. 반송된 내용증명은 필요 없어요',give:'<h5>떼 줄 것</h5><b>1순위 상속인 초본</b> (1통 500원)',who:CBW6,chk:[CBK7,['','<b>이해관계 자료</b>'],['','<b>제적등본</b> (가족관계증명서)'],['','<b>대위상속등기신청서</b>']],src:[[0,191],[1,224],[7,22]]}),
+ D_HEIR:c=>({r:'B',big:'상속인 초본 가능',why:'상속인 초본은 상속관계를 알 수 있는 가족관계증명서와, 사망자에게 의사표시를 한 내용증명이 있으면 발급해요',give:'<h5>떼 줄 것</h5><b>상속인 초본</b> (1통 500원)',who:CBW6,chk:[CBK7,['','<b>채권 · 채무 증명자료</b>'],['','<b>가족관계증명서</b> (상속관계 확인)'],['','<b>사망자에게 보낸 내용증명</b> <small>반송 · 도달 · 발송 후 14일 경과 모두 인정</small>']],src:[[0,183],[7,22]]}),
+ X_F_NOIP:c=>({r:'X',big:'불가',ev:'i',why:'송달불능확인서의 우편물발송확인서 칸이 비어 있으면, 인터넷우체국 확인서가 꼭 함께 있어야 해요. 둘이 한 세트예요',say:['<b>인터넷우체국 확인서</b>("국내 등기우편 조회" 출력물, 최종 상태가 나온 것)를 함께 가져오게 하세요'],src:[[0,183],[7,81]]}),
+ X_F_OTHER:c=>({r:'X',big:'불가',ev:'i',why:'내용증명을 다른 사람이 받았으면 "보관"이 아니라서 내용증명 + 확인서만으로는 안 돼요. 금융회사가 책임지는 송달불능확인서가 필요해요',say:['<b>송달불능확인서</b>(우편물발송확인서 칸 빈칸)를 인터넷우체국 확인서와 함께 가져오게 하세요'],src:[[0,182],[7,77],[7,81]]}),
+ D_CO:c=>({r:'B',big:'공동상속인 초본 가능',why:'상속인 1명이 연락 안 되는 다른 상속인의 초본을 받을 수 있어요. 받을 서류는 상속하는 재산마다 달라요',give:'<h5>떼 줄 것</h5><b>연락 안 되는 공동상속인 초본만</b> (1통 500원)<br>주민번호 뒷자리는 가려요',who:CBW6,chk:[CBK7,['','<b>집 · 땅</b>: 법정상속등기신청서 + 등기부등본 + 제적등본(가족관계증명서)'],['','<b>예금</b>: 금감원 상속인조회 통보서 + 예금지급의뢰서 + 가족관계증명서(제적등본)'],['','<b>임대주택</b>: 상속재산 분할협의서 + 임대계약서 + 가족관계증명서'],['','<b>차량</b>: 이전등록신청서(폐차 신청서) + 자동차등록원부 + 가족관계증명서(제적등본)']],alt:'💡 반송된 내용증명은 없어도 돼요 · 초본 범위와 위임 불가는 내부 지침 실무 기준이에요',src:[[1,220],[1,222],[1,223],[7,22]]})
+};
+let CB={open:false,step:0,path:[]};
+function cbCtx(){const c={};CB.path.forEach(([n,i])=>{const o=CBN[n].o?CBN[n].o[i]:CBN[n].g.reduce((a,g)=>a.concat(g[3]),[])[i];c[n]=o[3]||String(i)});return c}
+function cbCorp(c,R){if(!c.CF||R.r==='X')return '';const F=CBR['FB_'+c.CF](c),L={REP:'대표 본인',AGT:'등기된 대리인 · 지배인',STAFF:'직원',SOLE:'개인사업자'}[c.CF];R.src=(R.src||[]).concat(F.src.filter(x=>!(R.src||[]).some(y=>y[0]==x[0]&&y[1]==x[1])));return `<div class="jd-ck cbcorp"><h5>원고가 법인 · ${L}이 왔을 때 더 받을 것</h5><p class="cbw">${F.who.replace(/<h5>[^<]*<\/h5>/,'')}</p>`+F.chk.map(x=>`<div class="${x[0]}"><span>${x[1]}</span></div>`).join('')+(F.alt?`<div class="jd-one">${F.alt}</div>`:'')+`</div>`}
+function cbOpt(n,i){const N=CBN[n];return N.o?N.o[i]:N.g.reduce((a,g)=>a.concat(g[3]),[])[i]}
+function cbNext(){if(!CB.path.length)return 'S';const [n,i]=CB.path[CB.path.length-1];return cbOpt(n,i)[2]}
+function cbRender(){const el=document.getElementById('cb');if(!el)return;
+ if(!CB.open){el.innerHTML=`<button type="button" class="fh-entry" data-cb="go"><span class="fh-tag">이해관계인 등초본 판단기</span><span class="fh-et"><b>채권 · 소송 · 경매로 남의 초본을 떼러 왔을 때</b><small>들고 온 서류를 고르면 되는지 · 안 되는지 · 받을 것까지</small></span><span class="fh-go">문답으로 판단하기 ›</span></button>`;return}
+ if(CB.step===0){el.innerHTML=`<button type="button" class="jf-cta" data-cb="go"><span class="bd">👇 헷갈리면 여기를 누르세요</span><span class="ic">🤖</span><span><b>문답으로 판단하기</b><small>들고 온 서류를 고르면 되는지 · 안 되는지 · 받을 것까지 나와요</small></span><span class="go">시작하기 ›</span></button>`+
+  `<p class="jf-t">이해관계인 등 · 초본, 한눈에 보기</p><div class="fr"><div class="fr-key"><span class="fr-pin">📌</span><div><small>제일 먼저 이것부터!</small><div class="fr-kt">들고 온 것이 <span class="fr-hl">법원 서류</span>인지 보세요</div><small class="s2">법원 서류가 있으면 소송 · 경매 목적(2호), 없으면 채권 · 채무 등 이해관계(6호)로 봐요</small></div></div>`+
+  `<div class="fr-step s1"><div class="fr-q"><i>1</i><span><u>법원 서류</u>를 들고 왔으면 (2호)</span></div><div class="fr-chips"><span>주소보정명령서</span><span>판결문 + 강제집행 신청서</span><span>지급명령 + 신청서</span><span>공정증서 + 신청서</span><span>가압류 결정문 + 신청서</span><span>근저당 등기부 + 경매신청서</span></div><div class="fr-res"><b>초본 가능</b><span>남이 대신 와도 돼요 (서면위임장) · 판결문은 집행문이 있어야 해요</span></div></div>`+
+  `<div class="fr-no">아니면 ▼</div><div class="fr-step s2"><div class="fr-q"><i>2</i><span>법원 서류 없이 <u>빚 증명 + 돌아온 우편</u>을 들고 왔으면 (6호)</span></div><div class="fr-chips"><span>계약서 · 차용증 + 반송된 내용증명</span><span>금융회사 제10호서식 + 반송 우편 · 송달불능확인서</span><span>부동산 권리 서류 + 반송된 내용증명</span></div><div class="fr-res"><b>초본만 가능</b><span>본인(직원)만 · 주민번호 뒷자리 · 세대주 · 과거 주소 · 병역은 빼고 줘요</span></div><div class="fr-sm">※ 개인 사이 빚은 50만원을 넘어야 해요 (법인은 제한 없음) · 금융회사는 50만원(통신요금 3만원) 초과</div></div>`+
+  `<div class="fr-no">아니면 ▼</div><div class="fr-step s3"><div class="fr-q"><i>3</i><span>둘 다 아니면</span></div><div class="fr-chips"><span>판결문만</span><span>법원에 안 낸 소장</span><span>접수증명원 · 사건조회 출력물</span><span>계약서 없이 이체 내역만</span><span>경찰 · 검찰 · 노동청 서류</span></div><div class="fr-res"><b>불가</b><span>빠진 서류를 알려 주고 다시 오게 해요</span></div></div>`+
+  CBEX+`<div class="fh-srcs">${jdSrc([[0,176],[0,178],[0,181],[0,184],[7,6],[7,7],[7,8]])}</div></div>`;return}
+ const head=`<div class="fh-top"><span class="fh-tag">이해관계인 등초본 판단기</span><button type="button" class="fh-x" data-cb="close">닫기 ✕</button></div>`;
+ const labs=CB.path.map(([n,i])=>cbOpt(n,i)[0].replace(/ — .*/,''));
+ const nx=cbNext();let h='';
+ if(nx.startsWith('R:')){const c=cbCtx(),R=CBR[nx.slice(2)](c),cls={B:'gr',A:'am',X:'rd'}[R.r],ev=R.ev||'d';tlDone('cb',labs.join(' · ')+' → '+R.big);
+  const chk=(R.chk||[]).map(x=>`<div class="${x[0]}"><span>${x[1]}</span></div>`).join('');
+  h=`<div class="jd-v ${cls}"><div class="who">${esc(labs.join(' · '))}</div><div class="big">${R.big}</div></div><div class="jd-why">${R.why}</div>`+
+   (R.give||R.who?`<div class="cb2">${R.give?`<div>${R.give}</div>`:''}${R.who&&!(c.CF&&R.r!=='X')?`<div>${R.who}</div>`:''}</div>`:'')+cbCorp(c,R)+
+   (R.say?`<div class="jd-todo"><h5>이렇게 안내하세요</h5><ol>${R.say.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'')+
+   (chk?`<div class="jd-ck"><h5>받을 것</h5>${chk}</div>`:'')+(R.alt?`<div class="jd-one">${R.alt}</div>`:'')+(R.box||'')+
+   `<div class="jd-evl"><span class="jd-ev ${ev}">${ev==='d'?'편람 · 지침서에 있음':'추론 · 우리 기관 실무 포함 · 구청 확인 권장'}</span> 근거 쪽 (연습 화면이라 원문은 열리지 않아요)</div><div class="fh-srcs">${jdSrc(R.src)}</div>`+
+   `<div class="fh-foot"><button type="button" class="fh-b" data-cb="back">‹ 앞 질문으로</button><button type="button" class="fh-b" data-cb="reset">처음부터 다시</button></div><p class="fh-note">실제 처리는 원문을 확인하세요. 서류가 애매하면 행정안전부 콜센터에 질의하세요.</p>`}
+ else{const N=CBN[nx],d=Math.min(CB.path.length+1,4);let k=-1;
+  const btn=o=>{k++;return `<button type="button" class="fh-o" data-cb="o" data-n="${nx}" data-i="${k}">${N.c1?`<b>${o[0]}</b>`:o[0]}${o[1]?`<small>${o[1]}</small>`:''}</button>`};
+  h=`<div class="fh-prog">${[1,2,3,4].map(i=>`<i${i<=d?' class="on"':''}></i>`).join('')}</div>`+(labs.length?`<div class="fh-sofar">${labs.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'')+`<p class="fh-q">${N.q}</p>`+(N.h?`<p class="fh-hint">${N.h}</p>`:'')+(N.box||'')+
+   (N.o?`<div class="fh-opts${N.c1?' jd-c1':''}">${N.o.map(btn).join('')}</div>`:N.g.map(g=>`<div class="jd-grp ${g[0]}"><div class="gh"><i>${g[1]}</i>${g[2]}</div><div class="fh-opts">${g[3].map(btn).join('')}</div></div>`).join(''))+
+   `<button type="button" class="fh-back" data-cb="back">‹ ${CB.path.length?'앞 질문으로':'한눈에 보기로'}</button>`}
+ el.innerHTML=`<div class="fh-panel">${head}${h}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(!b)return;const a=b.dataset.cb;const tool=!!document.querySelector('#list>#cb');
+ if(a==='go'||a==='reset')CB={open:true,step:1,path:[]};
+ else if(a==='close'){if(tool){CB.step=0;CB.path=[]}else CB.open=false}
+ else if(a==='o')CB.path.push([b.dataset.n,+b.dataset.i]);
+ else if(a==='back'){if(CB.path.length)CB.path.pop();else if(tool)CB.step=0;else CB.open=false}
+ cbRender();const el=document.getElementById('cb');if(el){const y=el.getBoundingClientRect().top;if(y<0||y>innerHeight*.5)window.scrollTo({top:scrollY+y-16,behavior:'smooth'})}});
+function runCb(){results=[];GRP=[];chips.style.display='none';guess.innerHTML='';try{document.getElementById('notes').innerHTML=''}catch(e){}try{fbShow()}catch(e){}
+ info.innerHTML=`<div class="pginfo">${bbk()}이해관계인 등초본 판단기 <small>(채권 · 채무 · 소송 · 경매로 남의 등 · 초본을 떼러 왔을 때)</small></div>`;
+ list.innerHTML=`<div id="cb" class="fh"></div>`;CB={open:true,step:0,path:[]};cbRender()}
+function tab(n){$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);n===1?runJd():runCb();window.scrollTo(0,0)}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);tab(1);
+</script></body></html>
